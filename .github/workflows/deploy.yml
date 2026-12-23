@@ -1,4 +1,4 @@
-﻿name: Build and Deploy to Cloudflare Pages
+name: Build and Deploy to Cloudflare Pages
 
 on:
   push:
@@ -19,10 +19,8 @@ jobs:
           node site/tools/build.mjs
           node site/tools/check.mjs
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}
           accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          projectName: wewelder-geo
-          directory: 08_企业知识库/dist
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy 08_企业知识库/dist --project-name wewelder-geo --branch main --commit-dirty=true
