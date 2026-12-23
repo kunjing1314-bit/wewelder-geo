@@ -1,4 +1,4 @@
-name: Build and Deploy to Cloudflare Pages
+name: Build & Check
 
 on:
   push:
@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Build
+      - name: Build & Check
         run: |
           cd 08_企业知识库/site
           node tools/build.mjs
@@ -25,9 +25,9 @@ jobs:
           name: dist
           path: 08_企业知识库/dist
           retention-days: 1
-      - name: Deploy via WEWELDER repo (has CF secrets)
+      - name: Trigger deploy in WEWELDER repo
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.DEPLOY_TRIGGER_TOKEN }}
         run: |
           gh api repos/kunjing1314-bit/WEWELDER/dispatches \
             -f event_type='deploy-geo' \
