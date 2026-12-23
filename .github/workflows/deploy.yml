@@ -15,9 +15,10 @@ jobs:
           node-version: '20'
       - name: Build
         run: |
-          cd 08_企业知识库
-          node site/tools/build.mjs
-          node site/tools/check.mjs
+          cd 08_企业知识库/site
+          node tools/build.mjs
+          node tools/check.mjs
+          node tools/publish_dist.mjs
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:

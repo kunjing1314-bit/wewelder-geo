@@ -1583,7 +1583,7 @@ const previewRoutes = Object.fromEntries(pages.map((p) => [p.path, {
   html: (p.h1 ? pageHead(p) : "") + (p.body || ""),
 }]));
 const previewFooter = foot().match(/<footer[\s\S]*?<\/footer>/)[0];
-const previewCss = readFileSync("assets/styles.css", "utf8");
+const previewCss = readFileSync(new URL("../assets/styles.css", import.meta.url), "utf8");
 const previewJson = JSON.stringify(previewRoutes).replace(/</g, "\\u003c");
 const preview = `<!doctype html>
 <html lang="en">
