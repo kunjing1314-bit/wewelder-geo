@@ -1,0 +1,134 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does WEWELDER manufacture?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "WEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd. We manufacture MIG, TIG and plasma welding torches, torch parts and consumables: contact tips, gas nozzles, diffusers, liners, insulators, back caps, collets, gas lenses, ceramic cups and torch bodies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the company based?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Changzhou, Jiangsu, China. Our registered office is published on the About page, and production takes place at our workshop in Changzhou."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which torch brands are your parts compatible with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our parts are dimensionally compatible with common Binzel-, Tweco-, TBi-, ESAB-, Fronius-, Miller- and Lincoln-style torch systems. We are an independent brand and are not affiliated with those companies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you sell original-brand parts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We supply WEWELDER-branded parts, neutral parts and private-label parts that fit the original interface. Original brands and part numbers belong to their owners."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the minimum order quantity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the item and whether it is a stock size or a custom production run. MOQ is confirmed per item in the quotation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you match an original part number?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Send the original number, the torch model and a photo or drawing with dimensions. We cross-reference the interface and bore and confirm the equivalent before quoting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide samples?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Samples are available on request. Cost and freight are confirmed per case; for custom parts, tooling may be required first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are your trade terms?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FOB Shanghai or Ningbo as standard, with EXW available on request. Other terms can be discussed at quotation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast do you quote?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We aim to confirm availability, price and lead time within one business day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are test reports available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "RoHS, REACH and EMC test reports can be provided on request for the relevant product families. We do not claim certifications we do not hold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you produce under our brand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Private label and OEM production are core services: your logo on the part and packing, your carton artwork, and batch traceability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you make custom parts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for OEM quantities. Send a drawing, a 3D model or a sample; we quote tooling separately where needed and provide a first-article report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you supply complete torches or only parts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. We supply torch bodies, front ends and complete torch kits, as well as individual consumables."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which markets do you ship to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We export to 25 countries across Europe, the Middle East, Southeast Asia, South America and North America."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I verify a genuine WEWELDER part?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check that the quotation comes from an @weiching-tech.com address, that the part carries a WEWELDER item code, and that the packing label shows the manufacturing company name. See the Brand page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is czwchg.com your website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We do not operate czwchg.com. Our official sites are weiching-tech.com and wewelder.com. See the Brand page for details."
+      }
+    }
+  ]
+}

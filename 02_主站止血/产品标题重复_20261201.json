@@ -1,0 +1,703 @@
+{
+  "summary": {
+    "products200": 3501,
+    "uniqueTitles": 3424,
+    "dupTitleGroups": 59,
+    "dupTitleUrls": 136,
+    "maxTitleGroup": 7,
+    "uniqueH1": 3462,
+    "dupH1Groups": 36,
+    "dupH1Urls": 75,
+    "maxH1Group": 5
+  },
+  "dupT": [
+    [
+      "cn-mtb 250ig torch for fronius fns-g",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-250iG-ML-45L258-H73-4403504165-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250iG-ML-60L142-H87-4403504167-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250iG-ML-30L174-H47-4403503148-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250iG-ML-45L358-H73-4403504166-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250iG-ML-15L283-H22-4403504161-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250iG-ML-15L183-H22-4403503147-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250iG-ML-30L274-H47-4403504163-for-Fronius-FNS-G.html"
+      ]
+    ],
+    [
+      "cucrzr m8 contact tip for sumig su535/su595",
+      [
+        "https://www.weiching-tech.com/products/Contact-tip-CuCrZr-SM8-Heavy-Duty-M8x305×08mm-09001827-for-Sumig-SU535-SU595.html",
+        "https://www.weiching-tech.com/products/Contact-tip-CuCrZr-SM8-Heavy-Duty-M8x305×16mm-09001830-for-Sumig-SU535-SU595.html",
+        "https://www.weiching-tech.com/products/Contact-tip-CuCrZr-SM8-Heavy-Duty-M8x305×09mm-09001828-for-Sumig-SU535-SU595.html",
+        "https://www.weiching-tech.com/products/Contact-tip-CuCrZr-SM8-Heavy-Duty-M8x305x-24mm-09001493-for-Sumig-SU535-SU595.html",
+        "https://www.weiching-tech.com/products/Contact-tip-CuCrZr-SM8-Heavy-Duty-M8x305×10mm-09001829-for-Sumig-SU535-SU595.html",
+        "https://www.weiching-tech.com/products/Contact-tip-CuCrZr-SM8-Heavy-Duty-M8x305×12mm-09001754-for-Sumig-SU535-SU595.html"
+      ]
+    ],
+    [
+      "cn-mtb 250i w torch for fronius fns-w",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-45L351-H72-4403504184-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-45L151-H72-4403503165-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-60L131-H93-4403504185-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-30L166-H47-4403503164-for-Fronius-FNS-W.html"
+      ]
+    ],
+    [
+      "oximig sbme mig torch – 3m/4m/5m air cooled",
+      [
+        "https://www.weiching-tech.com/products/Oximig-Style-MIG-Torch-SBME.html",
+        "https://www.weiching-tech.com/products/Oximig-Style-MIG-Torch-SBME-5.html",
+        "https://www.weiching-tech.com/products/Oximig-Style-MIG-Torch-SBME-3.html"
+      ]
+    ],
+    [
+      "sumig style mig torch su – air cooled welding torch",
+      [
+        "https://www.weiching-tech.com/products/Sumig-Style-MIG-Torch-SU-1.html",
+        "https://www.weiching-tech.com/products/Sumig-Style-MIG-Torch-SU-3.html",
+        "https://www.weiching-tech.com/products/Sumig-Style-MIG-Torch-SU-2.html"
+      ]
+    ],
+    [
+      "cn-mtb 400ig ml/30° torch for fronius fns-g",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-400iG-ML-30L316-H57-4403504172-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-400iG-ML-30L616-H57-4403504174-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-400iG-ML-30L216-H57-4403503156-for-Fronius-FNS-G.html"
+      ]
+    ],
+    [
+      "cn-gx30g/gx40w nozzle 25mm for kemppi torches",
+      [
+        "https://www.weiching-tech.com/products/CN-GX30G-GX40W-Nozzle-ø16×61-OD25mm-W013930-for-Kemppi-GX303G-305G-GX403W-405W.html",
+        "https://www.weiching-tech.com/products/CN-GX30G-GX40W-Nozzle-ø15×57-OD25mm-W011478-for-Kemppi-GX303G-305G-GX403W-405W.html",
+        "https://www.weiching-tech.com/products/CN-GX30G-GX40W-Nozzle-ø19×61-OD25mm-W012143-for-Kemppi-GX303G-305G-GX403W-405W.html"
+      ]
+    ],
+    [
+      "contact tip e-cu m8 for fronius mtg320i/400i",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-M8-x-15x32x24mm-4200016472-for-Fronius-FNS-MTG320i-FNS-MTG400i-etc.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-M8-x-15x32x14mm-4200016468-for-Fronius-FNS-MTG320i-FNS-MTG400i-etc.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-M8-x-15x32x10mm-4200016466-for-Fronius-FNS-MTG320i-FNS-MTG400i-etc.html"
+      ]
+    ],
+    [
+      "copper nozzle 5/8 for attc lightning 250-550",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-Copper-5-8”159mm1-8Stickout-263″668mm-63-2662-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Nozzle-Copper-5-8”159mm-1-8Recess-288″73mm-63-2162-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Nozzle-Copper-5-8”159mm1-4”Stickout-251″638mm-63-2762-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "5/8 taper copper nozzle for tregaskiss tr300",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-5-8″1-8Stick-outTaperCopper0938″263401-8-62-for-Tregaskiss-TR300.html",
+        "https://www.weiching-tech.com/products/Nozzle-5-8″1-4Stick-outTaperCopper0938″251401-44-62-for-Tregaskiss-TR300.html",
+        "https://www.weiching-tech.com/products/Nozzle-5-8″1-8RecessTaperCopper0938″288401-4-62-for-Tregaskiss-TR300.html"
+      ]
+    ],
+    [
+      "tregaskiss tough gun style mig torch attc",
+      [
+        "https://www.weiching-tech.com/products/Tregaskiss-TOUGH-GUN-Style-MIG-Torch-ATTC.html",
+        "https://www.weiching-tech.com/products/Tregaskiss-TOUGH-GUN-Style-MIG-Torch-ATTC-2.html"
+      ]
+    ],
+    [
+      "sumig style mig torch su – air cooled 3m/4m/5m",
+      [
+        "https://www.weiching-tech.com/products/Sumig-Style-MIG-Torch-SU.html",
+        "https://www.weiching-tech.com/products/Sumig-Style-MIG-Torch-SU-4.html"
+      ]
+    ],
+    [
+      "tweco style mig torch tw 450a 10-15ft oem",
+      [
+        "https://www.weiching-tech.com/products/Tweco-Style-MIG-Torch-TW-6.html",
+        "https://www.weiching-tech.com/products/Tweco-Style-MIG-Torch-TW-1.html"
+      ]
+    ],
+    [
+      "tweco style mig torch tw 350a 10-15ft oem",
+      [
+        "https://www.weiching-tech.com/products/Tweco-Style-MIG-Torch-TW-5.html",
+        "https://www.weiching-tech.com/products/Tweco-Style-MIG-Torch-TW-3.html"
+      ]
+    ],
+    [
+      "sc120 plasma cutting tips 1.1mm 50-60a",
+      [
+        "https://www.weiching-tech.com/products/SC120-Plasma-11mm-Cutting-Tips-50-60A.html",
+        "https://www.weiching-tech.com/products/SC120-Plasma-11mm-Contact-Cutting-Tips-50-60A.html"
+      ]
+    ],
+    [
+      "sc120 plasma cutting tips 1.5mm 100-110a",
+      [
+        "https://www.weiching-tech.com/products/SC120-Plasma-15mm-Contact-Cutting-Tips-100-110A.html",
+        "https://www.weiching-tech.com/products/SC120-Plasma-15mm-Cutting-Tips-100-110A.html"
+      ]
+    ],
+    [
+      "sc120 plasma cutting tips 1.4mm 80-90a",
+      [
+        "https://www.weiching-tech.com/products/SC120-Plasma-14mm-Contact-Cutting-Tips-80-90A.html",
+        "https://www.weiching-tech.com/products/SC120-Plasma-14mm-Cutting-Tips-80-90A.html"
+      ]
+    ],
+    [
+      "17/18/26 tig gas lens ceramic cups size 8",
+      [
+        "https://www.weiching-tech.com/products/17-18-26-Series-TIG-Gas-Lens-Ceramic-Cups-Size-8.html",
+        "https://www.weiching-tech.com/products/17-18-26-Series-TIG-Short-Gas-Lens-Ceramic-Cups-Size-8.html"
+      ]
+    ],
+    [
+      "9/20/17/18/26 tig torch 10k pot module",
+      [
+        "https://www.weiching-tech.com/products/9-20-17-18-26-Series-TIG-Torch-Horizontal-10K-Pot-Module.html",
+        "https://www.weiching-tech.com/products/9-20-17-18-26-Series-TIG-Torch-Vertical-10K-Pot-Module.html"
+      ]
+    ],
+    [
+      "sc80 plasma cutting tips 1.0mm 40-50a | wewelder",
+      [
+        "https://www.weiching-tech.com/products/SC80-Plasma-10mm-Contact-Cutting-Tips-40-50A.html",
+        "https://www.weiching-tech.com/products/SC80-Plasma-10mm-Cutting-Tips-40-50A.html"
+      ]
+    ],
+    [
+      "17/18/26 tig stubby gas lens body 3.2mm",
+      [
+        "https://www.weiching-tech.com/products/17-18-26-Series-TIG-Stubby-Gas-Lens-Body-32mm.html",
+        "https://www.weiching-tech.com/products/17-18-26-Series-TIG-Stubby-Gas-Lens-Body-With-O-Ring-32mm.html"
+      ]
+    ],
+    [
+      "contact tip e-cu m8 fronius mtg320i/400i",
+      [
+        "https://www.weiching-tech.com/products/Contnet-Tip-E-Cu-M8-x-15x32x16mn-4200016469-for-Fronius-FNS-MTG320i-FNS-MTG400i-etc.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-M8-x-15x32x18mm-4200016470-for-Fronius-FNS-MTG320i-FNS-MTG400i-etc.html"
+      ]
+    ],
+    [
+      "gas diffuser ceramic tgr01001 for panasonic p350a",
+      [
+        "https://www.weiching-tech.com/products/Gas-Diffuser-Ceramic-TGR01001-for-Panasonic-P350A-P350A-Fume-Extraction.html",
+        "https://www.weiching-tech.com/products/Gas-Diffuser-Ceramic-TGR01001-for-Panasonic-P350A-Fume-Extraction.html"
+      ]
+    ],
+    [
+      "contact tip e-cu m8x30.5 for sumig su535/su595",
+      [
+        "https://www.weiching-tech.com/products/Contact-tip-E-Cu-SM8-Heavy-Duty-M8x305×08mm-09001370-for-Sumig-SU535-SU595.html",
+        "https://www.weiching-tech.com/products/Contact-tip-E-Cu-SM8-Heavy-Duty-M8x305×10mm-09001371-for-Sumig-SU535-SU595.html"
+      ]
+    ],
+    [
+      "cn-mtb 400ig torch for fronius fns-g",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-400iG-ML-15L427-H27-4403504170-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-400iG-ML-45L397-H88-4403504176-for-Fronius-FNS-G.html"
+      ]
+    ],
+    [
+      "cn-mtb 400ig ml/45° torch for fronius fns-g",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-400iG-ML-45L597-H88-4403504177-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-400iG-ML-45L297-H88-4403504175-for-Fronius-FNS-G.html"
+      ]
+    ],
+    [
+      "cn-mtb 330iw torch for fronius fns-w mig/mag",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-330iW-ML-15L273-H16-4403504186-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-330iW-ML-15L373-H16-4403504187-for-Fronius-FNS-W.html"
+      ]
+    ],
+    [
+      "m8 e-cu contact tip for sumig su535/su595",
+      [
+        "https://www.weiching-tech.com/products/Contact-tip-E-Cu-SM8-Heavy-Duty-M8x305×14mm-09001427-for-Sumig-SU535-SU595-etc.html",
+        "https://www.weiching-tech.com/products/Contact-tip-E-Cu-SM8-Heavy-Duty-M8x305×12mm-09001316-for-Sumig-SU535-SU595-etc.html"
+      ]
+    ],
+    [
+      "m6x28x0.8mm contact tip for binzel 240d/24kd",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M6x28x08mm-1400051-for-Binzel-240D-24KD-etc.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-E-CU-Aluminum-M6x28x08mm-1450001-for-Binzel-240D-24KD-etc.html"
+      ]
+    ],
+    [
+      "5/8 copper mig nozzle for tregaskiss tr400/tr500",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-5-8″5mm-RecessBottleneckCopper1062″295401-50-62-for-Tregaskiss-TR400-TR500.html",
+        "https://www.weiching-tech.com/products/Nozzle-5-8″FlushBottleneckCopper1062″276401-48-62-for-Tregaskiss-TR400-TR500.html"
+      ]
+    ],
+    [
+      "dual taper retaining head for tr400/tr500",
+      [
+        "https://www.weiching-tech.com/products/Dual-Taper-Heavy-Duty-Retaining-Head-404-26-for-Tregaskiss-TR400-TR500.html",
+        "https://www.weiching-tech.com/products/Dual-Taper-Heavy-Duty-Retaining-Head-404-32-for-Tregaskiss-TR400-TR500.html"
+      ]
+    ],
+    [
+      "contact tip e-cu al m8x1.5 for fronius torches",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-AL-M8-x-15x32x10mm-4200014750-for-Fronius-FNS-MTG320i-FNS-MTG400i-etc.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-AL-M8-x-15x32x16mm-4200014752-for-Fronius-FNS-MTG320i-FNS-MTG400i-etc.html"
+      ]
+    ],
+    [
+      "contact tip holder m8x25mm for trafimet plus555",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-Holder-M8x25mm-ME0400-for-Trafimet-PLUS555.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-Holder-Copper-M8x25mm-ME0402-for-Trafimet-PLUS555.html"
+      ]
+    ],
+    [
+      "yellow steel liner 1.2-1.6mm 3m for binzel 36kd",
+      [
+        "https://www.weiching-tech.com/products/Yellow-Steel-Liner-12-16mm-3m-1240041-for-Binzel-36KD-36KD-Fume-Extraction-etc.html",
+        "https://www.weiching-tech.com/products/Yellow-Steel-Liner-12-16mm-3m-HKR36KD-for-Binzel-36KD-Fume-Extraction.html"
+      ]
+    ],
+    [
+      "contact tip 1/16 1.6mm for miller m300-400",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-1-1616mm-206190-for-Miller-M300-400.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-Long-Tapered-1-1616mm-209030-for-Miller-M300-400.html"
+      ]
+    ],
+    [
+      "cn-mtb 320i g torch for fronius fns-g mig/mag",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-320i-G-ML-45L165-H75-4403503153-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-320i-G-ML-60L142-H101-4403504168-for-Fronius-FNS-G.html"
+      ]
+    ],
+    [
+      "front handle p350afefh for panasonic p350a torch",
+      [
+        "https://www.weiching-tech.com/products/Front-Handle-P350AFEFH-for-Panasonic-P350A-Fume-Extraction-1.html",
+        "https://www.weiching-tech.com/products/Front-Handle-P350AFEFH-for-Panasonic-P350A-Fume-Extraction.html"
+      ]
+    ],
+    [
+      "contact tip m8x43.5 for lincoln linc pro hde",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M8x435×10mm-W000345587-for-Lincoln-LINC-PRO-Curve-HDE.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M8x435×12mm-W000345589-for-Lincoln-LINC-PRO-Curve-HDE.html"
+      ]
+    ],
+    [
+      "cn-mtb 330iw mig torch for fronius fns-w",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-330iW-ML-45L255-H52-4403504190-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-330iW-ML-30L167-H31-4403504061-for-Fronius-FNS-W.html"
+      ]
+    ],
+    [
+      "cn-mtb 330iw ml/30° torch for fronius fns-w",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-330iW-ML-30L266-H33-4403504188-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-330iW-ML-30L366-H33-4403504189-for-Fronius-FNS-W.html"
+      ]
+    ],
+    [
+      "brass taper nozzle for tregaskiss tr400/tr500",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-5-8″1-8RecessTaperBrass1106″288401-71-62-for-Tregaskiss-TR400-TR500.html",
+        "https://www.weiching-tech.com/products/Nozzle-5-8″1-8Stick-outTaperBrass1106″263401-91-62-for-Tregaskiss-TR400-TR500.html"
+      ]
+    ],
+    [
+      "contact tip .030 0.8mm for attc lightning 250-550",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-Tapered-03008mm-63-1230-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-03008mm-63-1130-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "brass mig nozzle 5/8 for attc lightning 250-550",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-Thrded-Brass-5-8″159mm1-8Stickout-263″668mm-63-2662-TB-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Nozzle-Brass-5-8”159mm1-8”Stickout-263″668mm-63-2662-B-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "heavy duty 5/8 nozzle for lincoln linc300/400",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-Fixed-Heavy-Duty-5-8″159mm-KP23H-62-for-Lincoln-LINC300-LINC400.html",
+        "https://www.weiching-tech.com/products/Nozzle-Fixed-Heavy-Duty-5-8″159mm-KP23H-62F-for-Lincoln-LINC300-LINC400.html"
+      ]
+    ],
+    [
+      "brass bottleneck nozzle 1/2 for attc lightning",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-Brass-Bottleneck-1-2”127mm1-8Recess-288″73mm-63-2950-B-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Nozzle-Thrded-Brass-Bottleneck-1-2”127mm1-8Recess-288″73mm-63-2950B-T-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "tweco style mig torch rb - air cooled robotic torch",
+      [
+        "https://www.weiching-tech.com/products/Tweco-Style-MIG-Torch-RB.html",
+        "https://www.weiching-tech.com/products/Tweco-Style-MIG-Torch-RB-1.html"
+      ]
+    ],
+    [
+      "brass mig nozzle for tregaskiss tr300",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-1-2”1-8Stick-outBottleneckBrass0938″263401-48-50-for-Tregaskiss-TR300.html",
+        "https://www.weiching-tech.com/products/Nozzle-1-2”1-4Stick-outBottleneckBrass0938″250401-44-50-for-Tregaskiss-TR300.html"
+      ]
+    ],
+    [
+      "hd copper nozzle 5/8 for attc lightning 250-550",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-Thrded-HD-Copper-5-8″159mm1-4″Recess-300″762mm-64-2562-T-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Nozzle-HD-Copper-Bottleneck-5-8”159mm-1-8Stickout-263″668mm-64-2962-S-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "steel liner 1.0-1.2mm 5m for lincoln linc pro curve hde",
+      [
+        "https://www.weiching-tech.com/products/Steel-Liner-10-12mm-5m-W100000278-for-Lincoln-LINC-PRO-Curve-HDE.html",
+        "https://www.weiching-tech.com/products/Steel-Liner-10-12mm-5m-W100000284-for-Lincoln-LINC-PRO-Curve-HDE.html"
+      ]
+    ],
+    [
+      "5/8 brass taper nozzle for tregaskiss tr400/tr500",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-5-8″FlushTaperBrass1062″276401-88-62-for-Tregaskiss-TR400-TR500.html",
+        "https://www.weiching-tech.com/products/Nozzle-5-8″1-8Stick-outTaperBrass1062″263401-87-62-for-Tregaskiss-TR400-TR500.html"
+      ]
+    ],
+    [
+      "cn-mtb 250i w torch for fronius fns-w mig/mag",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-45L251-H72-4403504183-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-15L375-H22-4403504180-for-Fronius-FNS-W.html"
+      ]
+    ],
+    [
+      "cn-mtb 500i w torch for fronius fns-w mig/mag",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-500i-W-ML-60L154-H116-4403504202-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-500i-W-ML-45L280-H87-4403504199-for-Fronius-FNS-W.html"
+      ]
+    ],
+    [
+      "nozzle hd brass 5/8 for attc lightning 250-550",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-HD-Brass-5-8″159mm1-8Stickout-263″668mm-63-2262-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Nozzle-HD-Brass-5-8″159mm1-8″Recess-288″73mm-63-2362-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "cn-mtb 320i g mig torch for fronius fns-g",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-320i-G-ML-15L190-H22-4403503151-for-Fronius-FNS-G.html",
+        "https://www.weiching-tech.com/products/CN-MTB-320i-G-ML-30L181-H48-4403503152-for-Fronius-FNS-G.html"
+      ]
+    ],
+    [
+      "contact tip 3/32 2.4mm for attc lightning 250-550",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-Extra-3-3224mm-65-1193-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-3-3224mm-63-1193-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "corrugated pipe p350afec for panasonic p350a",
+      [
+        "https://www.weiching-tech.com/products/Corrugated-Pipe-P350AFEC-for-Panasonic-P350A-Fume-Extraction-1.html",
+        "https://www.weiching-tech.com/products/Corrugated-Pipe-P350AFEC-for-Panasonic-P350A-Fume-Extraction.html"
+      ]
+    ],
+    [
+      "nozzle ø17x79mm for fronius fns-al4000/aw5000",
+      [
+        "https://www.weiching-tech.com/products/Nozzle-ø17x79mm-4200015128-for-Fronius-FNS-AL4000-FNS-AW5000.html",
+        "https://www.weiching-tech.com/products/Nozzle-ø17x79mm-4200015130-for-Fronius-FNS-AL4000-FNS-AW5000.html"
+      ]
+    ],
+    [
+      "cucrzr contact tip .040 for attc lightning 250-550",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-Extra-CuCrZr-040″10mm-65-1340-for-ATTC-Lightning-250-550.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-04010mm-63-1340-for-ATTC-Lightning-250-550.html"
+      ]
+    ],
+    [
+      "cn-mtb 250i w mig torch for fronius fns-w",
+      [
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-15L275-H22-4403504179-for-Fronius-FNS-W.html",
+        "https://www.weiching-tech.com/products/CN-MTB-250i-W-ML-30L366-H47-4403504182-for-Fronius-FNS-W.html"
+      ]
+    ]
+  ],
+  "dupH": [
+    [
+      "proflex welding cable 70mm",
+      [
+        "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-25mm.html",
+        "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-16mm.html",
+        "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-50mm.html",
+        "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-70mm.html",
+        "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-35mm.html"
+      ]
+    ],
+    [
+      "sc80 plasma torch 6m",
+      [
+        "https://www.weiching-tech.com/products/SC80-CNC-Plasma-Torch-6m.html",
+        "https://www.weiching-tech.com/products/SC80-Plasma-Torch-6m.html"
+      ]
+    ],
+    [
+      "cb100 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/CB100-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/CB100-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "s75 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/S75-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/S75-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "p80 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/P80-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/P80-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "pt31 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/PT31-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/PT31-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "s75 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/S75-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/S75-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "pt40 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/PT40-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/PT40-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "pt31 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/PT31-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/PT31-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "sg51 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/SG51-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/SG51-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "pt40 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/PT40-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/PT40-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "s45 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/S45-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/S45-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "a141 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/A141-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/A141-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "cb150 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/CB150-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/CB150-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "pt80 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/PT80-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/PT80-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "ag60 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/AG60-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/AG60-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "a81 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/A81-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/A81-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "sp60 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/SP60-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/SP60-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "s45 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/S45-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/S45-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "a101 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/A101-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/A101-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "pt60 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/PT60-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/PT60-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "sp60 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/SP60-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/SP60-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "cb100 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/CB100-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/CB100-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "p80 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/P80-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/P80-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "ag60 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/AG60-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/AG60-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "cb150 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/CB150-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/CB150-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "a81 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/A81-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/A81-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "a141 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/A141-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/A141-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "a101 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/A101-Plasma-Cutting-Torch-1.html",
+        "https://www.weiching-tech.com/products/A101-Plasma-Cutting-Torch.html"
+      ]
+    ],
+    [
+      "sg51 plasma consumables",
+      [
+        "https://www.weiching-tech.com/products/SG51-Plasma-Consumables-1.html",
+        "https://www.weiching-tech.com/products/SG51-Plasma-Consumables.html"
+      ]
+    ],
+    [
+      "swan neck (p350afesn) for panasonic p350a fume extraction",
+      [
+        "https://www.weiching-tech.com/products/Swan-Neck-P350AFESN-for-Panasonic-P350A-Fume-Extraction-1.html",
+        "https://www.weiching-tech.com/products/Swan-Neck-P350AFESN-for-Panasonic-P350A-Fume-Extraction.html"
+      ]
+    ],
+    [
+      "front handle (p350afefh) for panasonic p350a fume extraction",
+      [
+        "https://www.weiching-tech.com/products/Front-Handle-P350AFEFH-for-Panasonic-P350A-Fume-Extraction-1.html",
+        "https://www.weiching-tech.com/products/Front-Handle-P350AFEFH-for-Panasonic-P350A-Fume-Extraction.html"
+      ]
+    ],
+    [
+      "contact tip holder (p350afecth) for panasonic p350a fume extraction",
+      [
+        "https://www.weiching-tech.com/products/Contact-Tip-Holder-P350AFECTH-for-Panasonic-P350A-Fume-Extraction.html",
+        "https://www.weiching-tech.com/products/Contact-Tip-Holder-P350AFECTH-for-Panasonic-P350A-Fume-Extraction-1.html"
+      ]
+    ],
+    [
+      "red steel liner 1.0-1.2mm 3m (otc350) for panasonic p350a fume extraction",
+      [
+        "https://www.weiching-tech.com/products/Red-Steel-Liner-10-12mm-3m-OTC350-for-Panasonic-P350A-Fume-Extraction.html",
+        "https://www.weiching-tech.com/products/Red-Steel-Liner-10-12mm-3m-OTC350-for-Panasonic-P350A-Fume-Extraction-1.html"
+      ]
+    ],
+    [
+      "pt80 plasma cutting torch",
+      [
+        "https://www.weiching-tech.com/products/PT80-Plasma-Cutting-Torch.html",
+        "https://www.weiching-tech.com/products/PT80-Plasma-Cutting-Torch-1.html"
+      ]
+    ],
+    [
+      "corrugated pipe (p350afec) for panasonic p350a fume extraction",
+      [
+        "https://www.weiching-tech.com/products/Corrugated-Pipe-P350AFEC-for-Panasonic-P350A-Fume-Extraction-1.html",
+        "https://www.weiching-tech.com/products/Corrugated-Pipe-P350AFEC-for-Panasonic-P350A-Fume-Extraction.html"
+      ]
+    ]
+  ]
+}

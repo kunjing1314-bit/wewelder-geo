@@ -1,0 +1,500 @@
+{
+  "format": "dsh-canvas-board",
+  "version": 1,
+  "id": "c-users-administrator-desktop-seo-geo-1v5zs5z",
+  "name": "C:\\Users\\Administrator\\Desktop\\SEO&GEO",
+  "style": {
+    "palette": [],
+    "font": "",
+    "tone": ""
+  },
+  "cards": [
+    {
+      "id": "adknbt",
+      "position": {
+        "x": 16152,
+        "y": 170
+      },
+      "file": "02_主站止血/产品正文深度抽样_40_20261201.md"
+    },
+    {
+      "id": "bfyxgp",
+      "position": {
+        "x": 20544,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页抽检_200_20261201.md"
+    },
+    {
+      "id": "cmjxgm",
+      "position": {
+        "x": 7856,
+        "y": 170
+      },
+      "file": "02_主站止血/P1修复包.md"
+    },
+    {
+      "id": "cxcjep",
+      "position": {
+        "x": 9808,
+        "y": 170
+      },
+      "file": "02_主站止血/_serp_20261204.json"
+    },
+    {
+      "id": "ddckvb",
+      "position": {
+        "x": 22008,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页渲染title抽样_120_20261201_summary.json"
+    },
+    {
+      "id": "ddvngr",
+      "position": {
+        "x": 11760,
+        "y": 170
+      },
+      "file": "02_主站止血/产品H1标题低相似_20261201.csv"
+    },
+    {
+      "id": "ecpvhp",
+      "position": {
+        "x": 1446,
+        "y": -7
+      },
+      "file": "docs/文本.md"
+    },
+    {
+      "id": "epahya",
+      "position": {
+        "x": 19080,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页全量一致性_20261201_summary.json"
+    },
+    {
+      "id": "fqhqty",
+      "position": {
+        "x": 59,
+        "y": 224
+      },
+      "file": "docs/00_README.md"
+    },
+    {
+      "id": "fxclxt",
+      "position": {
+        "x": 17128,
+        "y": 170
+      },
+      "file": "02_主站止血/产品身份复核表_补充8页_20261201.csv"
+    },
+    {
+      "id": "gadqbb",
+      "position": {
+        "x": 27864,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页渲染title抽样_7_20261201.json"
+    },
+    {
+      "id": "gaxgdp",
+      "position": {
+        "x": 23960,
+        "y": 170
+      },
+      "file": "02_主站止血/关键页渲染后H1_20261201.json"
+    },
+    {
+      "id": "ghqzae",
+      "position": {
+        "x": 19568,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页全量一致性_20261201_候选.json"
+    },
+    {
+      "id": "glooks",
+      "position": {
+        "x": 14200,
+        "y": 170
+      },
+      "file": "02_主站止血/产品数据错配_修复对照表_20261201.csv"
+    },
+    {
+      "id": "guuwtk",
+      "position": {
+        "x": 18104,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页全量一致性_20261201.csv"
+    },
+    {
+      "id": "hjdnnp",
+      "position": {
+        "x": 26400,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页标题DOM_对照ESAB3_20261201.json"
+    },
+    {
+      "id": "hnwtxb",
+      "position": {
+        "x": 23472,
+        "y": 170
+      },
+      "file": "02_主站止血/今日清单复验_20261201.json"
+    },
+    {
+      "id": "htaofw",
+      "position": {
+        "x": 16640,
+        "y": 170
+      },
+      "file": "02_主站止血/产品身份复核表_20261201.csv"
+    },
+    {
+      "id": "huddwf",
+      "position": {
+        "x": 5904,
+        "y": 170
+      },
+      "file": "02_主站止血/GSC_成效584与新闻页现状_20261201.md"
+    },
+    {
+      "id": "iaqslv",
+      "position": {
+        "x": 25424,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页产品数_99_20261201.csv"
+    },
+    {
+      "id": "ibbtti",
+      "position": {
+        "x": 18592,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页全量一致性_20261201.md"
+    },
+    {
+      "id": "imlbuh",
+      "position": {
+        "x": 13712,
+        "y": 170
+      },
+      "file": "02_主站止血/产品数据错配_27页核对_20261201.json"
+    },
+    {
+      "id": "jnlfek",
+      "position": {
+        "x": 887,
+        "y": -142
+      },
+      "file": "docs/00_运营策略.md"
+    },
+    {
+      "id": "kaoqxl",
+      "position": {
+        "x": 28352,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页渲染后H1_99_20261201.json"
+    },
+    {
+      "id": "lcfgwu",
+      "position": {
+        "x": 22496,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页补充发现_20261201.md"
+    },
+    {
+      "id": "lhyzme",
+      "position": {
+        "x": 14688,
+        "y": 170
+      },
+      "file": "02_主站止血/产品数据错配_修复对照表_20261201.md"
+    },
+    {
+      "id": "lopwqj",
+      "position": {
+        "x": 4928,
+        "y": 170
+      },
+      "file": "02_主站止血/GEO静态站深度诊断_geo.wewelder.com_2026-12-04.json"
+    },
+    {
+      "id": "lyikuj",
+      "position": {
+        "x": 3952,
+        "y": 170
+      },
+      "file": "02_主站止血/Bing诊断_20261201.md"
+    },
+    {
+      "id": "ofpdcc",
+      "position": {
+        "x": 21520,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页渲染title抽样_120_20261201.json"
+    },
+    {
+      "id": "ohjkdv",
+      "position": {
+        "x": 12736,
+        "y": 170
+      },
+      "file": "02_主站止血/产品描述抽样_100_20261201.json"
+    },
+    {
+      "id": "ophteg",
+      "position": {
+        "x": 22984,
+        "y": 170
+      },
+      "file": "02_主站止血/今日后台执行清单_20261201.md"
+    },
+    {
+      "id": "ozidrl",
+      "position": {
+        "x": 26888,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页标题DOM_示例BND3_20261201.json"
+    },
+    {
+      "id": "pnxvpy",
+      "position": {
+        "x": 6392,
+        "y": 170
+      },
+      "file": "02_主站止血/GTM_GA4核验_20261201.md"
+    },
+    {
+      "id": "qbudnd",
+      "position": {
+        "x": 3464,
+        "y": 170
+      },
+      "file": "02_主站止血/A1_21页正文Introduction核对_20261201.json"
+    },
+    {
+      "id": "ryqqae",
+      "position": {
+        "x": 1449,
+        "y": -425
+      },
+      "file": "01_落地页上线/状态.md"
+    },
+    {
+      "id": "smbgnc",
+      "position": {
+        "x": 27376,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页渲染title与raw对比_20261201.md"
+    },
+    {
+      "id": "stihnt",
+      "position": {
+        "x": 11272,
+        "y": 170
+      },
+      "file": "02_主站止血/site-page哈希页清单_20261201.md"
+    },
+    {
+      "id": "tetkxs",
+      "position": {
+        "x": 162,
+        "y": -579
+      },
+      "file": "docs/00_工作台.md"
+    },
+    {
+      "id": "uqzuow",
+      "position": {
+        "x": 24448,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页SEO审计_20261201.md"
+    },
+    {
+      "id": "urnjoa",
+      "position": {
+        "x": 9320,
+        "y": 170
+      },
+      "file": "02_主站止血/_rendered_titles_log.txt"
+    },
+    {
+      "id": "uvsvis",
+      "position": {
+        "x": 10296,
+        "y": 170
+      },
+      "file": "02_主站止血/_verify_log.txt"
+    },
+    {
+      "id": "vdevcf",
+      "position": {
+        "x": 15664,
+        "y": 170
+      },
+      "file": "02_主站止血/产品标题重复_20261201.json"
+    },
+    {
+      "id": "vgygwt",
+      "position": {
+        "x": 6880,
+        "y": 170
+      },
+      "file": "02_主站止血/H1复核更正_20261201.md"
+    },
+    {
+      "id": "vhbual",
+      "position": {
+        "x": 24936,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页raw_vs_渲染_ESAB3_20261201.json"
+    },
+    {
+      "id": "vrsloe",
+      "position": {
+        "x": 13224,
+        "y": 170
+      },
+      "file": "02_主站止血/产品描述渲染抽样_40_20261201.json"
+    },
+    {
+      "id": "vsvpxg",
+      "position": {
+        "x": 15176,
+        "y": 170
+      },
+      "file": "02_主站止血/产品数据错配_正文核对_20261201.json"
+    },
+    {
+      "id": "wddaql",
+      "position": {
+        "x": 4440,
+        "y": 170
+      },
+      "file": "02_主站止血/Bing验证诊断_20261130.md"
+    },
+    {
+      "id": "wilzqu",
+      "position": {
+        "x": 7368,
+        "y": 170
+      },
+      "file": "02_主站止血/Organization_schema_定稿_20261130.json"
+    },
+    {
+      "id": "wjwyeu",
+      "position": {
+        "x": 20056,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页抽检_200_20261201.csv"
+    },
+    {
+      "id": "wlyilh",
+      "position": {
+        "x": 21032,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页渲染title与raw对比_20261201.md"
+    },
+    {
+      "id": "xbkcae",
+      "position": {
+        "x": 25912,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页信息架构_20261201.md"
+    },
+    {
+      "id": "xbndsx",
+      "position": {
+        "x": 28840,
+        "y": 170
+      },
+      "file": "02_主站止血/分类页渲染后H1_99_20261201_summary.json"
+    },
+    {
+      "id": "xiquhg",
+      "position": {
+        "x": 5416,
+        "y": 170
+      },
+      "file": "02_主站止血/GEO静态站验收_geo.wewelder.com_2026-12-04.json"
+    },
+    {
+      "id": "xpxqme",
+      "position": {
+        "x": 17616,
+        "y": 170
+      },
+      "file": "02_主站止血/产品页403复测_20261201.json"
+    },
+    {
+      "id": "yfrnno",
+      "position": {
+        "x": 8344,
+        "y": 170
+      },
+      "file": "02_主站止血/SERP诊断_20261204.md"
+    },
+    {
+      "id": "yiwydr",
+      "position": {
+        "x": 8832,
+        "y": 170
+      },
+      "file": "02_主站止血/_inspect_4cats_20261201.json"
+    },
+    {
+      "id": "yotklx",
+      "position": {
+        "x": 12248,
+        "y": 170
+      },
+      "file": "02_主站止血/产品H1标题低相似_20261201.json"
+    },
+    {
+      "id": "zlwecs",
+      "position": {
+        "x": 10784,
+        "y": 170
+      },
+      "file": "02_主站止血/news_8_20261201.json"
+    }
+  ],
+  "sources": [
+    {
+      "downstream": "ecpvhp",
+      "upstream": "jnlfek",
+      "origin": "manual"
+    },
+    {
+      "downstream": "jnlfek",
+      "upstream": "fqhqty",
+      "origin": "manual"
+    },
+    {
+      "downstream": "jnlfek",
+      "upstream": "tetkxs",
+      "origin": "manual"
+    },
+    {
+      "downstream": "ryqqae",
+      "upstream": "jnlfek",
+      "origin": "manual"
+    }
+  ],
+  "notes": []
+}

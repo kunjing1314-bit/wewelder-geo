@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "generated": "2026-12-07",
+  "site": "https://geo.wewelder.com",
+  "url": "https://geo.wewelder.com/company",
+  "brand": {
+    "name": "WEWELDER",
+    "trademark": "52912751 (China, class 07)",
+    "relatedBrand": "CNAWELD",
+    "summary": "Welding torches and consumables for MIG, TIG, plasma and robotic welding, made for distributors who private-label."
+  },
+  "identity": [
+    {
+      "key": "legalNameZh",
+      "label": "Legal name (Chinese)",
+      "value": "常州卫承机械有限公司",
+      "grade": "A"
+    },
+    {
+      "key": "legalNameEn",
+      "label": "Legal name (English)",
+      "value": "Changzhou Weicheng Machinery Co., Ltd.",
+      "grade": "A"
+    },
+    {
+      "key": "brand",
+      "label": "Brand",
+      "value": "WEWELDER® (related brand: CNAWELD)",
+      "grade": "A"
+    },
+    {
+      "key": "region",
+      "label": "Region",
+      "value": "Changzhou, Jiangsu, China",
+      "grade": "A"
+    },
+    {
+      "key": "registeredAddress",
+      "label": "Registered address",
+      "value": "Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China",
+      "grade": "A"
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "value": "+86 185 0519 6937",
+      "grade": "A"
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "value": "sales@weiching-tech.com",
+      "grade": "A"
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "value": "https://geo.wewelder.com",
+      "grade": "A"
+    }
+  ],
+  "about": {
+    "short": "WEWELDER makes MIG, TIG and plasma torches and their wear parts, and supplies them to distributors, welding-equipment brands and repair shops that sell under their own label. The work is spec-driven: we match a torch, a consumable dimension and a packaging format, then keep them stable across repeat orders.",
+    "paragraphs": [
+      "Our range covers MIG/MAG torches and their consumables (contact tips, nozzles, diffusers, liners, swan necks, torch bodies), TIG torches and consumables, plasma cutting consumables, robotic and machine torch parts, welding cable, and gas-flow accessories. Parts are catalogued against the OEM references distributors already search by, so a cross-reference can be confirmed before an order is placed.",
+      "Manufacturing and quality rest on written specifications rather than on catalogue claims: a part is made to a drawing with defined material, thread, bore and tolerance, and each batch is checked against that drawing. RoHS, REACH and EMC test reports for representative parts are available on request.",
+      "Orders are handled as private-label programmes: artwork approval, specification lock, packing list and inspection record, with the same part number and dimensions on every repeat run. We quote on the drawing and the quantity, and we tell you which parameters must not drift between batches."
+    ]
+  },
+  "products": {
+    "modelLines": [
+      "MIG/MAG torches: Tweco, Binzel, ESAB, Kemppi, Fronius, Panasonic, OTC, Lincoln, Bernard, Miller, TBI, Trafimet, Tregaskiss/ATTC, Profax, Sumig, Oximig, Mechafin compatible series",
+      "MIG consumables: contact tips, gas nozzles, diffusers, insulators, liners, swan necks, torch bodies, tip adapters",
+      "TIG torches and consumables: WP series torches, collets, collet bodies, ceramic cups, back caps, tungsten",
+      "Plasma consumables: electrodes, nozzles, swirl rings, shields for P80, PT/AG/A/CB/S series",
+      "Robotic and machine torch parts, welding cable, gas flow meters and regulators",
+      "TIG cladding torches (hot/cold wire) and their components"
+    ],
+    "applications": [
+      {
+        "name": "Automotive and parts manufacturing",
+        "note": "Robotic MIG cells on 0.8-1.2 mm wire, high duty cycle, tip and nozzle wear is the dominant cost."
+      },
+      {
+        "name": "Structural steel and general fabrication",
+        "note": "350-500 A MIG, mixed wire sizes, nozzle spatter build-up and liner wear."
+      },
+      {
+        "name": "Shipbuilding and offshore",
+        "note": "Heavy-duty torches, long cables, salt-air exposure on connectors and liners."
+      },
+      {
+        "name": "Pressure vessels and process equipment",
+        "note": "TIG root passes and MIG fill, tight arc-length control, cup and tungsten life."
+      },
+      {
+        "name": "Rail, rolling stock and heavy vehicles",
+        "note": "Aluminium and stainless work, Teflon liners, push-pull or spool guns."
+      },
+      {
+        "name": "Construction and agricultural machinery",
+        "note": "Thick plate, high current, parts purchased in scheduled quantities."
+      },
+      {
+        "name": "Repair, maintenance and MRO",
+        "note": "Mixed torch fleets, cross-referencing by part number is the daily task."
+      },
+      {
+        "name": "Robotic and automated welding",
+        "note": "Fixed-torch geometry, repeatable tip change-over, machine torch bodies."
+      }
+    ]
+  },
+  "channels": []
+}

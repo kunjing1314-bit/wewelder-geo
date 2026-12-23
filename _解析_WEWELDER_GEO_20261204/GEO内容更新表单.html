@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEWELDER GEO 内容更新表单</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<style>
+:root{--navy:#03253f;--blue:#087fae;--cyan:#4ebfe2;--ink:#142732;--muted:#5b6d78;--line:#d9e5eb;--bg:#f2f7f9;--white:#fff;--green:#117a58;--red:#b42318;--amber:#9a6700;--radius:12px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.6}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:var(--blue)}.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}.topin{max-width:1440px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:14px}.brand{font-weight:800;color:var(--navy);letter-spacing:.03em}.brand span{color:var(--blue)}.local{margin-left:auto;font-size:12px;color:var(--green);background:#e9f7f1;border:1px solid #bfe6d6;padding:4px 10px;border-radius:99px}.shell{max-width:1440px;margin:auto;padding:34px 24px 50px}.intro{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:24px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);font-weight:700}.intro h1{font-size:clamp(26px,3vw,40px);line-height:1.2;margin:6px 0 8px;color:var(--navy)}.intro p{margin:0;color:var(--muted);max-width:760px}.steps{display:flex;gap:8px;flex-wrap:wrap}.steps span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 10px 30px rgba(3,37,63,.04)}.panel h2{font-size:18px;color:var(--navy);margin:0 0 16px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.mode{border:1px solid var(--line);background:#fff;border-radius:10px;padding:13px;text-align:left;color:var(--ink)}.mode span{display:block}.mode .mt{font-weight:700;color:var(--navy)}.mode .md{font-size:12px;color:var(--muted);margin-top:2px}.mode.active{border-color:var(--blue);background:#edf8fb;box-shadow:0 0 0 2px rgba(8,127,174,.1)}.fields{display:grid;gap:16px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:13px;font-weight:650;color:var(--navy);margin-bottom:6px}.field label span{color:var(--red)}.field input,.field textarea,.field select{width:100%;border:1px solid #bfd0d9;border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,127,174,.12)}.field textarea{min-height:92px;resize:vertical}.field textarea.code{min-height:260px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.65}.help{font-size:12px;color:var(--muted);margin-top:5px}.counter{float:right;font-weight:500;color:var(--muted)}.counter.good{color:var(--green)}.counter.bad{color:var(--red)}.library{background:linear-gradient(135deg,#edf8fb,#f7fbfc);border:1px solid #bfdde8;border-radius:10px;padding:15px;margin-bottom:20px}.librarytop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.librarytop strong{color:var(--navy);font-size:14px}.librarytop span{font-size:11px;color:var(--green);background:#e9f7f1;padding:3px 8px;border-radius:99px}.librarygrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}.librarygrid select{min-width:0;border:1px solid #b7ccd7;border-radius:8px;padding:9px 10px;background:#fff}.librarysource{font-size:12px;color:var(--muted);margin-top:8px}.subhead{border-top:1px solid var(--line);padding-top:18px;margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:10px}.subhead h3{margin:0;font-size:15px;color:var(--navy)}.smallbtn{border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:7px;padding:6px 10px;font-size:12px}.faqrow{border:1px solid var(--line);border-radius:9px;padding:13px;background:#f9fbfc;display:grid;gap:9px}.faqrow textarea{min-height:74px}.faqtop{display:flex;align-items:center;justify-content:space-between}.faqtop span{font-size:12px;font-weight:700;color:var(--muted)}.remove{border:0;background:none;color:var(--red);font-size:12px}.notice{border-radius:9px;padding:12px 14px;font-size:13px;margin-bottom:16px;display:none}.notice.show{display:block}.notice.error{background:#fff0ee;color:var(--red);border:1px solid #f3c4be}.notice.ok{background:#edf8f3;color:var(--green);border:1px solid #bfe6d6}.notice.info{background:#edf6fa;color:#21556e;border:1px solid #c6e2ed}.actions{border-top:1px solid var(--line);padding-top:18px;margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:10px 16px;font-weight:650}.btn:hover{background:#05698f}.btn.secondary{background:#fff;color:var(--blue)}.btn.secondary:hover{background:#edf8fb}.btn.warn{background:#fff;color:var(--red);border-color:#e4b7b1}.btn:disabled{opacity:.5;cursor:not-allowed}.folder{margin-top:16px;background:#f5f9fb;border:1px dashed #b7ccd7;border-radius:9px;padding:12px;font-size:12px;color:var(--muted)}.folder strong{color:var(--navy)}.filelist{margin:8px 0 0;padding-left:18px}.preview{position:sticky;top:82px}.previewbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.previewbar h2{margin:0}.previewbar span{font-size:12px;color:var(--muted)}#previewFrame{width:100%;height:690px;border:1px solid var(--line);border-radius:10px;background:#fff}.faqpreview{border:1px solid var(--line);border-radius:9px;padding:18px;background:#fff}.faqpreview h3{color:var(--navy);margin:0 0 8px}.faqpreview p{color:var(--muted);margin:0;white-space:pre-wrap}.log{margin-top:14px;background:var(--navy);color:#d6e9f2;border-radius:9px;padding:13px;font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;display:none;max-height:180px;overflow:auto}.guide{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guide div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px}.guide strong{display:block;color:var(--navy);font-size:13px}.guide span{font-size:12px;color:var(--muted)}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:1000px){.workspace{grid-template-columns:1fr}.preview{position:static}#previewFrame{height:560px}.intro{align-items:start;flex-direction:column}.guide{grid-template-columns:1fr}}
+@media(max-width:620px){.shell{padding:24px 14px}.topin{padding:12px 14px}.local{display:none}.panel{padding:17px}.row,.modes,.librarygrid{grid-template-columns:1fr}.field textarea.code{min-height:220px}.actions .btn{width:100%}.steps{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><div class="brand">WEWELDER<span>®</span> · GEO Content Studio</div><div class="local">100% 本地处理 · 不上传正文</div></div></header>
+<main class="shell">
+<section class="intro">
+<div><div class="eyebrow">Static GEO publishing</div><h1>填写内容，更新 GEO 静态站</h1><p>面向运营人员的中文表单，输出英文指南或 FAQ。授权选择本地 <strong>site</strong> 文件夹后，直接写入 HTML、内容数据与站点索引。</p></div>
+<div class="steps"><span>1 · 填写与校验</span><span>2 · 实时预览</span><span>3 · 授权写入</span></div>
+</section>
+<div class="workspace">
+<section class="panel">
+<div class="modes">
+<button class="mode active" data-mode="guide" type="button"><span class="mt">英文选型 / 故障指南</span><span class="md">生成 guide-*.html，并更新指南列表和 sitemap</span></button>
+<button class="mode" data-mode="faq" type="button"><span class="mt">买家 FAQ</span><span class="md">更新 faq.html 与 FAQPage 结构化数据</span></button>
+</div>
+<div id="notice" class="notice" role="status"></div>
+<section class="library">
+<div class="librarytop"><strong>过往资料 · 一键填充</strong><span>已整理 3 篇指南 + 6 组 FAQ</span></div>
+<div class="librarygrid"><select id="librarySelect" aria-label="选择预填内容"></select><button id="fillLibrary" class="smallbtn" type="button">一键填入表单</button></div>
+<div id="librarySource" class="librarysource">选择历史初稿，自动填写标题、Meta、正文、FAQ 和内链。填入后仍可编辑，发布前请人工复核。</div>
+</section>
+<div id="guidePanel" class="fields">
+<div class="field"><label for="title">英文标题 / Title <span>*</span><span id="titleCount" class="counter">0 / 60</span></label><input id="title" maxlength="100" placeholder="How to Choose a MIG Torch Liner"></div>
+<div class="row">
+<div class="field"><label for="slug">URL Slug <span>*</span></label><input id="slug" placeholder="mig-torch-liner"><div class="help">文件名为 guide-<strong>slug</strong>.html；相同 slug 会更新原页面。</div></div>
+<div class="field"><label for="date">发布日期 <span>*</span></label><input id="date" type="date"></div>
+</div>
+<div class="field"><label for="description">Meta Description <span>*</span><span id="descCount" class="counter">0 / 140–155</span></label><textarea id="description" maxlength="220" placeholder="A 140–155 character English summary with the product, selection criteria and buyer benefit."></textarea></div>
+<div class="field"><label for="h1">页面 H1 <span>*</span></label><input id="h1" placeholder="默认与标题一致"></div>
+<div class="field"><label for="lead">导语 / Lead <span>*</span></label><textarea id="lead" maxlength="240" placeholder="One short paragraph answering what the guide helps the buyer do."></textarea></div>
+<div class="field"><label for="body">正文 <span>*</span><span id="bodyCount" class="counter">0 字符</span></label><textarea id="body" class="code" placeholder="## Start with the wire diameter\nWrite a factual paragraph here.\n\n## Check the torch interface\n- Confirm the torch model\n- Measure the thread and length\n- Cross-reference the original part number"></textarea><div class="help">支持 <strong>## 标题</strong>、空行分段、列表、<strong>**加粗**</strong>、<strong>[文字](页面.html)</strong> 内链及 Markdown 表格。不支持原始 HTML。</div></div>
+<div class="subhead"><h3>页面内 FAQ</h3><button id="addFaq" class="smallbtn" type="button">+ 添加一组</button></div>
+<div id="faqRows" class="fields"></div>
+<div class="row">
+<div class="field"><label for="related">相关品类页</label><select id="related"><option value="mig-consumables.html">MIG consumables</option><option value="tig-torches.html">TIG torches</option><option value="plasma-consumables.html">Plasma consumables</option><option value="products.html">All product categories</option><option value="">不添加品类链接</option></select></div>
+<div class="field"><label for="author">作者</label><input id="author" value="Eason Wang"></div>
+</div>
+<div class="row">
+<div class="field"><label for="cta">CTA 按钮文字</label><input id="cta" value="Request a quotation"></div>
+<div class="field"><label for="source">事实来源 / 内部备注</label><input id="source" placeholder="仅存入草稿，不显示在页面"></div></div>
+</div>
+<div id="faqPanel" class="fields hidden">
+<div class="field"><label for="faqQuestion">英文问题 <span>*</span></label><input id="faqQuestion" placeholder="How do I choose the right liner material?"><div class="help">相同问题会更新已有答案，不会重复添加。</div></div>
+<div class="field"><label for="faqAnswer">英文答案 <span>*</span><span id="answerCount" class="counter">0 字符</span></label><textarea id="faqAnswer" maxlength="1200" placeholder="Answer directly in the first sentence, then give the selection criteria or the next action."></textarea><div class="help">建议 40–80 个英文单词；只写已核实事实，不写未确认价格、认证、客户名或交期。</div></div>
+<div class="field"><label for="faqSource">事实来源 / 内部备注</label><input id="faqSource" placeholder="仅存入内容数据，不显示在页面"></div>
+</div>
+<div class="actions">
+<button id="updateBtn" class="btn" type="button">选择 site 文件夹并更新</button>
+<button id="previewBtn" class="btn secondary" type="button">刷新预览</button>
+<button id="downloadBtn" class="btn secondary" type="button">下载生成文件</button>
+<button id="exportBtn" class="btn secondary" type="button">导出草稿</button>
+<button id="importBtn" class="btn secondary" type="button">导入草稿</button>
+<button id="clearBtn" class="btn warn" type="button">清空</button>
+<input id="importFile" type="file" accept="application/json,.json" class="hidden">
+</div>
+<div class="folder"><strong>写入位置：</strong><span id="folderName">尚未授权文件夹</span><br>需使用 Edge 或 Chrome，并选择包含 index.html、guides.html、faq.html、sitemap.xml 的 site 文件夹。线上发布仍需随后部署该目录。<ul id="fileList" class="filelist"><li>指南：页面文件 + guides.html + sitemap.xml + data/content.json</li><li>FAQ：faq.html + data/faq.json + data/content.json</li></ul></div>
+<div id="log" class="log"></div>
+</section>
+<aside class="panel preview">
+<div class="previewbar"><h2>实时预览</h2><span>仅预览，不会自动写入</span></div>
+<iframe id="previewFrame" title="指南预览" sandbox="allow-scripts"></iframe>
+<div id="faqPreview" class="faqpreview hidden"><h3></h3><p></p></div>
+</aside>
+</div>
+<section class="guide">
+<div><strong>① 内容先过事实校验</strong><span>不要填写未确认的认证、成立年份、客户名、供应商名、具体价格或保证交期。</span></div>
+<div><strong>② 更新不会直接上线</strong><span>表单只修改你授权的本地文件。检查无误后，再部署到 Cloudflare Pages 等静态托管。</span></div>
+<div><strong>③ 可用 Node 重新构建</strong><span>内容同步保存到 data/content.json，后续构建不会丢失表单新增的指南和 FAQ。</span></div>
+</section>
+<div class="footer">WEWELDER GEO Content Studio · Local-first static publishing</div>
+</main>
+<script type="application/json" id="libraryData">
+{
+  "version": 1,
+  "updated": "2026-12-04",
+  "guides": [
+    {
+      "id": "mig-consumables",
+      "label": "P0 · MIG 焊枪耗材指南",
+      "source": "03_持续运营/初稿_MIG耗材指南_20261201.md；官网 FAQ 02.03、02.04、03.01–03.03",
+      "record": {
+        "title": "MIG Torch Consumables: Tips, Nozzles & Liners | WEWELDER",
+        "slug": "mig-torch-consumables",
+        "date": "2026-12-04",
+        "description": "How MIG contact tips, nozzles, liners and diffusers work together — and how to match them to Binzel-, Tweco-, Kemppi- and Fronius-style torches.",
+        "h1": "MIG Torch Consumables Explained: Contact Tips, Nozzles, Liners and Diffusers",
+        "lead": "Learn how contact tips, nozzles, liners, diffusers and insulators work together, how to match them to your torch and when to replace them.",
+        "body": "A MIG torch is a wear item. The machine may last for years, but the parts at the hot end decide whether the arc stays stable through a shift. Buying the wrong tip or liner can cause porosity, spatter, wire jams and downtime.\n\n## 1. The five consumables in a MIG torch\nA standard MIG torch has five main wear parts:\n\n1. **Contact tip** — guides the wire and transfers current to it.\n2. **Nozzle** — directs shielding gas around the weld pool.\n3. **Liner** — guides the wire from the feeder to the torch.\n4. **Diffuser** — distributes gas and supports the tip and nozzle.\n5. **Insulator** — isolates the nozzle from the torch body.\n\nEach part has a different wear pattern. Replacing all five on a calendar is wasteful; replacing none until the weld fails is worse.\n\n## 2. Contact tips: size, material and replacement\nThe contact tip must match the wire diameter, torch interface and working current. A 1.0 mm tip is intended for 1.0 mm wire; an oversized bore can cause inconsistent electrical contact, while an undersized bore increases friction and the risk of jams.\n\n| Material | Conductivity | Wear resistance | Typical use |\n|---|---|---|---|\n| E-Cu | High | Moderate | Light or intermittent work |\n| CuCrZr | High | Higher at elevated temperature | Production and higher duty cycle |\n\nReplace a tip when wire feed becomes erratic, the arc wanders, spatter increases, or the bore is visibly oval or enlarged. There is no universal interval: current, wire quality, duty cycle and setup all affect service life.\n\n## 3. Nozzles: access and gas coverage\nA tapered nozzle improves access in corners and narrow joints. A cylindrical nozzle can provide wider gas coverage and better visibility in some positions. The best choice depends on joint access and the torch front end.\n\nCheck the nozzle when porosity appears, spatter bridges the bore, or gas coverage cannot be restored by cleaning. Inspect the insulator whenever the nozzle is removed.\n\n## 4. Liners: material, diameter and length\nThe liner carries wire from the feeder to the torch. Steel liners are commonly used for carbon steel and stainless wire. Teflon liners reduce friction for aluminium and softer wires; aluminium liners are another option in some setups.\n\nMatch the liner to:\n\n- wire type and diameter;\n- torch length and connection;\n- the bends in the working setup;\n- the original part number where available.\n\nA liner that is too short can pull at the torch; excess length can kink. Replace it when feeding remains inconsistent after the contact tip and feed rolls have been checked. See our [MIG consumables category](mig-consumables.html) for the main product families.\n\n## 5. Diffusers and insulators\nThe diffuser distributes gas and holds the tip and nozzle in their intended positions. The insulator separates the nozzle from the torch body.\n\nInspect these parts whenever you change a tip or nozzle. Replace cracked, burned, loose or otherwise damaged components. A loose front end can disturb both electrical contact and gas coverage.\n\n## 6. What Binzel-style and Tweco-style mean\nAftermarket consumables described as Binzel-style, Tweco-style, Kemppi-style or Fronius-style are designed to fit the corresponding torch family. They are not original-brand parts unless explicitly stated.\n\nWhen ordering, provide:\n\n1. the torch model or family;\n2. the part number being replaced;\n3. wire material and diameter;\n4. current range and torch length for liners;\n5. a photo or drawing if the interface is unclear.\n\nWEWELDER is an independent brand. Third-party names and part numbers are used only for identification and cross-reference.\n\n## 7. Replacement inspection: a practical starting point\nThe intervals below are inspection prompts, not a warranty or a fixed replacement schedule.\n\n| Part | Light repair | Production |\n|---|---|---|\n| Contact tip | Inspect regularly | Inspect each shift |\n| Nozzle | Clean as required | Inspect frequently for spatter |\n| Liner | Inspect when feeding changes | Inspect after repeated feeding issues |\n| Diffuser | Inspect during front-end service | Inspect during front-end service |\n| Insulator | Inspect when the nozzle is removed | Inspect when the nozzle is removed |\n\nHigh current, poor wire quality, contamination and difficult torch routing can shorten service life.\n\n## 8. Troubleshooting four common failures\n**Porosity:** check gas flow, nozzle condition, diffuser seating and draughts.\n\n**Spatter build-up:** check welding parameters and gas, then clean or replace a damaged nozzle.\n\n**Wire jam:** check liner length and condition, feed rolls and contact-tip size.\n\n**Unstable arc:** check contact-tip wear, work return connection and wire feed.\n\n## 9. How to order the right part\nIdentify the torch family, note the old part number, confirm wire diameter and current, and specify torch length for liners. If you are unsure, send a photo and the torch model so the interface can be checked before quotation.\n\nWEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd., a welding torch and consumables manufacturer based in Changzhou, China. [Send your part number and torch model](contact.html) for a compatibility check.",
+        "faqs": [
+          {
+            "q": "How often should I replace a MIG contact tip?",
+            "a": "Replace on condition: erratic wire feed, increasing spatter, an unstable arc or a visibly enlarged or oval bore. In production, keep spares and inspect the tip regularly."
+          },
+          {
+            "q": "Can I use a contact tip from another brand?",
+            "a": "Only when the thread, length and bore match the torch. A style reference identifies an interface family, not original-brand manufacture or automatic compatibility."
+          },
+          {
+            "q": "What happens if the contact tip is too large?",
+            "a": "An oversized bore can allow inconsistent electrical contact between the tip and wire, contributing to arc instability and spatter. Match the nominal tip size to the wire."
+          },
+          {
+            "q": "How long should a MIG torch liner be?",
+            "a": "Match the liner to the torch length and connection. A short liner can pull at the torch, while excess length can kink and increase feeding resistance."
+          },
+          {
+            "q": "Why does my nozzle turn black?",
+            "a": "Heat and spatter commonly cause discolouration. Clean the nozzle and replace it if the bore is damaged or gas coverage cannot be restored."
+          },
+          {
+            "q": "How do I confirm compatibility?",
+            "a": "Send the torch model, old part number, wire material and diameter. A photo or dimensioned drawing helps confirm the interface before quotation."
+          }
+        ],
+        "related": "mig-consumables.html",
+        "author": "Eason Wang",
+        "cta": "Send your part number",
+        "source": "03_持续运营/初稿_MIG耗材指南_20261201.md；官网 FAQ 02.03、02.04、03.01–03.03"
+      }
+    },
+    {
+      "id": "mig-torch-selection",
+      "label": "P0 · MIG 焊枪选型与冷却",
+      "source": "官网 FAQ 01.02、01.05、02.01、02.02、05.02（weiching-tech.com/support.html）",
+      "record": {
+        "title": "MIG Torch Selection: Current, Cooling & Cable | WEWELDER",
+        "slug": "mig-torch-selection",
+        "date": "2026-12-04",
+        "description": "Choose a MIG/MAG torch by current, duty cycle, cooling, cable length, connection and wear parts. Prepare the details for a precise compatibility review.",
+        "h1": "How to Choose a MIG/MAG Torch: Current, Cooling, Cable and Connection",
+        "lead": "Specify the complete torch system for your actual workload, including cooling, cable routing, power-source connection and the wear-part package.",
+        "body": "A MIG/MAG torch should be selected as part of a complete welding system. A familiar connector or a similar appearance does not establish suitability for the working current, duty cycle, cable routing or wear parts.\n\nStart with the job, then confirm the interface. This approach makes the quotation and sample review more precise.\n\n## 1. Start with the process and application\nRecord the process, base material, wire diameter, shielding gas and typical working pattern. State whether the job is intermittent repair, repeated fabrication or sustained production.\n\nThese details affect heat load, torch access and consumable selection. They are more useful than a broad request for a heavy-duty torch.\n\n## 2. Use actual current and duty cycle\nStart with the current you normally use and the time the torch runs within the working cycle. A brief peak current does not describe the sustained load.\n\nConfirm the torch rating against its specification and the power-source operating limits. The complete system is only as suitable as its actual working point and cooling arrangement.\n\n## 3. Compare air-cooled and water-cooled torches\n| Consideration | Air-cooled torch | Water-cooled torch |\n|---|---|---|\n| System | Simpler installation | Requires cooling equipment |\n| Maintenance | Fewer supporting components | Cooler, hoses and coolant need attention |\n| Access and routing | Often simpler for light work | Depends on hose and cable routing |\n| Selection basis | Actual heat load and duty | Actual heat load and duty |\n\nDo not choose cooling from current alone. Torch access, cable routing, maintenance preference and the complete duty cycle all matter.\n\n## 4. Specify cable, connection and routing\nProvide cable length, power-source-end connection, plug or connector reference and any routing constraints. Photos of both ends help separate visible geometry from details that still need confirmation.\n\nFor a custom request, include a marked drawing and the torch or OEM reference. If the installation has tight bends or limited space, describe them before the sample is approved.\n\n## 5. Confirm the wear-part package\nThe torch and its consumables should be reviewed together. Identify the contact tip, nozzle, liner and diffuser system, including dimensions and original references where available.\n\nOur [MIG torch consumables guide](guide-mig-torch-consumables.html) explains how these parts affect feeding, electrical contact and gas coverage. A torch quotation that ignores the wear-part interface can create avoidable purchasing work later.\n\n## 6. Which features can be reviewed for customization\nCable assembly, connection interface, handle configuration, cooling arrangement, wear-part package and identification labels can be evaluated against the application.\n\nFeasibility depends on the complete system and order requirements. Record the approved configuration in the technical confirmation rather than assuming that every option is interchangeable.\n\n## 7. Prepare the RFQ inputs\n| Input | What to provide |\n|---|---|\n| Application | Process, base material, wire and workload |\n| Working point | Current, duty cycle and cooling method |\n| Identification | Torch or OEM reference and label photos |\n| Mechanical details | Cable length, connections and routing constraints |\n| Purchasing | Quantity, destination and required arrival date |\n\nPDF is useful for marked dimensions and notes. STEP or IGES can support three-dimensional geometry. Add photographs of the complete assembly, connection ends and labels.\n\n## 8. Approve the sample and control changes\nCheck identification, critical dimensions and assembly fit first. Then test under representative settings and duty conditions, recording wire, gas, current, cooling and observed wear.\n\nAfter approval, reference the sample and drawing revision in the next order. Identify every change to dimensions, materials, connectors or packaging before production.\n\n## 9. A practical final check\nBefore requesting a quotation, make sure the model, working point, connections, wear parts, quantity and destination are all covered. Unknown dimensions can be reviewed, but unknown application conditions should not be hidden behind a generic torch name.\n\nWEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd., a welding torch and consumables manufacturer based in Changzhou, China. [Send your torch reference and application](contact.html) for a configuration review.",
+        "faqs": [
+          {
+            "q": "How do I choose a MIG/MAG torch current rating?",
+            "a": "Start with actual welding current, duty cycle, wire diameter, shielding gas and working pattern. Select cooling and capacity for the sustained load, then confirm the final rating against the torch specification and power-source limits."
+          },
+          {
+            "q": "When should I compare air-cooled and water-cooled torches?",
+            "a": "Compare them when heat load, access, cable routing and maintenance affect the job. Air cooling simplifies the system; water cooling adds equipment and maintenance. The complete duty cycle matters more than current alone."
+          },
+          {
+            "q": "What should a custom torch RFQ include?",
+            "a": "Include process, current, duty cycle, cooling, cable length, power-source connection, torch or OEM reference, quantity and destination. Photos of both ends and a marked drawing improve the review."
+          },
+          {
+            "q": "Which torch features can be customized?",
+            "a": "Cable assembly, connection interface, handle configuration, cooling, wear-part package and labels can be reviewed. Feasibility depends on the complete system and must be recorded in the technical confirmation."
+          },
+          {
+            "q": "Why should the wear-part package be confirmed with the torch?",
+            "a": "Contact tips, nozzles, liners and diffusers determine the service interface and affect feeding, electrical contact and gas coverage. Confirming them with the torch reduces later compatibility work."
+          },
+          {
+            "q": "How should I evaluate a torch sample?",
+            "a": "Check identification, dimensions and fit, then test under representative current, duty cycle, wire, gas and cooling. Record the results and reference the approved sample and revision in later orders."
+          }
+        ],
+        "related": "mig-consumables.html",
+        "author": "Eason Wang",
+        "cta": "Request a torch review",
+        "source": "官网 FAQ 01.02、01.05、02.01、02.02、05.02（weiching-tech.com/support.html）"
+      }
+    },
+    {
+      "id": "consumable-compatibility",
+      "label": "P0 · 焊接与切割配件兼容指南",
+      "source": "官网 FAQ 01.01–01.04、02.03–02.06、04.02、04.04、04.05",
+      "record": {
+        "title": "Welding Consumable Compatibility Guide | WEWELDER",
+        "slug": "welding-consumable-compatibility",
+        "date": "2026-12-04",
+        "description": "Match MIG, TIG and plasma consumables by torch model, OEM reference, dimensions and operating conditions. Avoid guesswork based on similar appearance.",
+        "h1": "How to Match Welding and Cutting Consumables to Your Torch",
+        "lead": "Use model, interface, dimensions and application details to match MIG, TIG and plasma consumables instead of relying on appearance alone.",
+        "body": "A similar appearance does not prove compatibility. Thread engagement, seating position, internal passages, material and operating conditions can differ even when two parts look alike.\n\nA reliable review starts with the complete system: torch, reference part, application and the dimensions that define the interface.\n\n## 1. Prepare the identification checklist\nBefore requesting a replacement, collect:\n\n1. torch and related equipment model;\n2. OEM or original part reference;\n3. clear photographs of the complete part and connection ends;\n4. process, base material and workload;\n5. current, duty cycle and cooling where relevant;\n6. critical dimensions and quantity.\n\nUnknown dimensions can be reviewed later. Clear identification of what is known gives the review a useful starting point.\n\n## 2. Identify a MIG contact tip\nProvide the torch model or OEM reference, wire diameter, tip thread, overall length and a clear side-profile photograph.\n\nWire diameter alone is not enough. Similar tips can differ in thread engagement and seating position, changing how the front end fits and performs. Our [MIG consumables guide](guide-mig-torch-consumables.html) explains the role of the tip within the complete front end.\n\n## 3. Select the correct MIG liner\nIdentify wire type and diameter, liner length, torch model and both end fittings. Check whether the application uses a replaceable liner and how it is retained.\n\nIf you measure the removed liner, first note its installed routing and end positions. Incorrect sizing, tight bends, debris, poor feeding and inaccurate trimming can all increase friction or blockage.\n\n## 4. Match TIG front-end consumables\nRecord the torch model, collet and collet-body sizes, back-cap style, ceramic cup size and tungsten diameter.\n\nGas-lens and standard arrangements should not be treated as interchangeable without checking the complete front-end assembly. Review the collet, body, cup and back cap together rather than matching only the outside diameter. See our [TIG torch page](tig-torches.html) for the main product family.\n\n## 5. Match plasma consumables to the cutting system\nElectrodes, nozzles, swirl components and shields are designed around a specific torch and operating range.\n\nProvide the power-source and torch model, OEM references and cutting current. Avoid mixing parts from different systems merely because their outside appearance is similar. Our [plasma consumables page](plasma-consumables.html) explains the main wear-part groups.\n\n## 6. Understand brand-style references\nThird-party brand and model references identify compatibility and help buyers locate a required style. Unless explicitly stated otherwise, they do not indicate manufacture, endorsement or supply by the referenced brand owner.\n\nWEWELDER is an independent brand. A style reference should narrow the search, not replace a dimensional and application review.\n\n## 7. Use drawings and photographs effectively\nA dimensioned drawing helps review geometry, interfaces and tolerances. For compatibility, also provide the torch or equipment model, OEM reference and application; a drawing alone does not establish material, electrical or thermal requirements.\n\n| File or record | Useful purpose |\n|---|---|\n| PDF | Marked dimensions and notes |\n| STEP or IGES | Three-dimensional geometry |\n| Complete assembly photo | Overall identification |\n| Connection-end photos | Interface details |\n| Label photo | Model and reference confirmation |\n\nState the drawing revision or date so the review uses the intended version.\n\n## 8. Evaluate the sample before volume ordering\nCheck identification, critical dimensions and assembly fit first. Then test under representative settings and duty conditions, recording wire or electrode size, gas, current, cooling and observed wear.\n\nShare successful results and failures so the production specification reflects the approved sample. Reference the sample and drawing revision in later orders.\n\n## 9. What to do if a received part does not fit\nStop installation if forcing the part could damage the torch or related equipment. Send the order reference, product label, comparison photos, key dimensions and model information.\n\nDescribe exactly where the fit fails so the interface can be reviewed before another replacement is selected. Verify product references, revisions, quantities, packaging and delivery details on the consolidated order confirmation.\n\nWEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd., a welding torch and consumables manufacturer based in Changzhou, China. [Send your reference photos and dimensions](contact.html) for a compatibility review.",
+        "faqs": [
+          {
+            "q": "Can you review a consumable from a drawing alone?",
+            "a": "A dimensioned drawing is a useful starting point for geometry and tolerances. Compatibility also requires the torch or equipment model, OEM reference and application because a drawing alone does not establish material, electrical or thermal requirements."
+          },
+          {
+            "q": "What information identifies a MIG contact tip?",
+            "a": "Provide the torch model or OEM reference, wire diameter, thread, overall length and a clear side-profile photograph. Similar tips can differ in thread engagement and seating position."
+          },
+          {
+            "q": "How do I select the correct MIG liner?",
+            "a": "Identify wire type and diameter, liner length, torch model and both end fittings. Note the installed routing and end positions before measuring the removed liner."
+          },
+          {
+            "q": "Which details matter when matching TIG consumables?",
+            "a": "Record torch model, collet and collet-body sizes, back-cap style, ceramic cup size and tungsten diameter. Check the complete front-end assembly before treating gas-lens and standard parts as interchangeable."
+          },
+          {
+            "q": "Do brand-style references mean the parts are original OEM products?",
+            "a": "No. They identify compatibility and product style. Unless explicitly stated otherwise, they do not indicate manufacture, endorsement or supply by the referenced brand owner."
+          },
+          {
+            "q": "What should I do if a received part does not fit?",
+            "a": "Stop installation if forcing could cause damage. Send the order reference, product label, comparison photos, dimensions and model details, and describe where the fit fails."
+          }
+        ],
+        "related": "products.html",
+        "author": "Eason Wang",
+        "cta": "Request a compatibility review",
+        "source": "官网 FAQ 01.01–01.04、02.03–02.06、04.02、04.04、04.05"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "id": "torch-current",
+      "label": "FAQ · MIG 焊枪电流等级",
+      "source": "官网 FAQ 02.01",
+      "record": {
+        "question": "How do I choose a MIG/MAG torch current rating?",
+        "answer": "Start with actual welding current, duty cycle, wire diameter, shielding gas and working pattern. Select cooling and capacity for the sustained load, then confirm the final rating against the torch specification and power-source operating limits.",
+        "source": "https://www.weiching-tech.com/support.html#selection"
+      }
+    },
+    {
+      "id": "torch-cooling",
+      "label": "FAQ · 风冷与水冷焊枪",
+      "source": "官网 FAQ 02.02",
+      "record": {
+        "question": "When should I compare air-cooled and water-cooled torches?",
+        "answer": "Compare them when heat load, torch access, cable routing and maintenance preferences affect the job. Air cooling simplifies the system, while water cooling adds equipment and maintenance requirements. The complete duty cycle matters more than current alone.",
+        "source": "https://www.weiching-tech.com/support.html#selection"
+      }
+    },
+    {
+      "id": "contact-tip-identification",
+      "label": "FAQ · 导电嘴识别资料",
+      "source": "官网 FAQ 02.03",
+      "record": {
+        "question": "What information identifies a MIG contact tip?",
+        "answer": "Provide the torch model or OEM reference, wire diameter, tip thread, overall length and a clear side-profile photograph. Similar tips can differ in thread engagement and seating position, so wire diameter alone is not enough.",
+        "source": "https://www.weiching-tech.com/support.html#selection"
+      }
+    },
+    {
+      "id": "liner-selection",
+      "label": "FAQ · 送丝管选型",
+      "source": "官网 FAQ 02.04",
+      "record": {
+        "question": "How do I select the correct MIG liner?",
+        "answer": "Identify wire type and diameter, liner length, torch model and both end fittings. Check how the liner is retained, and note its installed routing and end positions before measuring the removed liner.",
+        "source": "https://www.weiching-tech.com/support.html#selection"
+      }
+    },
+    {
+      "id": "tig-matching",
+      "label": "FAQ · TIG 配件匹配",
+      "source": "官网 FAQ 02.05",
+      "record": {
+        "question": "Which details matter when matching TIG consumables?",
+        "answer": "Record the torch model, collet and collet-body sizes, back-cap style, ceramic cup size and tungsten diameter. Gas-lens and standard arrangements should not be treated as interchangeable without checking the complete front-end assembly.",
+        "source": "https://www.weiching-tech.com/support.html#selection"
+      }
+    },
+    {
+      "id": "oem-without-sample",
+      "label": "FAQ · 无样品能否按 OEM 号识别",
+      "source": "官网 FAQ 01.03",
+      "record": {
+        "question": "Can you identify a replacement from an OEM reference without a physical sample?",
+        "answer": "An OEM or equipment reference can narrow the search, especially with clear photos and key dimensions. A physical sample may still be needed when connector geometry, internal passages or wear-part interfaces cannot be verified reliably from documents.",
+        "source": "https://www.weiching-tech.com/support.html#engineering"
+      }
+    }
+  ]
+}
+
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var LIBRARY=JSON.parse($("libraryData").textContent);
+var state={mode:"guide",dir:null,slugTouched:false,h1Touched:false,faqs:[{q:"",a:""}]};
+var guideFields=["title","slug","date","description","h1","lead","body","related","author","cta","source"];
+var ORG={"@context":"https://schema.org","@type":"Organization","@id":"https://www.wewelder.com/#organization",name:"Changzhou Weicheng Machinery Co., Ltd.",legalName:"Changzhou Weicheng Machinery Co., Ltd.",url:"https://www.weiching-tech.com",brand:{"@type":"Brand",name:"WEWELDER"}};
+var RELATED={"mig-consumables.html":"MIG consumables","tig-torches.html":"TIG torches","plasma-consumables.html":"Plasma consumables","products.html":"All product categories"};
+var PREVIEW_CSS="body{font-family:Arial,sans-serif;color:#142732;line-height:1.65;margin:0}main{max-width:760px;margin:35px auto;padding:0 24px}h1{color:#03253f;line-height:1.2;font-size:32px}h2{color:#03253f;margin-top:32px}h3{color:#03253f}.lead{font-size:17px;color:#526874}.meta{font-size:12px;color:#6b7d86}.faq details{border:1px solid #d9e5eb;border-radius:7px;padding:12px;margin:8px 0}.faq summary{font-weight:700;color:#03253f}.faq .a{margin-top:8px;color:#526874}.note{background:#eaf6fb;border-left:4px solid #087fae;padding:13px;margin:22px 0}.btn{display:inline-block;background:#087fae;color:white;padding:9px 14px;text-decoration:none;border-radius:6px;margin:10px 8px 0 0}.btn.ghost{background:white;color:#087fae;border:1px solid #087fae}li{margin:5px 0}.table-wrap{overflow:auto;margin:18px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #d9e5eb;padding:9px;text-align:left}th{background:#eaf4f8;color:#03253f}main a{color:#087fae}";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function slugify(s){return s.toLowerCase().trim().replace(/^guide-/,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70)}
+function filename(r){return"guide-"+r.slug+".html"}
+function showNotice(text,type){var n=$("notice");n.textContent=text;n.className="notice show "+(type||"info")}
+function clearNotice(){$("notice").className="notice"}
+function libraryItems(){return state.mode==="guide"?LIBRARY.guides:LIBRARY.faqs}
+function showLibrarySource(){var item=libraryItems().find(function(x){return x.id===$("librarySelect").value});if(!item){$("librarySource").textContent="请选择一份预填资料。";return}var extra=state.mode==="guide"?" · 约 "+item.record.body.split(/\s+/).filter(Boolean).length+" 词 · "+item.record.faqs.length+" 组页面 FAQ":"";$("librarySource").textContent="来源："+item.source+extra+" · 填入后请人工复核"}
+function renderLibraryOptions(){var select=$("librarySelect"),items=libraryItems();select.innerHTML="";items.forEach(function(item){var option=document.createElement("option");option.value=item.id;option.textContent=item.label;select.appendChild(option)});showLibrarySource()}
+function fillLibrary(){var item=libraryItems().find(function(x){return x.id===$("librarySelect").value});if(!item)return;var hasContent=state.mode==="guide"?$("title").value.trim():$("faqQuestion").value.trim();if(hasContent&&!confirm("一键填入会替换当前表单内容，但不会改动已写入的网站文件。是否继续？"))return;var r=JSON.parse(JSON.stringify(item.record));if(state.mode==="guide"){guideFields.forEach(function(id){$(id).value=r[id]||""});state.faqs=r.faqs&&r.faqs.length?r.faqs:[{q:"",a:""}];state.slugTouched=true;state.h1Touched=true;renderFaqRows()}else{$("faqQuestion").value=r.question||"";$("faqAnswer").value=r.answer||"";$("faqSource").value=r.source||""}updateCounts();preview();showLibrarySource();showNotice("已填入「"+item.label+"」。当前仅填写表单，尚未写入网站。","ok")}
+function log(text){var el=$("log");el.style.display="block";el.textContent+=text+"\n";el.scrollTop=el.scrollHeight}
+function setCounter(id,text,status){var el=$(id);el.textContent=text;el.className="counter "+(status||"")}
+function renderFaqRows(){var host=$("faqRows");host.innerHTML="";state.faqs.forEach(function(item,i){var row=document.createElement("div");row.className="faqrow";row.innerHTML='<div class="faqtop"><span>FAQ '+String(i+1)+'</span><button class="remove" type="button" data-remove="'+i+'">删除</button></div><div class="field"><label>问题</label><input data-fq="'+i+'" placeholder="English question"></div><div class="field"><label>答案</label><textarea data-fa="'+i+'" placeholder="Direct English answer"></textarea></div>';row.querySelector("[data-fq]").value=item.q;row.querySelector("[data-fa]").value=item.a;host.appendChild(row)})}
+function readFaqs(){state.faqs=state.faqs.map(function(item,i){var q=document.querySelector('[data-fq="'+i+'"]');var a=document.querySelector('[data-fa="'+i+'"]');return{q:q?q.value.trim():item.q,a:a?a.value.trim():item.a}});return state.faqs.filter(function(x){return x.q||x.a})}
+function collect(){var r={};guideFields.forEach(function(id){r[id]=$(id).value.trim()});r.slug=slugify(r.slug||r.title);r.faqs=readFaqs();return r}
+function publicText(r){return[r.title,r.description,r.h1,r.lead,r.body,r.author,r.cta].concat((r.faqs||[]).map(function(f){return f.q+" "+f.a})).join("\n")}
+function validate(){var r=collect();var errors=[];if(state.mode==="guide"){if(!r.title)errors.push("请填写英文标题");if(r.title.length>60)errors.push("标题不能超过 60 个字符");if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug))errors.push("Slug 只能包含小写字母、数字和单个连字符");if(r.slug==="mig-contact-tip")errors.push("mig-contact-tip 是现有样板页，请使用新的 slug");if(r.description.length<140||r.description.length>155)errors.push("Meta Description 必须为 140–155 个字符");if(!r.h1)errors.push("请填写 H1");if(!r.lead)errors.push("请填写导语");if(r.body.length<100)errors.push("正文至少 100 个字符");if(!/^\d{4}-\d{2}-\d{2}$/.test(r.date))errors.push("请选择发布日期");if(r.faqs.some(function(f){return!f.q||!f.a}))errors.push("每组页面 FAQ 都要填写问题和答案");if(r.faqs.length&&r.faqs.some(function(f){return f.a.length<20}))errors.push("页面 FAQ 答案至少 20 个字符")}else{r={question:$("faqQuestion").value.trim(),answer:$("faqAnswer").value.trim(),source:$("faqSource").value.trim(),modified:today()};if(r.question.length<8)errors.push("FAQ 问题至少 8 个字符");if(r.answer.length<30)errors.push("FAQ 答案至少 30 个字符");var txt=r.question+" "+r.answer;if(/REPLACE_ME|\[20XX\]|weiching-tec\.com|eason\.wang@|weldhold\.com|China'?s (largest|leading)|\bISO 9001 certified\b|\bCE certified\b|\bTÜV certified\b/i.test(txt))errors.push("内容含占位符、内部邮箱或未确认表述")}if(state.mode==="guide"&&/REPLACE_ME|\[20XX\]|weiching-tec\.com|eason\.wang@|weldhold\.com|China'?s (largest|leading)|\bISO 9001 certified\b|\bCE certified\b|\bTÜV certified\b/i.test(publicText(r)))errors.push("内容含占位符、内部邮箱或未确认表述");if(errors.length){showNotice(errors.join("；"),"error");return null}clearNotice();return r}
+function inline(s){var t=esc(s);t=t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|[a-z0-9][a-z0-9-]*\.html)\)/g,'<a href="$2" rel="noopener">$1</a>');return t.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")}
+function tableCells(line){return line.trim().replace(/^\||\|$/g,"").split("|").map(function(x){return x.trim()})}
+function renderBody(text){var lines=text.replace(/\r/g,"").split("\n");var html="",para=[],list="";function flushPara(){if(para.length){html+="<p>"+inline(para.join(" "))+"</p>";para=[]}}function flushList(){if(list){html+="</"+list+">";list=""}}for(var i=0;i<lines.length;i++){var t=lines[i].trim();if(!t){flushPara();flushList();continue}if(t.charAt(0)==="|"&&i+1<lines.length&&/^\|(?:\s*:?-+:?\s*\|)+$/.test(lines[i+1].trim())){flushPara();flushList();var headers=tableCells(t);html+='<div class="table-wrap"><table><thead><tr>'+headers.map(function(x){return"<th><span>"+inline(x)+"</span></th>"}).join("")+"</tr></thead><tbody>";i++;while(i+1<lines.length&&lines[i+1].trim().charAt(0)==="|"){i++;html+="<tr>"+tableCells(lines[i]).map(function(x){return"<td><span>"+inline(x)+"</span></td>"}).join("")+"</tr>"}html+="</tbody></table></div>";continue}if(/^###\s+/.test(t)){flushPara();flushList();html+="<h3>"+inline(t.replace(/^###\s+/,""))+"</h3>";continue}if(/^##\s+/.test(t)){flushPara();flushList();html+="<h2>"+inline(t.replace(/^##\s+/,""))+"</h2>";continue}var bullet=t.match(/^-\s+(.+)/),num=t.match(/^\d+\.\s+(.+)/);if(bullet||num){flushPara();var wanted=bullet?"ul":"ol";if(list!==wanted){flushList();html+="<"+wanted+">";list=wanted}html+="<li>"+inline((bullet||num)[1])+"</li>";continue}flushList();para.push(t)}flushPara();flushList();return html}
+function faqHtml(faqs){if(!faqs.length)return"";return'<h2>Frequently asked</h2><div class="faq">'+faqs.map(function(f){return"<details><summary>"+esc(f.q)+"</summary><div class=\"a\">"+esc(f.a)+"</div></details>"}).join("")+"</div>"}
+function articleMain(r){var related=r.related&&RELATED[r.related]?'<a class="btn ghost" href="'+esc(r.related)+'">'+esc(RELATED[r.related])+"</a>":"";var words=r.body.split(/\s+/).filter(Boolean).length;var mins=Math.max(1,Math.ceil(words/200));return'<section class="page-head"><div class="wrap"><div class="breadcrumb"><a href="index.html">Home</a> / <a href="guides.html">Guides</a> / '+esc(r.title)+'</div><h1>'+esc(r.h1)+'</h1><p>'+esc(r.lead)+'</p></div></section><section class="block"><div class="wrap prose"><p class="meta">By '+esc(r.author||"WEWELDER")+', WEWELDER · Published '+esc(r.date)+' · '+mins+' min read</p>'+renderBody(r.body)+'<div class="note">Send your part list, torch model or original part number. We will confirm the equivalent, MOQ and lead time at quotation.</div>'+faqHtml(r.faqs)+'<p style="margin-top:30px"><a class="btn" href="contact.html">'+esc(r.cta||"Request a quotation")+"</a> "+related+"</p></div></section>"}
+function setMeta(doc,selector,attr,value){var el=doc.querySelector(selector);if(!el){el=doc.createElement("meta");var parts=selector.match(/meta\[(name|property)="([^"]+)"\]/);if(parts)el.setAttribute(parts[1],parts[2]);doc.head.appendChild(el)}el.setAttribute(attr,value)}
+function setLink(doc,rel,href){var el=doc.querySelector('link[rel="'+rel+'"]');if(!el){el=doc.createElement("link");el.setAttribute("rel",rel);doc.head.appendChild(el)}el.setAttribute("href",href)}
+function addSchema(doc,data){var s=doc.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify(data);doc.head.appendChild(s)}
+function baseDoc(){var html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title></title><style>'+PREVIEW_CSS+'</style></head><body><main id="main"></main><footer><p>Changzhou Weicheng Machinery Co., Ltd. — maker of WEWELDER® MIG, TIG and plasma welding torches and consumables in Changzhou, China.</p><p>All third-party brand names and part numbers are used for identification and cross-reference only.</p></footer></body></html>';return new DOMParser().parseFromString(html,"text/html")}
+function guideHtml(r,template){var doc=template?new DOMParser().parseFromString(template,"text/html"):baseDoc();var file=filename(r),url="https://www.wewelder.com/"+file;doc.title=r.title;setMeta(doc,'meta[name="description"]',"content",r.description);setMeta(doc,'meta[name="robots"]',"content","index, follow");setMeta(doc,'meta[property="og:type"]',"content","article");setMeta(doc,'meta[property="og:site_name"]',"content","WEWELDER");setMeta(doc,'meta[property="og:title"]',"content",r.title);setMeta(doc,'meta[property="og:description"]',"content",r.description);setMeta(doc,'meta[property="og:url"]',"content",url);setMeta(doc,'meta[property="og:image"]',"content","https://www.wewelder.com/assets/og-image.png");setMeta(doc,'meta[name="twitter:card"]',"content","summary_large_image");setLink(doc,"canonical",url);if(!template){setLink(doc,"stylesheet","assets/styles.css")}var main=doc.querySelector("main#main")||doc.querySelector("main")||doc.body.appendChild(doc.createElement("main"));main.id="main";main.innerHTML=articleMain(r);doc.querySelectorAll("nav a").forEach(function(a){a.removeAttribute("aria-current");if(a.getAttribute("href")==="guides.html")a.setAttribute("aria-current","page")});var oldOrg=null;doc.querySelectorAll('script[type="application/ld+json"]').forEach(function(s){try{var d=JSON.parse(s.textContent);if(d["@type"]==="Organization")oldOrg=d}catch(e){}s.remove()});addSchema(doc,oldOrg||ORG);addSchema(doc,{"@context":"https://schema.org","@type":"Article",headline:r.title,description:r.description,author:{"@type":"Person",name:r.author||"Eason Wang"},publisher:{"@id":"https://www.wewelder.com/#organization"},datePublished:r.date,dateModified:r.modified||today(),mainEntityOfPage:url});addSchema(doc,{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://www.wewelder.com/"},{"@type":"ListItem",position:2,name:"Guides",item:"https://www.wewelder.com/guides.html"},{"@type":"ListItem",position:3,name:r.title,item:url}]});if(r.faqs.length)addSchema(doc,{"@context":"https://schema.org","@type":"FAQPage",mainEntity:r.faqs.map(function(f){return{"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}})});return"<!doctype html>\n"+doc.documentElement.outerHTML}
+function preview(){if(state.mode==="guide"){var r=collect();if(!r.title)r.title="Your English guide title";if(!r.h1)r.h1=r.title;if(!r.lead)r.lead="Your concise guide introduction will appear here.";if(!r.body)r.body="## Start with the buyer question\nAdd factual, useful English content in the form.";var html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+PREVIEW_CSS+'</style></head><body><main>'+articleMain(r)+"</main></body></html>";$("previewFrame").srcdoc=html}else{var q=$("faqQuestion").value.trim()||"Your English question";var a=$("faqAnswer").value.trim()||"Your direct English answer will appear here.";$("faqPreview").querySelector("h3").textContent=q;$("faqPreview").querySelector("p").textContent=a}saveDraft()}
+function updateCounts(){var t=$("title").value,d=$("description").value,b=$("body").value,a=$("faqAnswer").value;setCounter("titleCount",t.length+" / 60",t.length>60?"bad":t.length?"good":"");setCounter("descCount",d.length+" / 140–155",d.length>=140&&d.length<=155?"good":d.length?"bad":"");setCounter("bodyCount",b.length+" 字符",b.length>=100?"good":"");setCounter("answerCount",a.length+" 字符",a.length>=30?"good":a.length?"bad":"")}
+function saveDraft(){try{var data={mode:state.mode,guide:collect(),faq:{question:$("faqQuestion").value,answer:$("faqAnswer").value,source:$("faqSource").value}};localStorage.setItem("wewelderGeoDraft",JSON.stringify(data))}catch(e){}}
+function restore(data){if(!data)return;state.mode=data.mode||"guide";if(data.guide){guideFields.forEach(function(id){if(data.guide[id]!=null)$(id).value=data.guide[id]});state.faqs=data.guide.faqs&&data.guide.faqs.length?data.guide.faqs:[{q:"",a:""}]}if(data.faq){$("faqQuestion").value=data.faq.question||"";$("faqAnswer").value=data.faq.answer||"";$("faqSource").value=data.faq.source||""}renderFaqRows();switchMode(state.mode);updateCounts();preview()}
+function switchMode(mode){state.mode=mode;document.querySelectorAll(".mode").forEach(function(b){b.classList.toggle("active",b.dataset.mode===mode)});$("guidePanel").classList.toggle("hidden",mode!=="guide");$("faqPanel").classList.toggle("hidden",mode!=="faq");$("previewFrame").classList.toggle("hidden",mode!=="guide");$("faqPreview").classList.toggle("hidden",mode!=="faq");$("downloadBtn").textContent=mode==="guide"?"下载生成 HTML":"下载 FAQ JSON";clearNotice();renderLibraryOptions();preview()}
+async function ensureDir(){if(!window.showDirectoryPicker)throw new Error("当前浏览器不支持直接写入。请使用 Edge / Chrome，或使用“下载生成文件”。");if(!state.dir)state.dir=await window.showDirectoryPicker({id:"wewelder-geo-site",mode:"readwrite"});var permission=await state.dir.queryPermission({mode:"readwrite"});if(permission!=="granted")permission=await state.dir.requestPermission({mode:"readwrite"});if(permission!=="granted")throw new Error("未获得文件夹写入权限");await readText("index.html");$("folderName").textContent=state.dir.name+"（已授权）";return state.dir}
+async function fileHandle(path,create){var parts=path.split("/"),dir=state.dir;for(var i=0;i<parts.length-1;i++)dir=await dir.getDirectoryHandle(parts[i],{create:!!create});return dir.getFileHandle(parts[parts.length-1],{create:!!create})}
+async function readText(path){var h=await fileHandle(path,false);var f=await h.getFile();return f.text()}
+async function readOptional(path){try{return await readText(path)}catch(e){if(e&&e.name==="NotFoundError")return null;throw e}}
+async function writeText(path,content){var h=await fileHandle(path,true);var w=await h.createWritable();await w.write(content);await w.close()}
+function parseContent(text){var d=text?JSON.parse(text):{version:1,guides:[],faqs:[]};if(!Array.isArray(d.guides))d.guides=[];if(!Array.isArray(d.faqs))d.faqs=[];d.version=1;return d}
+function updateGuidesIndex(source,r){var doc=new DOMParser().parseFromString(source,"text/html");var list=doc.querySelector("main .article-list");if(!list)throw new Error("guides.html 中找不到文章列表");var file=filename(r);list.querySelectorAll('a[href="'+file+'"]').forEach(function(a){a.remove()});var a=doc.createElement("a");a.href=file;var strong=doc.createElement("strong");strong.textContent=r.title;var span=doc.createElement("span");span.textContent=r.lead;a.appendChild(strong);a.appendChild(span);list.insertBefore(a,list.firstChild);return"<!doctype html>\n"+doc.documentElement.outerHTML}
+function updateSitemap(source,r){var doc=new DOMParser().parseFromString(source,"application/xml");if(doc.querySelector("parsererror"))throw new Error("sitemap.xml 解析失败");var url="https://www.wewelder.com/"+filename(r),ns=doc.documentElement.namespaceURI;var locs=Array.from(doc.getElementsByTagName("loc"));var existing=locs.find(function(x){return x.textContent===url});var node=existing?existing.parentNode:doc.createElementNS(ns,"url");if(!existing){var loc=doc.createElementNS(ns,"loc");loc.textContent=url;node.appendChild(loc);var freq=doc.createElementNS(ns,"changefreq");freq.textContent="monthly";node.appendChild(freq);var priority=doc.createElementNS(ns,"priority");priority.textContent="0.7";node.appendChild(priority);doc.documentElement.appendChild(node)}var old=node.getElementsByTagName("lastmod")[0];var last=old||doc.createElementNS(ns,"lastmod");last.textContent=r.modified||today();if(!old)node.insertBefore(last,node.getElementsByTagName("changefreq")[0]||null);return'<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc)}
+function updateFaqPage(source,r){var doc=new DOMParser().parseFromString(source,"text/html");var host=doc.querySelector("main .faq");if(!host)throw new Error("faq.html 中找不到 FAQ 容器");var details=Array.from(host.querySelectorAll("details"));var target=details.find(function(d){var s=d.querySelector("summary");return s&&s.textContent.trim().toLowerCase()===r.question.toLowerCase()});if(!target){target=doc.createElement("details");var sum=doc.createElement("summary");target.appendChild(sum);var ans=doc.createElement("div");ans.className="a";target.appendChild(ans);host.appendChild(target)}target.querySelector("summary").textContent=r.question;target.querySelector(".a").textContent=r.answer;var found=false;doc.querySelectorAll('script[type="application/ld+json"]').forEach(function(s){try{var data=JSON.parse(s.textContent);if(data["@type"]!=="FAQPage")return;data.mainEntity=data.mainEntity||[];var item=data.mainEntity.find(function(q){return q.name.toLowerCase()===r.question.toLowerCase()});if(item)item.acceptedAnswer.text=r.answer;else data.mainEntity.push({"@type":"Question",name:r.question,acceptedAnswer:{"@type":"Answer",text:r.answer}});s.textContent=JSON.stringify(data);found=true}catch(e){}});if(!found)addSchema(doc,{"@context":"https://schema.org","@type":"FAQPage",mainEntity:[{"@type":"Question",name:r.question,acceptedAnswer:{"@type":"Answer",text:r.answer}}]});return"<!doctype html>\n"+doc.documentElement.outerHTML}
+function updateFaqData(source,r){var data=JSON.parse(source);if(data["@type"]!=="FAQPage")throw new Error("data/faq.json 不是 FAQPage 数据");data.mainEntity=data.mainEntity||[];var item=data.mainEntity.find(function(q){return q.name.toLowerCase()===r.question.toLowerCase()});if(item){item.name=r.question;item.acceptedAnswer.text=r.answer}else data.mainEntity.push({"@type":"Question",name:r.question,acceptedAnswer:{"@type":"Answer",text:r.answer}});return JSON.stringify(data,null,2)+"\n"}
+async function updateSite(){var r=validate();if(!r)return;var btn=$("updateBtn");btn.disabled=true;$("log").textContent="";try{await ensureDir();var files={},content=parseContent(await readOptional("data/content.json"));if(state.mode==="guide"){r.modified=today();var template=await readText("guide-mig-contact-tip.html");files[filename(r)]=guideHtml(r,template);files["guides.html"]=updateGuidesIndex(await readText("guides.html"),r);files["sitemap.xml"]=updateSitemap(await readText("sitemap.xml"),r);var i=content.guides.findIndex(function(g){return g.slug===r.slug});if(i>=0)content.guides[i]=r;else content.guides.push(r)}else{files["faq.html"]=updateFaqPage(await readText("faq.html"),r);files["data/faq.json"]=updateFaqData(await readText("data/faq.json"),r);var j=content.faqs.findIndex(function(f){return f.question.toLowerCase()===r.question.toLowerCase()});if(j>=0)content.faqs[j]=r;else content.faqs.push(r)}files["data/content.json"]=JSON.stringify(content,null,2)+"\n";var names=Object.keys(files);if(!window.confirm("确认更新以下本地文件？\n\n"+names.join("\n")+"\n\n线上网站不会自动变化，仍需部署 site 目录。"))return;for(var k=0;k<names.length;k++){await writeText(names[k],files[names[k]]);log("✓ "+names[k])}showNotice("更新完成："+names.length+" 个文件已写入 "+state.dir.name+"。请运行 node tools/check.mjs 复核，再部署上线。","ok")}catch(e){if(e&&e.name==="AbortError")showNotice("已取消文件夹选择，未写入文件。","info");else showNotice("更新失败："+e.message+"。已完成的文件请查看下方日志，修复后可再次执行。","error")}finally{btn.disabled=false}}
+function download(name,content,type){var blob=new Blob([content],{type:type||"text/html;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+async function downloadGenerated(){var r=validate();if(!r)return;if(state.mode==="guide"){var template=null;if(state.dir)template=await readText("guide-mig-contact-tip.html");download(filename(r),guideHtml(r,template))}else download("faq-entry.json",JSON.stringify(r,null,2),"application/json;charset=utf-8")}
+document.querySelectorAll(".mode").forEach(function(b){b.addEventListener("click",function(){switchMode(b.dataset.mode)})});
+$("title").addEventListener("input",function(){if(!state.slugTouched)$("slug").value=slugify(this.value);if(!state.h1Touched)$("h1").value=this.value});
+$("slug").addEventListener("input",function(){state.slugTouched=true});$("h1").addEventListener("input",function(){state.h1Touched=true});
+document.addEventListener("input",function(e){if(e.target.matches("input,textarea,select")){updateCounts();clearTimeout(state.previewTimer);state.previewTimer=setTimeout(preview,350)}});
+document.addEventListener("click",function(e){var n=e.target.closest("[data-remove]");if(n){readFaqs();state.faqs.splice(Number(n.dataset.remove),1);if(!state.faqs.length)state.faqs=[{q:"",a:""}];renderFaqRows();preview()}});
+$("addFaq").addEventListener("click",function(){readFaqs();state.faqs.push({q:"",a:""});renderFaqRows();preview()});
+$("librarySelect").addEventListener("change",showLibrarySource);$("fillLibrary").addEventListener("click",fillLibrary);
+$("previewBtn").addEventListener("click",preview);$("updateBtn").addEventListener("click",updateSite);$("downloadBtn").addEventListener("click",downloadGenerated);
+$("exportBtn").addEventListener("click",function(){var data={mode:state.mode,guide:collect(),faq:{question:$("faqQuestion").value,answer:$("faqAnswer").value,source:$("faqSource").value}};download("wewelder-geo-draft.json",JSON.stringify(data,null,2),"application/json;charset=utf-8")});
+$("importBtn").addEventListener("click",function(){$("importFile").click()});$("importFile").addEventListener("change",async function(){var f=this.files[0];if(!f)return;try{restore(JSON.parse(await f.text()));showNotice("草稿已导入。","ok")}catch(e){showNotice("草稿导入失败："+e.message,"error")}this.value=""});
+$("clearBtn").addEventListener("click",function(){if(!confirm("确认清空当前表单？已写入 site 的文件不会受影响。"))return;localStorage.removeItem("wewelderGeoDraft");guideFields.forEach(function(id){$(id).value=""});$("author").value="Eason Wang";$("cta").value="Request a quotation";$("related").value="mig-consumables.html";$("date").value=today();$("faqQuestion").value="";$("faqAnswer").value="";$("faqSource").value="";state.faqs=[{q:"",a:""}];state.slugTouched=false;state.h1Touched=false;renderFaqRows();updateCounts();preview();showNotice("表单已清空。","info")});
+$("date").value=today();renderFaqRows();renderLibraryOptions();updateCounts();try{var saved=localStorage.getItem("wewelderGeoDraft");if(saved)restore(JSON.parse(saved));else preview()}catch(e){preview()}
+})();
+</script>
+</body>
+</html>

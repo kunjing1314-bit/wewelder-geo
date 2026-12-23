@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "terms": [
+    {
+      "term": "Back cap",
+      "aka": "end cap",
+      "definition": "The TIG torch part that closes the head behind the electrode and sets how far the electrode can be adjusted."
+    },
+    {
+      "term": "Bird nesting",
+      "aka": "wire tangle",
+      "definition": "A tangle of wire at the drive rolls, caused by restricted feed, wrong roll pressure or a blocked liner."
+    },
+    {
+      "term": "Central connector",
+      "aka": "machine connector, OTC connector",
+      "definition": "A machine-specific torch connection that carries current, wire and shielding gas in one assembly. Not interchangeable between makers or torch series."
+    },
+    {
+      "term": "Ceramic cup",
+      "aka": "alumina cup, nozzle",
+      "definition": "The TIG torch cup that directs shielding gas around the electrode."
+    },
+    {
+      "term": "Clean URL",
+      "aka": "extensionless URL",
+      "definition": "A web address without the .html suffix, served by the host for the matching file. This site uses clean URLs."
+    },
+    {
+      "term": "Collet",
+      "aka": "TIG collet",
+      "definition": "The slotted copper part in a TIG torch that grips the tungsten electrode and conducts current to it."
+    },
+    {
+      "term": "Collet body",
+      "aka": "collet holder",
+      "definition": "The TIG torch part that holds the collet and seats the ceramic cup."
+    },
+    {
+      "term": "Consumable",
+      "aka": "wear part",
+      "definition": "A part that wears in use and is replaced periodically, such as a contact tip, nozzle, electrode, collet or liner."
+    },
+    {
+      "term": "Contact tip",
+      "aka": "tip, contact tube",
+      "definition": "The copper-alloy part that guides the wire and conducts welding current to it, just behind the arc."
+    },
+    {
+      "term": "Contact tip bore",
+      "aka": "hole diameter",
+      "definition": "The internal diameter of the contact tip. It must match the wire diameter with a small clearance for feed."
+    },
+    {
+      "term": "Contact tip holder",
+      "aka": "tip holder, tip adapter",
+      "definition": "A part that carries the contact tip and seats it in the diffuser on torch families that separate the tip from the diffuser. Thread, length and material all matter."
+    },
+    {
+      "term": "CuCrZr",
+      "aka": "chromium-zirconium copper",
+      "definition": "A copper alloy used for contact tips that keeps its hardness at higher temperatures than pure copper."
+    },
+    {
+      "term": "Diffuser",
+      "aka": "gas diffuser, tip holder",
+      "definition": "The part that distributes shielding gas and holds the contact tip and gas nozzle in the torch front end."
+    },
+    {
+      "term": "Drive roll",
+      "aka": "feed roll",
+      "definition": "The grooved roll in the feeder that grips the wire and pushes it forward."
+    },
+    {
+      "term": "Dross",
+      "aka": "slag",
+      "definition": "Resolidified metal on the underside or edge of a plasma cut, caused by speed, height or consumable wear."
+    },
+    {
+      "term": "Duty cycle",
+      "aka": "duty rating",
+      "definition": "The proportion of a ten-minute period a torch or power source can operate at a given current without overheating."
+    },
+    {
+      "term": "E-Cu",
+      "aka": "electrolytic copper",
+      "definition": "High-conductivity pure copper, used in tips where conductivity matters more than hot hardness."
+    },
+    {
+      "term": "Flow meter",
+      "aka": "rotameter",
+      "definition": "A device that shows the shielding gas flow rate, usually in litres per minute."
+    },
+    {
+      "term": "Flush nozzle",
+      "aka": "flush seat",
+      "definition": "A threaded nozzle whose front face sits level with the contact tip, producing a short stick-out and good visibility of the arc."
+    },
+    {
+      "term": "Front end",
+      "aka": "torch front",
+      "definition": "The replaceable assembly at the working end of a MIG torch: nozzle, tip, diffuser, insulator and swan neck."
+    },
+    {
+      "term": "Gas lens",
+      "aka": "lens",
+      "definition": "A stainless-mesh screen in a TIG torch that makes the gas flow more even and allows longer electrode stick-out."
+    },
+    {
+      "term": "Gas nozzle",
+      "aka": "shroud, cup",
+      "definition": "The part around the contact tip that directs shielding gas over the weld pool and protects the tip from spatter."
+    },
+    {
+      "term": "Hafnium insert",
+      "aka": "emitter",
+      "definition": "The small insert in a plasma electrode that emits the arc. Its erosion sets electrode life."
+    },
+    {
+      "term": "Insulator",
+      "aka": "insulating sleeve",
+      "definition": "A non-conductive part that separates the electrically live front end from the nozzle or torch body."
+    },
+    {
+      "term": "Kerf",
+      "aka": "cut width",
+      "definition": "The width of material removed by a plasma cut, set by the nozzle orifice and the arc."
+    },
+    {
+      "term": "Liner",
+      "aka": "conduit",
+      "definition": "The tube inside the MIG torch cable that guides the wire from the feeder to the torch."
+    },
+    {
+      "term": "MAG welding",
+      "aka": "metal active gas",
+      "definition": "MIG welding with an active shielding gas such as CO2 or a CO2-argon mix, used mainly for carbon steel."
+    },
+    {
+      "term": "MIG welding",
+      "aka": "metal inert gas, GMAW",
+      "definition": "Gas metal arc welding with a continuously fed wire electrode and a shielding gas. In Europe the process is usually called MAG when the gas is active."
+    },
+    {
+      "term": "P80",
+      "aka": "P80 torch",
+      "definition": "A common air-plasma cutting torch family with a compact consumable stack: electrode, nozzle, swirl ring, shield cup."
+    },
+    {
+      "term": "Pierce height",
+      "aka": "pierce stand-off",
+      "definition": "The torch height used when starting a cut through the plate, before lowering to the cutting height."
+    },
+    {
+      "term": "Plasma cutting",
+      "aka": "PAC",
+      "definition": "Cutting by a constricted arc that melts the metal and a high-velocity gas jet that blows the molten material away."
+    },
+    {
+      "term": "Porosity",
+      "aka": "gas holes",
+      "definition": "Rounded voids in a weld caused by gas trapped in the solidifying metal."
+    },
+    {
+      "term": "PSF",
+      "aka": "PSF torch series",
+      "definition": "A family of MIG torches widely used in robotic and automated welding; front-end parts are sold for PSF 305, 405 and 410W families."
+    },
+    {
+      "term": "Push-pull torch",
+      "aka": "pull torch",
+      "definition": "A torch with its own wire drive motor, used for soft wires such as aluminium over long distances."
+    },
+    {
+      "term": "Recessed nozzle",
+      "aka": "recess seat",
+      "definition": "A threaded nozzle that extends past the contact tip, protecting the tip from spatter and giving a longer stick-out than a flush nozzle."
+    },
+    {
+      "term": "Sequential part number",
+      "aka": "catalogue number",
+      "definition": "A part number that identifies a position in a maker catalogue rather than a size. It is only meaningful together with the torch model."
+    },
+    {
+      "term": "Shield cup",
+      "aka": "shield",
+      "definition": "The plasma torch part that protects the nozzle and controls secondary gas flow."
+    },
+    {
+      "term": "Shielding gas",
+      "aka": "gas",
+      "definition": "The gas that protects the weld pool from the atmosphere: argon, helium, CO2 or a mixture."
+    },
+    {
+      "term": "Slip nozzle",
+      "aka": "push-on nozzle",
+      "definition": "A gas nozzle pushed over the diffuser and held by friction rather than by a thread. Worn diffusers let slip nozzles creep, which changes gas coverage."
+    },
+    {
+      "term": "Swan neck",
+      "aka": "gooseneck",
+      "definition": "The curved neck between the torch handle and the front end that sets the working angle."
+    },
+    {
+      "term": "Swirl ring",
+      "aka": "swirl baffle",
+      "definition": "A plasma torch part that gives the gas a rotational flow to stabilise the arc."
+    },
+    {
+      "term": "TIG welding",
+      "aka": "tungsten inert gas, GTAW",
+      "definition": "Arc welding with a non-consumable tungsten electrode and a separately fed filler rod, shielded by inert gas."
+    },
+    {
+      "term": "Torch body",
+      "aka": "torch handle",
+      "definition": "The main body of a welding torch, including the handle, the neck and the connection to the cable."
+    },
+    {
+      "term": "Tungsten electrode",
+      "aka": "TIG electrode",
+      "definition": "The non-consumable electrode that carries the TIG arc. Grades include ceriated, lanthanated and thoriated."
+    },
+    {
+      "term": "Wire feeder",
+      "aka": "feeder",
+      "definition": "The unit that pulls wire from the spool and pushes it through the torch at a set speed."
+    },
+    {
+      "term": "WP-17",
+      "aka": "WP-17 torch",
+      "definition": "A common air-cooled TIG torch family, typically rated around 150 A, used for general fabrication."
+    }
+  ]
+}

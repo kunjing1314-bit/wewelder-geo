@@ -1,0 +1,666 @@
+[
+  {
+    "i": 0,
+    "url": "https://www.weiching-tech.com/products/Super-14-Quartz-Cup.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/products/Super-14-Quartz-Cup.html",
+    "title": "Super 14 Quartz Cup – WEWELDER Ceramic Nozzle",
+    "canonical": "https://www.weiching-tech.com/products/Super-14-Quartz-Cup.html"
+  },
+  {
+    "i": 1,
+    "url": "https://www.weiching-tech.com/products/PSF-515-MIG-MAG-Welding-Torch-ESAB-Compatible.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/products/PSF-515-MIG-MAG-Welding-Torch-ESAB-Compatible.html",
+    "title": "PSF 515 MIG/MAG Welding Torch – ESAB Compatible",
+    "canonical": "https://www.weiching-tech.com/products/PSF-515-MIG-MAG-Welding-Torch-ESAB-Compatible.html"
+  },
+  {
+    "i": 2,
+    "url": "https://www.weiching-tech.com/products/LINC-200-MIG-Welding-Torch-Lincoln-Compatible-10ft.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/products/LINC-200-MIG-Welding-Torch-Lincoln-Compatible-10ft.html",
+    "title": "LINC 200 MIG Torch 10ft - Lincoln Compatible",
+    "canonical": "https://www.weiching-tech.com/products/LINC-200-MIG-Welding-Torch-Lincoln-Compatible-10ft.html"
+  },
+  {
+    "i": 3,
+    "url": "https://www.weiching-tech.com/error.html",
+    "status": 404,
+    "finalUrl": "https://www.weiching-tech.com/error.html",
+    "title": "Error Page - 官网",
+    "canonical": "https://www.weiching-tech.com/error.html"
+  },
+  {
+    "i": 4,
+    "url": "https://www.weiching-tech.com/news/Welding-TorchMachine-Technology-Applications-and-Solutions-Weicheng.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/news/welding-torchmachine-technology-applications-and-solutions-weicheng.html",
+    "title": "Welding Torch &amp; Machine Technology Solutions",
+    "canonical": "https://www.weiching-tech.com/news/welding-torchmachine-technology-applications-and-solutions-weicheng.html"
+  },
+  {
+    "i": 5,
+    "url": "https://www.weiching-tech.com/news/884747623569903621.html",
+    "status": 404,
+    "finalUrl": "https://www.weiching-tech.com/error.html",
+    "title": "Error Page - 官网",
+    "canonical": "https://www.weiching-tech.com/error.html"
+  },
+  {
+    "i": 6,
+    "url": "https://www.weiching-tech.com/?news_5/17.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_5/17.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 7,
+    "url": "https://www.weiching-tech.com/?products_48/109.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_48/109.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 8,
+    "url": "https://weiching-tech.com/?products_39/94.html",
+    "status": 0,
+    "error": "fetch failed",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 9,
+    "url": "https://www.weiching-tech.com/?products_39/93.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/93.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 10,
+    "url": "https://weiching-tech.com/?products_41/51.html",
+    "status": 0,
+    "error": "This operation was aborted",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 11,
+    "url": "https://weiching-tech.com/?products_54/",
+    "status": 0,
+    "error": "This operation was aborted",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 12,
+    "url": "https://weiching-tech.com/?products_49/110.html",
+    "status": 0,
+    "error": "This operation was aborted",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 13,
+    "url": "https://weiching-tech.com/?products_39/84.html",
+    "status": 0,
+    "error": "fetch failed",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 14,
+    "url": "https://weiching-tech.com/?products_11/74.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_11/74.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 15,
+    "url": "https://weiching-tech.com/?products_39/80.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/80.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 16,
+    "url": "https://www.weiching-tech.com/?products_36/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_36/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 17,
+    "url": "https://www.weiching-tech.com/?products_38/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_38/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 18,
+    "url": "https://weiching-tech.com/?products_39/96.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/96.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 19,
+    "url": "https://www.weiching-tech.com/?products_41/61.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/61.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 20,
+    "url": "https://www.weiching-tech.com/?products_39/101.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/101.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 21,
+    "url": "https://www.weiching-tech.com/?products_35/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_35/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 22,
+    "url": "https://www.weiching-tech.com/?products_39/89.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/89.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 23,
+    "url": "https://www.weiching-tech.com/?products_21/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_21/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 24,
+    "url": "https://www.weiching-tech.com/?products_10/73.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_10/73.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 25,
+    "url": "https://www.weiching-tech.com/?products_41/50.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/50.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 26,
+    "url": "https://weiching-tech.com/?news_5/18.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_5/18.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 27,
+    "url": "https://www.weiching-tech.com/?products_12/75.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_12/75.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 28,
+    "url": "https://weiching-tech.com/?products_44/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_44/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 29,
+    "url": "https://www.weiching-tech.com/?products_45/76.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_45/76.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 30,
+    "url": "https://www.weiching-tech.com/?products_41/53.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/53.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 31,
+    "url": "https://www.weiching-tech.com/?products_42/64.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_42/64.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 32,
+    "url": "https://weiching-tech.com/?news_5/16.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_5/16.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 33,
+    "url": "https://weiching-tech.com/?news_5/13.html",
+    "status": 0,
+    "error": "fetch failed",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 34,
+    "url": "https://weiching-tech.com/?products_11/",
+    "status": 0,
+    "error": "fetch failed",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 35,
+    "url": "https://www.weiching-tech.com/?news_5/13.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_5/13.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 36,
+    "url": "https://www.weiching-tech.com/?products_41/51.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/51.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 37,
+    "url": "https://www.weiching-tech.com/?products_10/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_10/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 38,
+    "url": "https://weiching-tech.com/?products_33/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_33/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 39,
+    "url": "https://www.weiching-tech.com/?products_13/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_13/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 40,
+    "url": "https://www.weiching-tech.com/?products_48/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_48/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 41,
+    "url": "https://www.weiching-tech.com/?news_31/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_31/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 42,
+    "url": "https://www.weiching-tech.com/?products_54/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_54/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 43,
+    "url": "https://www.weiching-tech.com/?news_32/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_32/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 44,
+    "url": "https://weiching-tech.com/?products_41/52.html",
+    "status": 0,
+    "error": "This operation was aborted",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 45,
+    "url": "https://weiching-tech.com/?products_41/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 46,
+    "url": "https://weiching-tech.com/?products_38/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_38/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 47,
+    "url": "https://weiching-tech.com/?products_43/65.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_43/65.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 48,
+    "url": "https://weiching-tech.com/?products_42/64.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_42/64.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 49,
+    "url": "https://www.weiching-tech.com/?products_41/122.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/122.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 50,
+    "url": "https://weiching-tech.com/?products_41/48.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/48.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 51,
+    "url": "https://weiching-tech.com/?products_41/61.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/61.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 52,
+    "url": "https://weiching-tech.com/?products_41/50.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/50.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 53,
+    "url": "https://weiching-tech.com/?products_21/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_21/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 54,
+    "url": "https://weiching-tech.com/?products_39/89.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/89.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 55,
+    "url": "https://weiching-tech.com/?products_39/103.html",
+    "status": 0,
+    "error": "This operation was aborted",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 56,
+    "url": "https://weiching-tech.com/?products_10/73.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_10/73.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 57,
+    "url": "https://weiching-tech.com/?products_39/104.html",
+    "status": 0,
+    "error": "This operation was aborted",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 58,
+    "url": "https://weiching-tech.com/?products_39/93.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/93.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 59,
+    "url": "https://weiching-tech.com/?products_39/101.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/101.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 60,
+    "url": "https://weiching-tech.com/?products_14/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_14/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 61,
+    "url": "https://www.weiching-tech.com/?products_11/74.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_11/74.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 62,
+    "url": "https://www.weiching-tech.com/?products_39/86.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/86.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 63,
+    "url": "https://www.weiching-tech.com/?products_39/84.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/84.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 64,
+    "url": "https://www.weiching-tech.com/?products_39/94.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/94.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 65,
+    "url": "https://www.weiching-tech.com/?products_39/88.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/88.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 66,
+    "url": "https://www.weiching-tech.com/?products_39/80.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/80.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 67,
+    "url": "https://www.weiching-tech.com/?products_39/96.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/96.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 68,
+    "url": "https://www.weiching-tech.com/?products_39/100.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_39/100.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 69,
+    "url": "https://www.weiching-tech.com/?p=/Do/get_visits/scode/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?p=/Do/get_visits/scode/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 70,
+    "url": "https://www.weiching-tech.com/?products_44/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_44/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 71,
+    "url": "https://www.weiching-tech.com/?products_49/110.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_49/110.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 72,
+    "url": "https://weiching-tech.com/?products_55/117.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_55/117.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 73,
+    "url": "https://weiching-tech.com/?products_47/105.html",
+    "status": 0,
+    "error": "This operation was aborted",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 74,
+    "url": "https://www.weiching-tech.com/?products_11/",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_11/",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 75,
+    "url": "https://www.weiching-tech.com/?news_5/16.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_5/16.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 76,
+    "url": "https://www.weiching-tech.com/?news_5/18.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?news_5/18.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 77,
+    "url": "https://weiching-tech.com/?products_47/107.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_47/107.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 78,
+    "url": "https://weiching-tech.com/?products_41/121.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_41/121.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 79,
+    "url": "https://weiching-tech.com/?p=/Do/get_visits/scode/",
+    "status": 0,
+    "error": "fetch failed",
+    "title": "",
+    "canonical": ""
+  },
+  {
+    "i": 80,
+    "url": "https://weiching-tech.com/?products_49/112.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_49/112.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 81,
+    "url": "https://weiching-tech.com/?products_55/115.html",
+    "status": 200,
+    "finalUrl": "https://www.weiching-tech.com/?products_55/115.html",
+    "title": "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+    "canonical": "https://www.weiching-tech.com"
+  },
+  {
+    "i": 82,
+    "url": "https://weiching-tech.com/?products_41/58.html",
+    "status": 0,
+    "error": "fetch failed",
+    "title": "",
+    "canonical": ""
+  }
+]

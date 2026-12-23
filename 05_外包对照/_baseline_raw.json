@@ -1,0 +1,759 @@
+{
+ "locs": 3707,
+ "products": 3571,
+ "cats": 99,
+ "lock30": [
+  [
+   "/",
+   "200",
+   523100,
+   "MIG, TIG &amp; Plasma Welding Torches &amp; Consumables | WEWELDER®",
+   5,
+   2,
+   true
+  ],
+  [
+   "/category/MIG-Torch.html",
+   "200",
+   399709,
+   "MIG Welding Torches &amp; Consumables | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "/category/Lincoln-Style.html",
+   "200",
+   413512,
+   "Lincoln Style MIG Welding Torches | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "/category/Tregaskiss-Style.html",
+   "200",
+   334776,
+   "Tregaskiss Style MIG Welding Torches | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "/category/Tweco-Style.html",
+   "200",
+   403200,
+   "Tweco Style MIG Welding Torches | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "/category/EURO-Torch.html",
+   "200",
+   442768,
+   "EURO Style MIG Welding Torches | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "/category/Water-Cooled.html",
+   "200",
+   409786,
+   "Water-Cooled MIG Welding Torches | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-25mm.html",
+   "ERR:<urlopen error _ssl.c:993: The handshake operation timed out>",
+   0,
+   "",
+   0,
+   0,
+   false
+  ],
+  [
+   "/products/Trafimet-Style-MIG-Torch-PLUS.html",
+   "200",
+   347135,
+   "Trafimet Style MIG Torch PLUS 500A Air Cooled",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/Binzel-Style-14-Tip-Holders-M6x6mm.html",
+   "200",
+   337826,
+   "Binzel Style 14 Tip Holders M6x6mm | WEWELDER",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/SC120-Plasma-Heavy-Duty-Swirl-Ring.html",
+   "200",
+   337395,
+   "SC120 Plasma Heavy Duty Swirl Ring by WEWELDER",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/S75-Plasma-Consumables.html",
+   "200",
+   344736,
+   "S75 Plasma Consumables – Electrodes, Nozzles &amp; Shields",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/Rubber-Shield-4295010-for-Kemppi-GX-605W-GX303W-305W-etc.html",
+   "200",
+   344504,
+   "Rubber Shield 4295010 for Kemppi MIG/MAG Torches",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/Contact-Tip-E-CU-M6x28x09mm-035CT09C1SD003-for-Kemppi-GX253G-255G.html",
+   "200",
+   343010,
+   "Contact Tip E-CU M6x28x0.9mm for Kemppi GX253G-255G",
+   1,
+   2,
+   true
+  ],
+  [
+   "https://www.weiching-tech.com/products/Nozzle-1-2”1-8RecessBottleneckCopper0938″288401-42-50C-for-Tregaskiss-TR300.html",
+   "ERR:'ascii' codec can't encode character '\\u201d' in position 24: ordinal not in range(128)",
+   0,
+   "",
+   0,
+   0,
+   false
+  ],
+  [
+   "/products/Front-Handle-380P230001-for-TBI-Pro-153-253-TBI-Pro-353-453-etc.html",
+   "200",
+   344392,
+   "Front Handle 380P230001 for TBI Pro MIG Torches",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/Nozzle-3-895mm-Recess-1-8KP2742-1-38R-for-Lincoln-LINC-PRO-Curve-HDE-250-LINC200pro-etc.html",
+   "200",
+   343572,
+   "Lincoln KP2742-1-38R 3/8 MIG Nozzle",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/Nozzle-Holder-Short-L50mm-MD490-for-Oximig-SBME450-SBME470.html",
+   "200",
+   343377,
+   "Nozzle Holder Short L:50mm MD490 for Oximig SBME450/470",
+   1,
+   2,
+   true
+  ],
+  [
+   "https://www.weiching-tech.com/products/Nozzle-HD-Brass-3-4”191mm1-8″Recess-288″73mm-65-2375-for-ATTC-Lightning-250-550.html",
+   "ERR:'ascii' codec can't encode character '\\u201d' in position 33: ordinal not in range(128)",
+   0,
+   "",
+   0,
+   0,
+   false
+  ],
+  [
+   "/products/Insulator-used-with-adjustable-nozzles-34A-for-Tweco-TW400.html",
+   "200",
+   343390,
+   "34A Insulator for Tweco TW400 MIG Torch",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/17ST-45-Contact-Tip-04512mm-Tapered-17ST-45-for-Profax-FC250-FC400-etc.html",
+   "200",
+   343701,
+   "17ST-45 .045 Tapered Contact Tip for Profax FC250",
+   1,
+   2,
+   true
+  ],
+  [
+   "/products/Tweco-Connector-Plug-174EX-2-for-Tweco-LINC100-LINC100pro-etc.html",
+   "200",
+   343304,
+   "Tweco 174EX-2 Connector Plug for LINC100/ML-10",
+   1,
+   2,
+   true
+  ],
+  [
+   "/about-us.html",
+   "200",
+   334400,
+   "About WEWELDER®: Welding Torches and Consumables Supplier",
+   4,
+   1,
+   true
+  ],
+  [
+   "https://www.weiching-tech.com/contact-us.html",
+   "ERR:HTTP Error 404: Not Found",
+   0,
+   "",
+   0,
+   0,
+   false
+  ],
+  [
+   "/support.html",
+   "200",
+   411600,
+   "Contact and RFQ Support for Welding Torches | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "/news.html",
+   "200",
+   320173,
+   "Welding Torch and Consumables News | WEWELDER®",
+   0,
+   1,
+   true
+  ],
+  [
+   "/llms.txt",
+   "200",
+   12035,
+   "",
+   0,
+   0,
+   false
+  ],
+  [
+   "/robots.txt",
+   "200",
+   138,
+   "",
+   0,
+   0,
+   false
+  ],
+  [
+   "/thank-you.html",
+   "200",
+   256750,
+   "Thank you - undefined",
+   0,
+   0,
+   false
+  ],
+  [
+   "https://www.weiching-tech.com/error.html",
+   "ERR:HTTP Error 404: Not Found",
+   0,
+   "",
+   0,
+   0,
+   false
+  ]
+ ],
+ "top_model_words": [
+  [
+   "tbi tbi",
+   18
+  ],
+  [
+   "lincoln linc",
+   17
+  ],
+  [
+   "series ceramic cups size",
+   13
+  ],
+  [
+   "series gas lens ceramic cups size",
+   8
+  ],
+  [
+   "binzel evo",
+   7
+  ],
+  [
+   "tweco tw",
+   7
+  ],
+  [
+   "oximig sbme",
+   7
+  ],
+  [
+   "bernard bnd",
+   6
+  ],
+  [
+   "esab psf",
+   6
+  ],
+  [
+   "binzel at",
+   6
+  ],
+  [
+   "sumig su",
+   6
+  ],
+  [
+   "fronius mtg",
+   6
+  ],
+  [
+   "t2 t3w t4w ceramic cup size",
+   6
+  ],
+  [
+   "wp",
+   6
+  ],
+  [
+   "psf mag esab compatible",
+   5
+  ],
+  [
+   "mechafin me",
+   5
+  ],
+  [
+   "binzel a",
+   5
+  ],
+  [
+   "trafimet tmax",
+   5
+  ],
+  [
+   "kemppi mmt pmt",
+   5
+  ],
+  [
+   "esab mxl",
+   5
+  ],
+  [
+   "series valve 8m",
+   5
+  ],
+  [
+   "series valve 4m",
+   5
+  ],
+  [
+   "binzel conical gas nozzles",
+   5
+  ],
+  [
+   "binzel cylindrical gas nozzles",
+   5
+  ],
+  [
+   "contact tip for mm wire for tregaskiss tr400 tr500",
+   5
+  ],
+  [
+   "contact tip m8 copsil aluminium round for mechafin me 400a me 500w etc",
+   5
+  ],
+  [
+   "contact tip m6 copsil round for mechafin me 300a me 350a",
+   5
+  ],
+  [
+   "linc pro lincoln compatible 15ft",
+   4
+  ],
+  [
+   "linc pro curve hde lincoln compatible 15ft",
+   4
+  ],
+  [
+   "binzel rf",
+   4
+  ],
+  [
+   "series 4m",
+   4
+  ],
+  [
+   "binzel tapered gas nozzles",
+   4
+  ],
+  [
+   "series 8m",
+   4
+  ],
+  [
+   "swanneck at threaded for binzel aut355",
+   4
+  ],
+  [
+   "for binzel wh500",
+   4
+  ],
+  [
+   "otc otc compatible",
+   3
+  ],
+  [
+   "linc lincoln compatible 15ft",
+   3
+  ],
+  [
+   "rf mag binzel compatible",
+   3
+  ],
+  [
+   "otc otc",
+   3
+  ],
+  [
+   "tregaskiss tough gun attc",
+   3
+  ],
+  [
+   "panasonic p350a",
+   3
+  ],
+  [
+   "panasonic p500a",
+   3
+  ],
+  [
+   "tregaskiss tr",
+   3
+  ],
+  [
+   "profax profax",
+   3
+  ],
+  [
+   "fronius aw",
+   3
+  ],
+  [
+   "super quartz cup",
+   3
+  ],
+  [
+   "t2 t3w t4w quartz cup size",
+   3
+  ],
+  [
+   "super ceramic cup",
+   3
+  ],
+  [
+   "binzel tip holders m8",
+   3
+  ],
+  [
+   "binzel tip holders m6x8mm",
+   3
+  ],
+  [
+   "tweco euro 15ft",
+   3
+  ],
+  [
+   "tweco euro 12ft",
+   3
+  ],
+  [
+   "series short gas lens ceramic cups size",
+   3
+  ],
+  [
+   "cn mxl swan neck for esab mxl",
+   3
+  ],
+  [
+   "tweco rb",
+   3
+  ],
+  [
+   "binzel abi",
+   3
+  ],
+  [
+   "clw cladding",
+   3
+  ],
+  [
+   "edge",
+   3
+  ],
+  [
+   "edge rm4",
+   3
+  ],
+  [
+   "cb100",
+   2
+  ],
+  [
+   "pt60",
+   2
+  ],
+  [
+   "s75 cutting",
+   2
+  ],
+  [
+   "p80",
+   2
+  ],
+  [
+   "pt31",
+   2
+  ],
+  [
+   "s75",
+   2
+  ],
+  [
+   "pt31 cutting",
+   2
+  ],
+  [
+   "sg51 cutting",
+   2
+  ],
+  [
+   "evo mag binzel compatible",
+   2
+  ],
+  [
+   "pt40 cutting",
+   2
+  ],
+  [
+   "pt40",
+   2
+  ],
+  [
+   "s45 cutting",
+   2
+  ],
+  [
+   "cb150 cutting",
+   2
+  ],
+  [
+   "a141",
+   2
+  ],
+  [
+   "ag60 cutting",
+   2
+  ],
+  [
+   "a81",
+   2
+  ],
+  [
+   "pt80",
+   2
+  ],
+  [
+   "s45",
+   2
+  ],
+  [
+   "sp60",
+   2
+  ],
+  [
+   "p80 cutting",
+   2
+  ],
+  [
+   "cb100 cutting",
+   2
+  ],
+  [
+   "a101",
+   2
+  ],
+  [
+   "pt60 cutting",
+   2
+  ],
+  [
+   "sp60 cutting",
+   2
+  ],
+  [
+   "miller mdx",
+   2
+  ],
+  [
+   "fronius mtw",
+   2
+  ],
+  [
+   "fronius al",
+   2
+  ],
+  [
+   "binzel 36kd",
+   2
+  ],
+  [
+   "trafimet maxi",
+   2
+  ],
+  [
+   "miller m25",
+   2
+  ],
+  [
+   "binzel 501d",
+   2
+  ],
+  [
+   "series gas lens collet body 24mm",
+   2
+  ],
+  [
+   "series collet body 32mm",
+   2
+  ],
+  [
+   "series wedge collets 16mm",
+   2
+  ],
+  [
+   "series gas lens collet body 32mm",
+   2
+  ],
+  [
+   "series collet body 16mm",
+   2
+  ],
+  [
+   "series collet body 24mm",
+   2
+  ],
+  [
+   "apex quartz cup size",
+   2
+  ],
+  [
+   "tweco twc2 16mm fixed gas nozzle",
+   2
+  ],
+  [
+   "tweco twc2 13mm fixed gas nozzle",
+   2
+  ],
+  [
+   "binzel spot gas nozzles",
+   2
+  ],
+  [
+   "binzel tip holders m6x6mm",
+   2
+  ],
+  [
+   "series insulators",
+   2
+  ],
+  [
+   "series gas lens collet body 16mm",
+   2
+  ],
+  [
+   "series short back caps",
+   2
+  ],
+  [
+   "series t2 replacement flexible head",
+   2
+  ],
+  [
+   "binzel nozzle spring",
+   2
+  ],
+  [
+   "series wedge collets 24mm",
+   2
+  ],
+  [
+   "series collet 24mm",
+   2
+  ],
+  [
+   "series long back caps",
+   2
+  ],
+  [
+   "series collet 16mm",
+   2
+  ],
+  [
+   "series medium back caps",
+   2
+  ],
+  [
+   "binzel gas diffusers",
+   2
+  ],
+  [
+   "series collet 32mm",
+   2
+  ],
+  [
+   "ag60",
+   2
+  ],
+  [
+   "cb150",
+   2
+  ],
+  [
+   "a81 cutting",
+   2
+  ],
+  [
+   "a101 cutting",
+   2
+  ],
+  [
+   "a141 cutting",
+   2
+  ],
+  [
+   "sg51",
+   2
+  ],
+  [
+   "recess11 mm mm for binzel w500 wh500",
+   2
+  ]
+ ]
+}

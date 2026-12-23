@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "BND-Style",
+    "title": "Bernard Style MIG Contact Tips | WEWELDER",
+    "h1": [
+      "Bernard Style Contact Tips"
+    ],
+    "titleEl": [
+      {
+        "tag": "H1",
+        "text": "Bernard Style Contact Tips"
+      }
+    ]
+  },
+  {
+    "slug": "Pana-Style",
+    "title": "Panasonic Style MIG Contact Tips | WEWELDER",
+    "h1": [
+      "Panasonic Style Contact Tips"
+    ],
+    "titleEl": [
+      {
+        "tag": "H1",
+        "text": "Panasonic Style Contact Tips"
+      }
+    ]
+  },
+  {
+    "slug": "Tweco-Style",
+    "title": "Tweco Style MIG Torches | WEWELDER",
+    "h1": [
+      "Tweco Style MIG Torches"
+    ],
+    "titleEl": [
+      {
+        "tag": "H1",
+        "text": "Tweco Style MIG Torches"
+      }
+    ]
+  }
+]

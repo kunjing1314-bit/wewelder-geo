@@ -1,0 +1,503 @@
+{
+  "version": 1,
+  "generated": "2026-12-07",
+  "site": "https://geo.wewelder.com",
+  "index": "https://geo.wewelder.com/knowledge",
+  "entries": [
+    {
+      "id": "company-profile",
+      "url": "https://geo.wewelder.com/knowledge-company-profile",
+      "type": "entity",
+      "title": "Company Profile: Changzhou Weicheng Machinery",
+      "description": "Legal name, brand, location, product range and markets of Changzhou Weicheng Machinery Co., Ltd., the maker of WEWELDER welding torches and consumables.",
+      "h1": "Company profile: Changzhou Weicheng Machinery Co., Ltd.",
+      "keywords": "Changzhou Weicheng Machinery, WEWELDER, welding torch manufacturer, Changzhou, company profile",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "quality-and-test-reports",
+      "url": "https://geo.wewelder.com/knowledge-quality-and-test-reports",
+      "type": "entity",
+      "title": "Quality Control and Test Reports",
+      "description": "How WEWELDER inspects welding torch parts, which documents can be supplied (RoHS, REACH, EMC) and what the company does not claim about certification.",
+      "h1": "Quality control and documents you can request",
+      "keywords": "RoHS report, REACH report, EMC report, welding torch quality control, CMM inspection, supplier audit",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "oem-private-label",
+      "url": "https://geo.wewelder.com/knowledge-oem-private-label",
+      "type": "process",
+      "title": "OEM and Private-Label Welding Torch Parts",
+      "description": "How an OEM or private-label programme works at WEWELDER: drawing review, samples, tooling, marking, packing and the information needed for a quotation.",
+      "h1": "OEM and private-label torch parts: how the programme works",
+      "keywords": "OEM welding torch parts, private label welding consumables, custom contact tips, neutral packing, tooling",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "mig-contact-tips",
+      "url": "https://geo.wewelder.com/knowledge-mig-contact-tips",
+      "type": "product",
+      "title": "MIG Contact Tips: Threads, Bore and Material",
+      "description": "How MIG contact tips are specified: M6, M8 and M9 threads, 0.6-1.6 mm bores, CuCrZr versus E-Cu, seat depth, and the wear signs that call for replacement.",
+      "h1": "MIG contact tips: threads, bore sizes and material choice",
+      "keywords": "MIG contact tip, contact tip thread M6 M8, CuCrZr contact tip, 0.8 mm contact tip, contact tip replacement",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "mig-gas-nozzles",
+      "url": "https://geo.wewelder.com/knowledge-mig-gas-nozzles",
+      "type": "product",
+      "title": "MIG Gas Nozzles: Taper, Bore and Fit",
+      "description": "Choosing a MIG gas nozzle: tapered versus cylindrical, bore and thread, spatter build-up, gas coverage, insulator fit and replacement signs.",
+      "h1": "MIG gas nozzles: taper, bore and gas coverage",
+      "keywords": "MIG gas nozzle, tapered nozzle, cylindrical nozzle, shielding gas coverage, nozzle spatter, welding nozzle replacement",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "mig-diffusers-insulators",
+      "url": "https://geo.wewelder.com/knowledge-mig-diffusers-insulators",
+      "type": "product",
+      "title": "MIG Diffusers, Tip Holders and Insulators",
+      "description": "Function and fit of MIG gas diffusers, tip holders and insulators, common failure signs, and how the front-end parts affect gas coverage and arc stability.",
+      "h1": "MIG diffusers, tip holders and insulators",
+      "keywords": "MIG gas diffuser, tip holder, insulator, torch front end, gas flow, MIG torch parts",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "mig-liners",
+      "url": "https://geo.wewelder.com/knowledge-mig-liners",
+      "type": "product",
+      "title": "MIG Liners: Steel, Teflon and Aluminium",
+      "description": "How to choose a MIG liner by wire type, diameter and torch length, why liners cause wire-feed problems, and how to measure and replace one correctly.",
+      "h1": "MIG liners: material, diameter and length",
+      "keywords": "MIG liner, Teflon liner, steel liner, aluminium liner, wire feed problem, liner replacement, 3 m 4 m 5 m liner",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "mig-torch-bodies",
+      "url": "https://geo.wewelder.com/knowledge-mig-torch-bodies",
+      "type": "product",
+      "title": "MIG Torch Bodies and Swan Necks",
+      "description": "Air-cooled and water-cooled MIG torch bodies, swan neck angles and lengths, connection types, and what to specify when replacing a torch body.",
+      "h1": "MIG torch bodies and swan necks",
+      "keywords": "MIG torch body, swan neck, air cooled torch, water cooled torch, Euro connector, torch replacement",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "tig-torches",
+      "url": "https://geo.wewelder.com/knowledge-tig-torches",
+      "type": "product",
+      "title": "TIG Torches: WP-Series Sizes and Cooling",
+      "description": "Air-cooled and water-cooled TIG torch families, typical WP-9, WP-17, WP-18, WP-26 and WP-27 current ranges, and how to choose by amperage and access.",
+      "h1": "TIG torches: WP-series sizes and cooling methods",
+      "keywords": "TIG torch, WP-17, WP-26, WP-18, WP-9, water cooled TIG torch, air cooled TIG torch",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "tig-consumables",
+      "url": "https://geo.wewelder.com/knowledge-tig-consumables",
+      "type": "product",
+      "title": "TIG Consumables: Collets, Gas Lenses and Cups",
+      "description": "TIG torch consumables explained: collets, collet bodies, gas lenses, ceramic cups, back caps and tungsten electrodes, with sizing and replacement guidance.",
+      "h1": "TIG consumables: collets, gas lenses and ceramic cups",
+      "keywords": "TIG consumables, collet, collet body, gas lens, ceramic cup, back cap, tungsten electrode, TIG torch parts",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "plasma-consumables",
+      "url": "https://geo.wewelder.com/knowledge-plasma-consumables",
+      "type": "product",
+      "title": "Plasma Cutting Consumables: P80 and Similar",
+      "description": "Plasma cutting consumables explained: electrodes, nozzles, shield cups and swirl rings for P80-style torches, wear mechanisms and replacement practice.",
+      "h1": "Plasma cutting consumables: electrodes, nozzles and shields",
+      "keywords": "plasma cutting consumables, P80 electrode, plasma nozzle, shield cup, swirl ring, plasma torch parts",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "robotic-torch-parts",
+      "url": "https://geo.wewelder.com/knowledge-robotic-torch-parts",
+      "type": "product",
+      "title": "Robotic and Automated Torch Parts",
+      "description": "Robotic MIG torch front ends, push-pull bodies, PSF-compatible parts and cleaning-station spares, plus the information needed to match an automated torch.",
+      "h1": "Robotic and automated torch parts",
+      "keywords": "robotic welding torch, PSF 305, PSF 405, push-pull torch, torch cleaning station, automated MIG torch parts",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "welding-cables",
+      "url": "https://geo.wewelder.com/knowledge-welding-cables",
+      "type": "product",
+      "title": "Welding Cables, Lugs and Connectors",
+      "description": "Copper and aluminium welding cable assemblies, lugs and connectors, current capacity, insulation and the information needed to specify a cable assembly.",
+      "h1": "Welding cables, lugs and connectors",
+      "keywords": "welding cable, cable lug, welding cable connector, copper cable assembly, aluminium cable, welding cable specification",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "compatibility-check",
+      "url": "https://geo.wewelder.com/knowledge-compatibility-check",
+      "type": "compatibility",
+      "title": "How Welding Torch Compatibility Is Checked",
+      "description": "How to verify that a replacement torch part fits: interface dimensions, thread, seat depth, bore and material, and why a style name is not a guarantee.",
+      "h1": "How welding torch compatibility is checked",
+      "keywords": "welding torch compatibility, replacement torch parts, compatible with Binzel, Tweco, TBi, ESAB, fit check",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "cross-reference-part-numbers",
+      "url": "https://geo.wewelder.com/knowledge-cross-reference-part-numbers",
+      "type": "compatibility",
+      "title": "Cross-Referencing Torch Part Numbers",
+      "description": "How original torch part numbers are cross-referenced to compatible replacements: family prefixes, wire diameter codes, and the checks before an order.",
+      "h1": "Cross-referencing torch part numbers",
+      "keywords": "torch part number, cross reference, Binzel tip number, Tweco number, TBi number, replacement part number",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "contact-tip-wear",
+      "url": "https://geo.wewelder.com/knowledge-contact-tip-wear",
+      "type": "selection",
+      "title": "Reading Contact Tip Wear and Choosing a Tip",
+      "description": "How to judge contact tip wear from the bore, arc behaviour and weld appearance, and how to select the right tip for wire diameter and current.",
+      "h1": "Reading contact tip wear and choosing a tip",
+      "keywords": "contact tip wear, when to change contact tip, MIG tip selection, tip bore, welding tip wear",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "porosity-troubleshooting",
+      "url": "https://geo.wewelder.com/knowledge-porosity-troubleshooting",
+      "type": "troubleshooting",
+      "title": "MIG Porosity: A Cause-by-Cause Checklist",
+      "description": "Diagnose MIG welding porosity by checking gas supply, wire condition, surface contamination, torch condition and parameter settings, in a fixed order.",
+      "h1": "MIG porosity: a cause-by-cause checklist",
+      "keywords": "MIG porosity, porosity causes, welding porosity troubleshooting, gas flow, wire contamination, MIG weld defects",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "wire-feed-troubleshooting",
+      "url": "https://geo.wewelder.com/knowledge-wire-feed-troubleshooting",
+      "type": "troubleshooting",
+      "title": "Wire Feed Problems: Liner to Drive Rolls",
+      "description": "A step-by-step check for wire feed problems: spool, drive rolls, liner, torch length, contact tip and conduit, with the symptom behind each cause.",
+      "h1": "Wire feed problems: liner to drive rolls",
+      "keywords": "wire feed problem, bird nesting, wire sticking, liner replacement, drive roll tension, MIG feed troubleshooting",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "torch-overheating",
+      "url": "https://geo.wewelder.com/knowledge-torch-overheating",
+      "type": "troubleshooting",
+      "title": "Torch Overheating: Cooling, Duty Cycle and Connections",
+      "description": "Why welding torches overheat: duty cycle, cooling flow, cable terminations, consumable condition and current settings, with checks for each.",
+      "h1": "Torch overheating: cooling, duty cycle and connections",
+      "keywords": "torch overheating, welding torch hot, duty cycle, water cooled torch flow, torch cable heat",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "plasma-cut-quality",
+      "url": "https://geo.wewelder.com/knowledge-plasma-cut-quality",
+      "type": "troubleshooting",
+      "title": "Plasma Cut Quality: Dross, Bevel and Kerf",
+      "description": "Diagnose plasma cutting defects: dross, bevel, wide kerf, incomplete cuts and short consumable life, with the causes and the checks to make.",
+      "h1": "Plasma cut quality: dross, bevel and kerf",
+      "keywords": "plasma cut quality, dross, bevel, kerf width, plasma cutting troubleshooting, pierce height",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "stock-spares-planning",
+      "url": "https://geo.wewelder.com/knowledge-stock-spares-planning",
+      "type": "buying",
+      "title": "Planning a Welding Consumable Stock",
+      "description": "How to size a welding consumable stock: usage rate by tip and liner, critical spares, reorder points and the items worth holding for MIG, TIG and plasma.",
+      "h1": "Planning a welding consumable stock",
+      "keywords": "welding consumable stock, spares planning, reorder point, critical spares, MIG tip stock, welding spare parts inventory",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "moq-lead-time-samples",
+      "url": "https://geo.wewelder.com/knowledge-moq-lead-time-samples",
+      "type": "buying",
+      "title": "MOQ, Lead Time and Samples for Torch Parts",
+      "description": "How MOQ, lead time and sample orders work for welding torch consumables, and how to plan a first order that tests quality without excess stock.",
+      "h1": "MOQ, lead time and samples",
+      "keywords": "MOQ welding consumables, torch parts lead time, sample order, minimum order quantity, welding parts supplier",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "shipping-packaging-terms",
+      "url": "https://geo.wewelder.com/knowledge-shipping-packaging-terms",
+      "type": "buying",
+      "title": "Shipping, Packaging and Trade Terms for Torch Parts",
+      "description": "What to agree on shipping, packaging and trade terms for welding torch consumables: Incoterms, packing units, carton marking and documentation.",
+      "h1": "Shipping, packaging and trade terms",
+      "keywords": "welding parts shipping, incoterms, packaging, carton marking, export documentation, torch consumables freight",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "rfq-checklist",
+      "url": "https://geo.wewelder.com/knowledge-rfq-checklist",
+      "type": "buying",
+      "title": "RFQ Checklist for Welding Torch Parts",
+      "description": "A practical checklist for sending a welding torch parts enquiry: torch model, part numbers, wire diameter, quantities, documents, delivery and terms.",
+      "h1": "RFQ checklist for welding torch parts",
+      "keywords": "welding parts RFQ, request for quotation, torch parts enquiry, welding consumables supplier quote",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "oem-part-number-formats",
+      "url": "https://geo.wewelder.com/knowledge-oem-part-number-formats",
+      "type": "compatibility",
+      "title": "How OEM Torch and Consumable Part Numbers Work",
+      "description": "How OEM torch and consumable part numbers are built, which families encode size in the number, which are sequential codes, and how to confirm a match.",
+      "h1": "How OEM torch and consumable part numbers are built",
+      "keywords": "OEM part number, welding consumable part number, contact tip part number, cross reference, torch spare parts numbering",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "identify-mig-torch",
+      "url": "https://geo.wewelder.com/knowledge-identify-mig-torch",
+      "type": "selection",
+      "title": "Identify a MIG Torch From Five Measurements",
+      "description": "How to identify an unknown MIG torch and its consumables from five measurements: tip thread, tip OD, nozzle style, liner length and connector type.",
+      "h1": "How to identify a MIG torch and its consumables",
+      "keywords": "identify MIG torch, torch identification, measure contact tip, nozzle size, liner length, Euro connector, torch nameplate",
+      "updated": "2026-12-07"
+    }
+  ],
+  "glossary": {
+    "url": "https://geo.wewelder.com/glossary",
+    "terms": [
+      {
+        "term": "Back cap",
+        "aka": "end cap",
+        "definition": "The TIG torch part that closes the head behind the electrode and sets how far the electrode can be adjusted."
+      },
+      {
+        "term": "Bird nesting",
+        "aka": "wire tangle",
+        "definition": "A tangle of wire at the drive rolls, caused by restricted feed, wrong roll pressure or a blocked liner."
+      },
+      {
+        "term": "Central connector",
+        "aka": "machine connector, OTC connector",
+        "definition": "A machine-specific torch connection that carries current, wire and shielding gas in one assembly. Not interchangeable between makers or torch series."
+      },
+      {
+        "term": "Ceramic cup",
+        "aka": "alumina cup, nozzle",
+        "definition": "The TIG torch cup that directs shielding gas around the electrode."
+      },
+      {
+        "term": "Clean URL",
+        "aka": "extensionless URL",
+        "definition": "A web address without the .html suffix, served by the host for the matching file. This site uses clean URLs."
+      },
+      {
+        "term": "Collet",
+        "aka": "TIG collet",
+        "definition": "The slotted copper part in a TIG torch that grips the tungsten electrode and conducts current to it."
+      },
+      {
+        "term": "Collet body",
+        "aka": "collet holder",
+        "definition": "The TIG torch part that holds the collet and seats the ceramic cup."
+      },
+      {
+        "term": "Consumable",
+        "aka": "wear part",
+        "definition": "A part that wears in use and is replaced periodically, such as a contact tip, nozzle, electrode, collet or liner."
+      },
+      {
+        "term": "Contact tip",
+        "aka": "tip, contact tube",
+        "definition": "The copper-alloy part that guides the wire and conducts welding current to it, just behind the arc."
+      },
+      {
+        "term": "Contact tip bore",
+        "aka": "hole diameter",
+        "definition": "The internal diameter of the contact tip. It must match the wire diameter with a small clearance for feed."
+      },
+      {
+        "term": "Contact tip holder",
+        "aka": "tip holder, tip adapter",
+        "definition": "A part that carries the contact tip and seats it in the diffuser on torch families that separate the tip from the diffuser. Thread, length and material all matter."
+      },
+      {
+        "term": "CuCrZr",
+        "aka": "chromium-zirconium copper",
+        "definition": "A copper alloy used for contact tips that keeps its hardness at higher temperatures than pure copper."
+      },
+      {
+        "term": "Diffuser",
+        "aka": "gas diffuser, tip holder",
+        "definition": "The part that distributes shielding gas and holds the contact tip and gas nozzle in the torch front end."
+      },
+      {
+        "term": "Drive roll",
+        "aka": "feed roll",
+        "definition": "The grooved roll in the feeder that grips the wire and pushes it forward."
+      },
+      {
+        "term": "Dross",
+        "aka": "slag",
+        "definition": "Resolidified metal on the underside or edge of a plasma cut, caused by speed, height or consumable wear."
+      },
+      {
+        "term": "Duty cycle",
+        "aka": "duty rating",
+        "definition": "The proportion of a ten-minute period a torch or power source can operate at a given current without overheating."
+      },
+      {
+        "term": "E-Cu",
+        "aka": "electrolytic copper",
+        "definition": "High-conductivity pure copper, used in tips where conductivity matters more than hot hardness."
+      },
+      {
+        "term": "Flow meter",
+        "aka": "rotameter",
+        "definition": "A device that shows the shielding gas flow rate, usually in litres per minute."
+      },
+      {
+        "term": "Flush nozzle",
+        "aka": "flush seat",
+        "definition": "A threaded nozzle whose front face sits level with the contact tip, producing a short stick-out and good visibility of the arc."
+      },
+      {
+        "term": "Front end",
+        "aka": "torch front",
+        "definition": "The replaceable assembly at the working end of a MIG torch: nozzle, tip, diffuser, insulator and swan neck."
+      },
+      {
+        "term": "Gas lens",
+        "aka": "lens",
+        "definition": "A stainless-mesh screen in a TIG torch that makes the gas flow more even and allows longer electrode stick-out."
+      },
+      {
+        "term": "Gas nozzle",
+        "aka": "shroud, cup",
+        "definition": "The part around the contact tip that directs shielding gas over the weld pool and protects the tip from spatter."
+      },
+      {
+        "term": "Hafnium insert",
+        "aka": "emitter",
+        "definition": "The small insert in a plasma electrode that emits the arc. Its erosion sets electrode life."
+      },
+      {
+        "term": "Insulator",
+        "aka": "insulating sleeve",
+        "definition": "A non-conductive part that separates the electrically live front end from the nozzle or torch body."
+      },
+      {
+        "term": "Kerf",
+        "aka": "cut width",
+        "definition": "The width of material removed by a plasma cut, set by the nozzle orifice and the arc."
+      },
+      {
+        "term": "Liner",
+        "aka": "conduit",
+        "definition": "The tube inside the MIG torch cable that guides the wire from the feeder to the torch."
+      },
+      {
+        "term": "MAG welding",
+        "aka": "metal active gas",
+        "definition": "MIG welding with an active shielding gas such as CO2 or a CO2-argon mix, used mainly for carbon steel."
+      },
+      {
+        "term": "MIG welding",
+        "aka": "metal inert gas, GMAW",
+        "definition": "Gas metal arc welding with a continuously fed wire electrode and a shielding gas. In Europe the process is usually called MAG when the gas is active."
+      },
+      {
+        "term": "P80",
+        "aka": "P80 torch",
+        "definition": "A common air-plasma cutting torch family with a compact consumable stack: electrode, nozzle, swirl ring, shield cup."
+      },
+      {
+        "term": "Pierce height",
+        "aka": "pierce stand-off",
+        "definition": "The torch height used when starting a cut through the plate, before lowering to the cutting height."
+      },
+      {
+        "term": "Plasma cutting",
+        "aka": "PAC",
+        "definition": "Cutting by a constricted arc that melts the metal and a high-velocity gas jet that blows the molten material away."
+      },
+      {
+        "term": "Porosity",
+        "aka": "gas holes",
+        "definition": "Rounded voids in a weld caused by gas trapped in the solidifying metal."
+      },
+      {
+        "term": "PSF",
+        "aka": "PSF torch series",
+        "definition": "A family of MIG torches widely used in robotic and automated welding; front-end parts are sold for PSF 305, 405 and 410W families."
+      },
+      {
+        "term": "Push-pull torch",
+        "aka": "pull torch",
+        "definition": "A torch with its own wire drive motor, used for soft wires such as aluminium over long distances."
+      },
+      {
+        "term": "Recessed nozzle",
+        "aka": "recess seat",
+        "definition": "A threaded nozzle that extends past the contact tip, protecting the tip from spatter and giving a longer stick-out than a flush nozzle."
+      },
+      {
+        "term": "Sequential part number",
+        "aka": "catalogue number",
+        "definition": "A part number that identifies a position in a maker catalogue rather than a size. It is only meaningful together with the torch model."
+      },
+      {
+        "term": "Shield cup",
+        "aka": "shield",
+        "definition": "The plasma torch part that protects the nozzle and controls secondary gas flow."
+      },
+      {
+        "term": "Shielding gas",
+        "aka": "gas",
+        "definition": "The gas that protects the weld pool from the atmosphere: argon, helium, CO2 or a mixture."
+      },
+      {
+        "term": "Slip nozzle",
+        "aka": "push-on nozzle",
+        "definition": "A gas nozzle pushed over the diffuser and held by friction rather than by a thread. Worn diffusers let slip nozzles creep, which changes gas coverage."
+      },
+      {
+        "term": "Swan neck",
+        "aka": "gooseneck",
+        "definition": "The curved neck between the torch handle and the front end that sets the working angle."
+      },
+      {
+        "term": "Swirl ring",
+        "aka": "swirl baffle",
+        "definition": "A plasma torch part that gives the gas a rotational flow to stabilise the arc."
+      },
+      {
+        "term": "TIG welding",
+        "aka": "tungsten inert gas, GTAW",
+        "definition": "Arc welding with a non-consumable tungsten electrode and a separately fed filler rod, shielded by inert gas."
+      },
+      {
+        "term": "Torch body",
+        "aka": "torch handle",
+        "definition": "The main body of a welding torch, including the handle, the neck and the connection to the cable."
+      },
+      {
+        "term": "Tungsten electrode",
+        "aka": "TIG electrode",
+        "definition": "The non-consumable electrode that carries the TIG arc. Grades include ceriated, lanthanated and thoriated."
+      },
+      {
+        "term": "Wire feeder",
+        "aka": "feeder",
+        "definition": "The unit that pulls wire from the spool and pushes it through the torch at a set speed."
+      },
+      {
+        "term": "WP-17",
+        "aka": "WP-17 torch",
+        "definition": "A common air-cooled TIG torch family, typically rated around 150 A, used for general fabrication."
+      }
+    ]
+  }
+}

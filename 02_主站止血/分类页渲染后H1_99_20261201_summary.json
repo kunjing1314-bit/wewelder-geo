@@ -1,0 +1,18 @@
+{
+  "total": 99,
+  "ok": 99,
+  "h1_1": 92,
+  "h1_0": 7,
+  "h1_multi": 0,
+  "err": 0,
+  "note": "Batch file 分类页渲染后H1_99_20261201.json contains 97 successful category records + 2 about:blank rows caused by tab race; AutRobotic and Kemppi-Torch were retested in 分类页渲染复核_2页_20261201.json and both have H1=1. This summary is the corrected count.",
+  "h1_0_urls": [
+    "https://www.weiching-tech.com/category/Binzel-Style-2.html",
+    "https://www.weiching-tech.com/category/BND-Style-3.html",
+    "https://www.weiching-tech.com/category/ESAB-PSF-Style-1.html",
+    "https://www.weiching-tech.com/category/Fronius-Style-6.html",
+    "https://www.weiching-tech.com/category/Kemppi-Style-1.html",
+    "https://www.weiching-tech.com/category/Pana-Style-4.html",
+    "https://www.weiching-tech.com/category/Tweco-Style-7.html"
+  ]
+}

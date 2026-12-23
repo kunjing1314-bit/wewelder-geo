@@ -1,0 +1,10 @@
+const t=await (await fetch('http://127.0.0.1:9222/json/new?'+encodeURIComponent('https://search.google.com/search-console?resource_id=sc-domain%3Awewelder.com'),{method:'PUT'})).json();
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+const ev=async expr=>{const r=await call('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});return r.result.value};
+await new Promise(r=>setTimeout(r,7000));
+console.log('click', await ev(`(()=>{const a=[...document.querySelectorAll('*')].filter(e=>e.children.length===0&&e.textContent.trim()==='网址检查');if(a[0]){a[0].click();return a[0].outerHTML.slice(0,200)}return 'not found'})()`));
+await new Promise(r=>setTimeout(r,4000));
+console.log(JSON.stringify({url:await ev('location.href'),body:(await ev('document.body.innerText')).slice(0,1800),inputs:await ev(`[...document.querySelectorAll('input,textarea')].map(e=>({type:e.type,ph:e.placeholder,aria:e.getAttribute('aria-label'),cls:e.className})).slice(0,10)`),buttons:await ev(`[...document.querySelectorAll('button,[role=button]')].map(e=>(e.innerText||e.getAttribute('aria-label')||'').trim()).filter(Boolean).slice(0,30)`)},null,2));
+ws.close();

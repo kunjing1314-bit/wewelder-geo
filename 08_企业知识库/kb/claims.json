@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "note": "Registered public claims. Grade A = primary document (test report, license, registration); B = internal record or product data; C = market statement to be used only as qualitative wording. Statements marked allowed=false must not appear in public pages.",
+  "claims": [
+    {
+      "id": "C-NAME-01",
+      "statement": "The legal company name is Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司).",
+      "grade": "A",
+      "evidence": "Business licence; published on weiching-tech.com and in the Organization JSON-LD.",
+      "allowed": true
+    },
+    {
+      "id": "C-BRAND-01",
+      "statement": "WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. in China, registration No. 52912751, Class 07.",
+      "grade": "A",
+      "evidence": "Trademark registration certificate 52912751.",
+      "allowed": true
+    },
+    {
+      "id": "C-ADDR-01",
+      "statement": "Registered office: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China.",
+      "grade": "A",
+      "evidence": "Business licence.",
+      "allowed": true
+    },
+    {
+      "id": "C-CONTACT-01",
+      "statement": "Sales email sales@weiching-tech.com; telephone +86 185 0519 6937; hours Monday-Friday 09:00-18:00 (GMT+8).",
+      "grade": "A",
+      "evidence": "Official contact channels maintained by the company.",
+      "allowed": true
+    },
+    {
+      "id": "C-MAIN-01",
+      "statement": "The official website is https://www.weiching-tech.com; https://geo.wewelder.com is a GEO reference site of the same company.",
+      "grade": "A",
+      "evidence": "Domain ownership and site configuration.",
+      "allowed": true
+    },
+    {
+      "id": "C-RANGE-01",
+      "statement": "More than 15,000 active items; exports to 25 countries.",
+      "grade": "B",
+      "evidence": "Sales and production records; company profile.",
+      "allowed": true
+    },
+    {
+      "id": "C-CAT-01",
+      "statement": "Product families: MIG/MAG consumables, TIG torches and parts, plasma cutting consumables, robotic and automated torch parts, welding cables, injection-moulded torch components.",
+      "grade": "B",
+      "evidence": "Product catalogue and production records.",
+      "allowed": true
+    },
+    {
+      "id": "C-COMPAT-01",
+      "statement": "Parts are dimensionally compatible with common TBi-, ESAB-, Binzel-, Fronius-, Miller-, Lincoln-, Kemppi- and Tweco-style torch systems; WEWELDER is independent and not affiliated with those companies.",
+      "grade": "B",
+      "evidence": "Product data and customer fit confirmations.",
+      "allowed": true
+    },
+    {
+      "id": "C-REPORT-01",
+      "statement": "RoHS test report 08Q2316-3RR is available on request.",
+      "grade": "A",
+      "evidence": "Test report 08Q2316-3RR.",
+      "allowed": true
+    },
+    {
+      "id": "C-REPORT-02",
+      "statement": "REACH test report 08Q2316-6EN is available on request.",
+      "grade": "A",
+      "evidence": "Test report 08Q2316-6EN.",
+      "allowed": true
+    },
+    {
+      "id": "C-REPORT-03",
+      "statement": "EMC test report BKC-190802183R is available on request for the relevant product families.",
+      "grade": "A",
+      "evidence": "Test report BKC-190802183R.",
+      "allowed": true
+    },
+    {
+      "id": "C-CAP-01",
+      "statement": "In-house processes: precision machining, CNC turning, contact-tip production, CMM and optical inspection, assembly and export packing.",
+      "grade": "B",
+      "evidence": "Workshop equipment and production records.",
+      "allowed": true
+    },
+    {
+      "id": "C-CAP-02",
+      "statement": "Injection moulding and cable assemblies are supplied through qualified partner capacity.",
+      "grade": "B",
+      "evidence": "Supplier agreements; process description in the company profile.",
+      "allowed": true
+    },
+    {
+      "id": "C-OEM-01",
+      "statement": "Private label and OEM production are core services: customer logo on part and packing, customer carton artwork, batch traceability.",
+      "grade": "B",
+      "evidence": "OEM project records.",
+      "allowed": true
+    },
+    {
+      "id": "C-TERMS-01",
+      "statement": "Standard trade terms are FOB Shanghai or Ningbo; EXW is available on request.",
+      "grade": "B",
+      "evidence": "Quotation templates.",
+      "allowed": true
+    },
+    {
+      "id": "C-SPEED-01",
+      "statement": "Quotations are answered within one business day.",
+      "grade": "B",
+      "evidence": "Sales service standard.",
+      "allowed": true
+    },
+    {
+      "id": "C-SAMPLE-01",
+      "statement": "Samples are available on request; cost and freight are confirmed per case.",
+      "grade": "B",
+      "evidence": "Sample policy.",
+      "allowed": true
+    },
+    {
+      "id": "C-DENY-01",
+      "statement": "WEWELDER does not operate czwchg.com.",
+      "grade": "B",
+      "evidence": "Domain ownership records.",
+      "allowed": true
+    },
+    {
+      "id": "C-NOCERT-01",
+      "statement": "No ISO 9001, CE or TÜV certification is claimed on public pages.",
+      "grade": "B",
+      "evidence": "Compliance review; absence of matching certificates.",
+      "allowed": false,
+      "note": "This is a writing rule, not a public statement."
+    },
+    {
+      "id": "C-NOCLIENT-01",
+      "statement": "No customer names, logos or case studies may be published without written consent.",
+      "grade": "B",
+      "evidence": "Customer confidentiality practice.",
+      "allowed": false,
+      "note": "Writing rule."
+    },
+    {
+      "id": "C-NOPRICE-01",
+      "statement": "Public pages do not publish prices, MOQ figures or lead-time commitments.",
+      "grade": "B",
+      "evidence": "Commercial policy.",
+      "allowed": false,
+      "note": "Writing rule; quote per enquiry."
+    },
+    {
+      "id": "C-SRC-01",
+      "statement": "A CNAWELD marketing line claims consumables matched to 1,200+ original torch models.",
+      "grade": "C",
+      "evidence": "cnaweld.com home page, 2026-12-07. No independent source; not verified as a WEWELDER figure.",
+      "allowed": false,
+      "note": "Internal reference only. Do not publish a model count until the company confirms it."
+    },
+    {
+      "id": "C-SRC-02",
+      "statement": "Every torch is duty-cycle tested at rated amperage before packing.",
+      "grade": "C",
+      "evidence": "cnaweld.com home page, 2026-12-07. Practice of the affiliated brand; not yet confirmed for geo.wewelder.com shipments.",
+      "allowed": false,
+      "note": "Confirm with production before using it as a WEWELDER claim."
+    },
+    {
+      "id": "C-SRC-03",
+      "statement": "Consumables are offered as compatible replacements for Tweco, ESAB, Kemppi, Lincoln, Panasonic, OTC, Bernard, Miller and Oximig torch platforms.",
+      "grade": "B",
+      "evidence": "cnaweld.com product catalogue listing consumables by platform, 2026-12-07; consistent with the facts library list of compatible brands.",
+      "allowed": true
+    },
+    {
+      "id": "C-SRC-04",
+      "statement": "The EMC report BKC-190802183R is associated with welding torch products of the affiliated CNAWELD brand.",
+      "grade": "B",
+      "evidence": "Report PDF and certificate image published on cnaweld.com/about-us/, matching the report number already logged in the facts library.",
+      "allowed": false,
+      "note": "Supports report attribution only; the report is still offered on request, not published as a page."
+    }
+  ]
+}

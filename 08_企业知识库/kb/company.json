@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "updated": "2026-12-07",
+  "note": "公司档案的唯一结构化来源。表单默认值、data/company.json 与 company 页都从这里读。allowed=false 的字段只进知识库、不上公开页。",
+  "brand": {
+    "name": "WEWELDER",
+    "trademark": "52912751 (China, class 07)",
+    "relatedBrand": "CNAWELD",
+    "summary": "Welding torches and consumables for MIG, TIG, plasma and robotic welding, made for distributors who private-label."
+  },
+  "identity": [
+    {
+      "key": "legalNameZh",
+      "label": "法定名称（中文）",
+      "value": "常州卫承机械有限公司",
+      "source": "knowledge/01_公司事实库.md",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Legal name (Chinese)"
+    },
+    {
+      "key": "legalNameEn",
+      "label": "法定名称（英文）",
+      "value": "Changzhou Weicheng Machinery Co., Ltd.",
+      "source": "knowledge/01_公司事实库.md",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Legal name (English)"
+    },
+    {
+      "key": "brand",
+      "label": "品牌名称",
+      "value": "WEWELDER® (related brand: CNAWELD)",
+      "source": "knowledge/01_公司事实库.md; cnaweld.com",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Brand"
+    },
+    {
+      "key": "region",
+      "label": "企业地区",
+      "value": "Changzhou, Jiangsu, China",
+      "source": "knowledge/01_公司事实库.md",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Region"
+    },
+    {
+      "key": "registeredAddress",
+      "label": "注册地址",
+      "value": "Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China",
+      "source": "knowledge/01_公司事实库.md",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Registered address"
+    },
+    {
+      "key": "factoryAddress",
+      "label": "工厂地址",
+      "value": "No.9 Huatong Road, Yaoguan Town, Jingkai District, Changzhou, Jiangsu, China",
+      "source": "cnaweld.com/about-us",
+      "grade": "C",
+      "allowed": false,
+      "note": "源站写的工厂地址，未确认是否为我方法定生产地址，对外前需公司确认",
+      "labelEn": "Production address"
+    },
+    {
+      "key": "phone",
+      "label": "电话",
+      "value": "+86 185 0519 6937",
+      "source": "knowledge/01_公司事实库.md",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Phone"
+    },
+    {
+      "key": "email",
+      "label": "邮箱",
+      "value": "sales@weiching-tech.com",
+      "source": "knowledge/01_公司事实库.md",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Email"
+    },
+    {
+      "key": "website",
+      "label": "官网",
+      "value": "https://geo.wewelder.com",
+      "source": "本知识库站",
+      "grade": "A",
+      "allowed": true,
+      "labelEn": "Website"
+    },
+    {
+      "key": "whatsapp",
+      "label": "WhatsApp",
+      "value": "+86 133 5788 9573",
+      "source": "cnaweld.com/contact-us",
+      "grade": "C",
+      "allowed": false,
+      "note": "源站客服号，未确认是否为外贸对外号码",
+      "labelEn": "WhatsApp"
+    },
+    {
+      "key": "founded",
+      "label": "成立时间",
+      "value": "2003",
+      "source": "cnaweld.com/about-us",
+      "grade": "C",
+      "allowed": false,
+      "note": "源站自述；事实库禁止写成立年份，需公司确认后可对外",
+      "labelEn": "Founded"
+    },
+    {
+      "key": "floorArea",
+      "label": "占地面积",
+      "value": "",
+      "source": "待填",
+      "grade": "D",
+      "allowed": false,
+      "note": "源站未披露，请公司提供（平方米 / 厂房+仓储分开）",
+      "labelEn": "Floor area"
+    },
+    {
+      "key": "employees",
+      "label": "员工规模",
+      "value": "",
+      "source": "待填",
+      "grade": "D",
+      "allowed": false,
+      "note": "源站未披露，请公司提供区间",
+      "labelEn": "Employees"
+    },
+    {
+      "key": "capacity",
+      "label": "产能",
+      "value": "",
+      "source": "待填",
+      "grade": "D",
+      "allowed": false,
+      "note": "月产焊枪 / 耗材支数，或按产品线分别给",
+      "labelEn": "Monthly capacity"
+    }
+  ],
+  "social": [
+    {
+      "network": "Facebook",
+      "url": "",
+      "status": "to_confirm",
+      "note": "源站图标无真实链接，请提供主页地址"
+    },
+    {
+      "network": "LinkedIn",
+      "url": "",
+      "status": "to_confirm",
+      "note": "同上"
+    },
+    {
+      "network": "YouTube",
+      "url": "",
+      "status": "to_confirm",
+      "note": "同上"
+    },
+    {
+      "network": "Instagram",
+      "url": "",
+      "status": "to_confirm",
+      "note": "同上"
+    },
+    {
+      "network": "TikTok",
+      "url": "",
+      "status": "to_confirm",
+      "note": "同上"
+    },
+    {
+      "network": "X (Twitter)",
+      "url": "",
+      "status": "to_confirm",
+      "note": "同上"
+    }
+  ],
+  "b2b": [
+    {
+      "platform": "Alibaba.com",
+      "url": "",
+      "status": "to_confirm",
+      "note": "请提供店铺首页地址与主营类目"
+    },
+    {
+      "platform": "Made-in-China.com",
+      "url": "",
+      "status": "to_confirm",
+      "note": "同上"
+    },
+    {
+      "platform": "Global Sources",
+      "url": "",
+      "status": "to_confirm",
+      "note": "同上"
+    },
+    {
+      "platform": "1688 / 国内批发",
+      "url": "",
+      "status": "to_confirm",
+      "note": "如需对外展示请提供"
+    }
+  ],
+  "about": {
+    "short": "WEWELDER makes MIG, TIG and plasma torches and their wear parts, and supplies them to distributors, welding-equipment brands and repair shops that sell under their own label. The work is spec-driven: we match a torch, a consumable dimension and a packaging format, then keep them stable across repeat orders.",
+    "paragraphs": [
+      "Our range covers MIG/MAG torches and their consumables (contact tips, nozzles, diffusers, liners, swan necks, torch bodies), TIG torches and consumables, plasma cutting consumables, robotic and machine torch parts, welding cable, and gas-flow accessories. Parts are catalogued against the OEM references distributors already search by, so a cross-reference can be confirmed before an order is placed.",
+      "Manufacturing and quality rest on written specifications rather than on catalogue claims: a part is made to a drawing with defined material, thread, bore and tolerance, and each batch is checked against that drawing. RoHS, REACH and EMC test reports for representative parts are available on request.",
+      "Orders are handled as private-label programmes: artwork approval, specification lock, packing list and inspection record, with the same part number and dimensions on every repeat run. We quote on the drawing and the quantity, and we tell you which parameters must not drift between batches."
+    ]
+  },
+  "products": {
+    "modelLines": [
+      "MIG/MAG torches: Tweco, Binzel, ESAB, Kemppi, Fronius, Panasonic, OTC, Lincoln, Bernard, Miller, TBI, Trafimet, Tregaskiss/ATTC, Profax, Sumig, Oximig, Mechafin compatible series",
+      "MIG consumables: contact tips, gas nozzles, diffusers, insulators, liners, swan necks, torch bodies, tip adapters",
+      "TIG torches and consumables: WP series torches, collets, collet bodies, ceramic cups, back caps, tungsten",
+      "Plasma consumables: electrodes, nozzles, swirl rings, shields for P80, PT/AG/A/CB/S series",
+      "Robotic and machine torch parts, welding cable, gas flow meters and regulators",
+      "TIG cladding torches (hot/cold wire) and their components"
+    ],
+    "applications": [
+      {
+        "name": "Automotive and parts manufacturing",
+        "note": "Robotic MIG cells on 0.8-1.2 mm wire, high duty cycle, tip and nozzle wear is the dominant cost."
+      },
+      {
+        "name": "Structural steel and general fabrication",
+        "note": "350-500 A MIG, mixed wire sizes, nozzle spatter build-up and liner wear."
+      },
+      {
+        "name": "Shipbuilding and offshore",
+        "note": "Heavy-duty torches, long cables, salt-air exposure on connectors and liners."
+      },
+      {
+        "name": "Pressure vessels and process equipment",
+        "note": "TIG root passes and MIG fill, tight arc-length control, cup and tungsten life."
+      },
+      {
+        "name": "Rail, rolling stock and heavy vehicles",
+        "note": "Aluminium and stainless work, Teflon liners, push-pull or spool guns."
+      },
+      {
+        "name": "Construction and agricultural machinery",
+        "note": "Thick plate, high current, parts purchased in scheduled quantities."
+      },
+      {
+        "name": "Repair, maintenance and MRO",
+        "note": "Mixed torch fleets, cross-referencing by part number is the daily task."
+      },
+      {
+        "name": "Robotic and automated welding",
+        "note": "Fixed-torch geometry, repeatable tip change-over, machine torch bodies."
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "case-robotic-cell",
+      "title": "Robotic MIG cell, 1.0 mm wire, three shifts",
+      "situation": "A cell running continuously was losing arc stability within a shift and changing tips mid-run.",
+      "finding": "Tip bore worn oval plus a nozzle that had been reamed to clear spatter, which changed the gas envelope.",
+      "action": "Locked the tip to the specified bore and copper grade, replaced the reamed nozzle with a slip-on at the same bore, and set a change interval by ampere-hours rather than by calendar.",
+      "parts": [
+        "Tweco-style contact tips",
+        "Slip-on nozzles",
+        "Diffusers"
+      ],
+      "status": "typical",
+      "note": "Typical configuration, not a customer testimonial."
+    },
+    {
+      "id": "case-heavy-fab",
+      "title": "Heavy fabrication, 500 A, mixed wire sizes",
+      "situation": "Wire feeding stuttered at the top of the current range and liners were replaced monthly.",
+      "finding": "Liner length was 0.5 m short for the cable run, so the wire entered the gun at an angle; the liner colour band did not match the wire diameter.",
+      "action": "Liner matched to wire range and cut to the measured cable length, wire-feed tension reset, conduit cleaned at each liner change.",
+      "parts": [
+        "Steel liners",
+        "Guide tubes",
+        "Wire-feed rolls"
+      ],
+      "status": "typical",
+      "note": "Typical configuration, not a customer testimonial."
+    },
+    {
+      "id": "case-tig-stainless",
+      "title": "TIG on stainless tube, thin wall",
+      "situation": "Arc wandered and the operator compensated with more current, which opened the weld pool.",
+      "finding": "Tungsten was ground on a general-purpose wheel with the grinding marks running around the electrode instead of along it.",
+      "action": "Dedicated tungsten grinder, grinding direction along the axis, cup size matched to the joint access, gas lens where the joint allowed it.",
+      "parts": [
+        "Collets and collet bodies",
+        "Ceramic cups",
+        "Gas lenses"
+      ],
+      "status": "typical",
+      "note": "Typical configuration, not a customer testimonial."
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-12-07",
+      "type": "site",
+      "title": "Knowledge base opened: 26 articles on torch and consumable selection, compatibility and troubleshooting",
+      "url": "knowledge.html"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "site",
+      "title": "Machine-readable indexes published for AI crawlers: llms.txt, data/knowledge.json, data/catalog.json",
+      "url": "llms.txt"
+    },
+    {
+      "date": "2026-12-07",
+      "type": "catalogue",
+      "title": "Part-number catalogue mapped by family and sub-category (MIG consumables, torches, TIG, plasma, cladding)",
+      "url": "catalog.html"
+    }
+  ]
+}

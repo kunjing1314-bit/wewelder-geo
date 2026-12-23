@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>geo.wewelder.com 内容采集表 · WEWELDER</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212a; --line:#2a2f3a;
+    --ink:#e8ebf0; --ink2:#a8b0bd; --ink3:#6f7886;
+    --accent:#3d7dff; --accent2:#1f5fd6; --ok:#38b26b; --warn:#e0a02a; --bad:#e2564a;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f4f6f9; --panel:#fff; --panel2:#f7f9fc; --line:#dde3ec; --ink:#1a1f27; --ink2:#4c5563; --ink3:#8b94a3; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 120px}
+  h1{font-size:22px;margin:0 0 6px}
+  .sub{color:var(--ink2);font-size:13.5px;margin:0 0 18px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:9;
+       background:linear-gradient(var(--bg) 70%,transparent);padding:12px 0}
+  button{font:inherit;font-size:13.5px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);
+         background:var(--panel);color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{background:var(--accent2)}
+  button.ghost{background:transparent;color:var(--ink2)}
+  button.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .tabs button{border-radius:8px 8px 0 0;border-bottom:none;font-size:13.5px}
+  .tabs button[aria-selected="true"]{background:var(--panel2);border-color:var(--accent);color:#fff;background:var(--accent);border-color:var(--accent)}
+  section.tab{display:none}
+  section.tab.on{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px;margin:0 0 14px}
+  .card h2{font-size:15px;margin:0 0 4px}
+  .card .hint{color:var(--ink3);font-size:12.5px;margin:0 0 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+  .grid .full{grid-column:1/-1}
+  @media (max-width:720px){ .grid{grid-template-columns:1fr} }
+  label{display:block;font-size:12.5px;color:var(--ink2);margin:0 0 5px}
+  label b{color:var(--ink);font-weight:600}
+  input[type=text],input[type=url],input[type=email],input[type=tel],select,textarea{
+    width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:8px;padding:9px 11px;font:inherit;font-size:13.5px}
+  textarea{min-height:92px;resize:vertical;line-height:1.65}
+  textarea.tall{min-height:230px}
+  select[multiple]{min-height:132px}
+  .meter{font-size:11.5px;color:var(--ink3);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
+  .meter .bad{color:var(--bad)}
+  .meter .ok{color:var(--ok)}
+  .row-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+  .item{border:1px dashed var(--line);border-radius:10px;padding:12px;margin:0 0 12px;background:var(--panel2)}
+  .item .cap{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;font-size:12.5px;color:var(--ink3)}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--ink2)}
+  .checks label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink2)}
+  #issues{margin-top:6px}
+  .issue{display:flex;gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--line)}
+  .issue:last-child{border-bottom:none}
+  .issue .tag{flex:0 0 auto;font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid}
+  .issue.bad .tag{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 50%,transparent)}
+  .issue.warn .tag{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
+  .issue.ok .tag{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+  details.rules{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 16px}
+  details.rules summary{cursor:pointer;font-size:13px;color:var(--ink2)}
+  details.rules ul{margin:10px 0 0;padding-left:18px;font-size:12.8px;color:var(--ink2)}
+  details.rules li{margin:5px 0}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:12px}
+  .foot{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);
+        backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:10px 20px;font-size:12.5px;color:var(--ink3)}
+  .foot .in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .toast{position:fixed;right:20px;bottom:64px;background:var(--panel);border:1px solid var(--accent);
+         border-radius:10px;padding:10px 14px;font-size:13px;opacity:0;transform:translateY(8px);
+         transition:.18s;pointer-events:none}
+  .toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>geo.wewelder.com 内容采集表</h1>
+  <p class="sub">填完点「导出 JSON」，得到一个文件；把文件放回 <code>08_企业知识库/inbox/</code>，我按规则落成知识库页面并重新构建上线。空着不填 = 本次不改。</p>
+
+  <details class="rules">
+    <summary>写作规则（点开看，导出前自检也会按这些规则报错）</summary>
+    <ul>
+      <li><b>title</b> ≤ 60 字符，<b>description</b> 必须 140–155 字符（英文，空格算一个）。</li>
+      <li><b>禁写</b>：ISO / CE / TÜV / certified、客户名、价格、成立年份、员工数、厂房面积、内部料号、供应商、账期。</li>
+      <li>检测报告只能写 <i>RoHS, REACH and EMC test reports available on request</i>。</li>
+      <li>第三方品牌只能写 compatible with / replacement for / fits，不能写授权、原厂。</li>
+      <li>正文用 Markdown：<code>## 小标题</code>、段落、<code>- 列表</code>、<code>| 表格 |</code>；一个页面只允许 1 个 H1（就是 h1 字段那个）。</li>
+      <li>中文素材直接写，我负责翻成英文对外；<b>英文正文留空也能导出</b>，会先落在待译区，不会直接上线。</li>
+    </ul>
+  </details>
+
+  <div class="bar">
+    <button class="primary" id="btnExport">导出 JSON</button>
+    <button id="btnCheck">跑一遍自检</button>
+    <button class="ghost" id="btnCopy">复制 JSON</button>
+    <button class="ghost" id="btnSave">存草稿</button>
+    <button class="ghost" id="btnLoad">载入草稿</button>
+    <button class="ghost" id="btnImport">导入 JSON</button>
+    <button class="ghost" id="btnDemo">载入示例</button>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    <button class="danger" id="btnClear">清空</button>
+    <span id="savedAt" style="color:var(--ink3);font-size:12px"></span>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="company">① 公司信息与事实</button>
+    <button role="tab" aria-selected="false" data-tab="entries">② 新知识文章 <span id="nEntries"></span></button>
+    <button role="tab" aria-selected="false" data-tab="faqs">③ 问答 FAQ <span id="nFaqs"></span></button>
+    <button role="tab" aria-selected="false" data-tab="terms">④ 术语 <span id="nTerms"></span></button>
+    <button role="tab" aria-selected="false" data-tab="assets">⑤ 图片、资料、备注</button>
+    <button role="tab" aria-selected="false" data-tab="channels">⑥ 社媒与 B2B <span id="nChannels"></span></button>
+    <button role="tab" aria-selected="false" data-tab="cases">⑦ 案例与动态 <span id="nCases"></span></button>
+  </div>
+
+  <!-- ① company -->
+  <section class="tab on" id="tab-company">
+    <div class="card">
+      <h2>公司基本信息</h2>
+      <p class="hint">这些字段会写进页脚、Organization 结构化数据与 About 页。只填要改动或新补的，没变就别填。</p>
+      <p class="hint" id="prefillNote" style="color:var(--accent)"></p>
+      <div class="grid" id="companyFields"></div>
+    </div>
+    <div class="card">
+      <h2>要新增或更正的事实</h2>
+      <p class="hint">逐条写：哪个字段、正确值是什么、你手上有什么依据（看得到的文件/截图/证书号）。依据不足的我会标成「待确认」，不会直接上站。</p>
+      <div id="facts"></div>
+      <div class="row-actions"><button id="addFact">+ 加一条事实</button></div>
+    </div>
+  </section>
+
+  <!-- ② entries -->
+  <section class="tab" id="tab-entries">
+    <div class="card">
+      <h2>新增一篇知识库文章</h2>
+      <p class="hint">一篇文章一个卡片。写完可以继续点「+ 再加一篇」。类别决定它归到哪个分组，关联页面会生成页内互链。</p>
+      <div id="entries"></div>
+      <div class="row-actions"><button id="addEntry">+ 再加一篇</button></div>
+    </div>
+  </section>
+
+  <!-- ③ faqs -->
+  <section class="tab" id="tab-faqs">
+    <div class="card">
+      <h2>新增问答</h2>
+      <p class="hint">FAQ 会并进 /faq 页，同时进 FAQPage 结构化数据——这是 AI 搜索最容易引用的区块。</p>
+      <div id="faqs"></div>
+      <div class="row-actions"><button id="addFaq">+ 再加一条问答</button></div>
+    </div>
+  </section>
+
+  <!-- ④ terms -->
+  <section class="tab" id="tab-terms">
+    <div class="card">
+      <h2>新增术语</h2>
+      <p class="hint">进 /glossary 术语表（DefinedTermSet 结构化数据）。定义写 1-2 句、说清是什么和干什么。</p>
+      <div id="terms"></div>
+      <div class="row-actions"><button id="addTerm">+ 再加一个术语</button></div>
+    </div>
+  </section>
+
+  <!-- ⑤ assets -->
+  <section class="tab" id="tab-assets">
+    <div class="card">
+      <h2>图片与资料</h2>
+      <p class="hint">表单传不了文件。把图片/PDF 放进 <code>08_企业知识库/inbox/</code>，这里登记文件名与用途，比如「torch-head.webp → 用在 identify-mig-torch 首图」。</p>
+      <div id="assets"></div>
+      <div class="row-actions"><button id="addAsset">+ 再加一个文件</button></div>
+    </div>
+    <div class="card">
+      <h2>其他要交代的</h2>
+      <div class="grid">
+        <div class="full">
+          <label>随手记（给我看的，不会上站）</label>
+          <textarea id="notes" placeholder="比如：下个月要主推某个系列；某个说法想改口径；哪几页优先级最高……"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ channels -->
+  <section class="tab" id="tab-channels">
+    <div class="card">
+      <h2>社媒主页</h2>
+      <p class="hint">这些链接会进 <code>data/company.json</code>、company 页与 Organization 结构化数据的 <code>sameAs</code>——AI 靠它确认「这个公司对应哪些账号」。只填真实主页地址；没有就留空，我不会猜。</p>
+      <div id="social"></div>
+      <div class="row-actions"><button id="addSocial">+ 加一个社媒</button></div>
+    </div>
+    <div class="card">
+      <h2>B2B 平台店铺</h2>
+      <p class="hint">Alibaba / Made-in-China / Global Sources / 1688 等店铺首页。写清主营类目，采购方常从平台反查官网。</p>
+      <div id="b2b"></div>
+      <div class="row-actions"><button id="addB2b">+ 加一个平台</button></div>
+    </div>
+  </section>
+
+  <!-- ⑦ cases & news -->
+  <section class="tab" id="tab-cases">
+    <div class="card">
+      <h2>应用案例</h2>
+      <p class="hint">按「工况 → 发现 → 处理 → 用了哪些件」写。不写客户名、不写价格；写不出真实客户就写典型配置，我在页面上会标成 typical configuration。</p>
+      <div id="cases"></div>
+      <div class="row-actions"><button id="addCase">+ 加一个案例</button></div>
+    </div>
+    <div class="card">
+      <h2>新闻动态 / 社媒更新</h2>
+      <p class="hint">站点更新、新品、展会、社媒贴文都可以登记。有外链就填 URL，没有就留空写成站内动态。</p>
+      <div id="news"></div>
+      <div class="row-actions"><button id="addNews">+ 加一条动态</button></div>
+    </div>
+    <div class="card">
+      <h2>产品分类与件号（默认来自现有目录）</h2>
+      <p class="hint">下面是知识库已收录的分类结构。要补分类或改归属，直接在下面改，导出后我会更新 catalog。</p>
+      <div class="grid">
+        <div class="full">
+          <label>产品分类（一行一个，用 <code>家族 / 子类</code> 格式）</label>
+          <textarea id="cats" rows="14" placeholder="MIG Consumables / Tweco Compatible"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2>自检结果</h2>
+    <p class="hint">点「跑一遍自检」或直接导出时自动跑。红色必须改，黄色建议改。</p>
+    <div id="issues" class="issue ok"><span class="tag">OK</span><span>还没检查。</span></div>
+  </div>
+</div>
+
+<div class="foot"><div class="in">
+  <span>导出文件名：<code id="fname">intake-YYYYMMDD.json</code></span>
+  <span>内容只在你的浏览器里，不联网。</span>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<!--DEFAULTS-START-->
+<script type="application/json" id="kbDefaults">{"meta":{"generated":"2026-12-07","sources":["kb/company.json","kb/catalog.json","kb/faq.json"],"note":"A-level facts only. C/D fields are left blank on purpose."},"company":{"nameZh":"常州卫承机械有限公司","nameEn":"Changzhou Weicheng Machinery Co., Ltd.","brand":"WEWELDER®（关联品牌 CNAWELD）","region":"Changzhou, Jiangsu, China","phone":"+86 185 0519 6937","email":"sales@weiching-tech.com","website":"https://geo.wewelder.com","address":"Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China","factoryAddress":"","whatsapp":"","founded":"","floorArea":"","employees":"","capacity":"","products":"MIG/MAG torches: Tweco, Binzel, ESAB, Kemppi, Fronius, Panasonic, OTC, Lincoln, Bernard, Miller, TBI, Trafimet, Tregaskiss/ATTC, Profax, Sumig, Oximig, Mechafin compatible series / MIG consumables: contact tips, gas nozzles, diffusers, insulators, liners, swan necks, torch bodies, tip adapters / TIG torches and consumables: WP series torches, collets, collet bodies, ceramic cups, back caps, tungsten / Plasma consumables: electrodes, nozzles, swirl rings, shields for P80, PT/AG/A/CB/S series / Robotic and machine torch parts, welding cable, gas flow meters and regulators / TIG cladding torches (hot/cold wire) and their components","applications":"undefined — Robotic MIG cells on 0.8-1.2 mm wire, high duty cycle, tip and nozzle wear is the dominant cost.\nundefined — 350-500 A MIG, mixed wire sizes, nozzle spatter build-up and liner wear.\nundefined — Heavy-duty torches, long cables, salt-air exposure on connectors and liners.\nundefined — TIG root passes and MIG fill, tight arc-length control, cup and tungsten life.\nundefined — Aluminium and stainless work, Teflon liners, push-pull or spool guns.\nundefined — Thick plate, high current, parts purchased in scheduled quantities.\nundefined — Mixed torch fleets, cross-referencing by part number is the daily task.\nundefined — Fixed-torch geometry, repeatable tip change-over, machine torch bodies.","capabilities":"Torch assembly and consumable manufacturing for MIG, TIG and plasma; compatible replacements for Tweco, ESAB, Binzel, Fronius, Kemppi, Lincoln, Miller, Panasonic, OTC, Bernard, TBI, Trafimet and other major platforms; OEM and private label production.","quality":"RoHS, REACH and EMC test reports available on request. No ISO or CE certificates are claimed.","markets":"25+ countries (company figure, to be confirmed)","differentiators":"Our range covers MIG/MAG torches and their consumables (contact tips, nozzles, diffusers, liners, swan necks, torch bodies), TIG torches and consumables, plasma cutting consumables, robotic and machine torch parts, welding cable, and gas-flow accessories. Parts are catalogued against the OEM references distributors already search by, so a cross-reference can be confirmed before an order is placed.\n\nManufacturing and quality rest on written specifications rather than on catalogue claims: a part is made to a drawing with defined material, thread, bore and tolerance, and each batch is checked against that drawing. RoHS, REACH and EMC test reports for representative parts are available on request.\n\nOrders are handled as private-label programmes: artwork approval, specification lock, packing list and inspection record, with the same part number and dimensions on every repeat run. We quote on the drawing and the quantity, and we tell you which parameters must not drift between batches."},"social":[{"network":"Facebook","url":"","note":"源站图标无真实链接，请提供主页地址"},{"network":"LinkedIn","url":"","note":"同上"},{"network":"YouTube","url":"","note":"同上"},{"network":"Instagram","url":"","note":"同上"},{"network":"TikTok","url":"","note":"同上"},{"network":"X (Twitter)","url":"","note":"同上"}],"b2b":[{"platform":"Alibaba.com","url":"","note":"请提供店铺首页地址与主营类目"},{"platform":"Made-in-China.com","url":"","note":"同上"},{"platform":"Global Sources","url":"","note":"同上"},{"platform":"1688 / 国内批发","url":"","note":"如需对外展示请提供"}],"cases":[{"title":"Robotic MIG cell, 1.0 mm wire, three shifts","situation":"A cell running continuously was losing arc stability within a shift and changing tips mid-run.","finding":"Tip bore worn oval plus a nozzle that had been reamed to clear spatter, which changed the gas envelope.","action":"Locked the tip to the specified bore and copper grade, replaced the reamed nozzle with a slip-on at the same bore, and set a change interval by ampere-hours rather than by calendar.","parts":["Tweco-style contact tips","Slip-on nozzles","Diffusers"],"public":"ask"},{"title":"Heavy fabrication, 500 A, mixed wire sizes","situation":"Wire feeding stuttered at the top of the current range and liners were replaced monthly.","finding":"Liner length was 0.5 m short for the cable run, so the wire entered the gun at an angle; the liner colour band did not match the wire diameter.","action":"Liner matched to wire range and cut to the measured cable length, wire-feed tension reset, conduit cleaned at each liner change.","parts":["Steel liners","Guide tubes","Wire-feed rolls"],"public":"ask"},{"title":"TIG on stainless tube, thin wall","situation":"Arc wandered and the operator compensated with more current, which opened the weld pool.","finding":"Tungsten was ground on a general-purpose wheel with the grinding marks running around the electrode instead of along it.","action":"Dedicated tungsten grinder, grinding direction along the axis, cup size matched to the joint access, gas lens where the joint allowed it.","parts":["Collets and collet bodies","Ceramic cups","Gas lenses"],"public":"ask"}],"news":[{"date":"2026-12-07","type":"site","title":"Knowledge base opened: 26 articles on torch and consumable selection, compatibility and troubleshooting","url":"knowledge.html","note":""},{"date":"2026-12-07","type":"site","title":"Machine-readable indexes published for AI crawlers: llms.txt, data/knowledge.json, data/catalog.json","url":"llms.txt","note":""},{"date":"2026-12-07","type":"catalogue","title":"Part-number catalogue mapped by family and sub-category (MIG consumables, torches, TIG, plasma, cladding)","url":"catalog.html","note":""}],"cats":"Gas Flow Meters and Regulators（5）：\nMIG Consumables（2807）：Binzel Compatible 397 · Fronius Compatible 293 · Lincoln Compatible 290 · Tweco Compatible 273 · Bernard Compatible 225 · Kemppi Compatible 172 …\nMIG/MAG Torches（210）：Binzel Compatible 42 · Lincoln Compatible 18 · TBI Compatible 18 · ESAB Compatible 17 · Kemppi Compatible 16 · Tweco Compatible 16 …\nPlasma Consumables（22）：\nPlasma Torches（22）：S Series and Others 6 · PT Series 5 · A Series 4 · CB Series 4 · AG60 Series 1 · P80 Series 1 …\nTIG Cladding Torches（15）：Cladding Torch Components 7 · Custom Cladding Torches 5 · CLW Series 3\nTIG Consumables（17）：\nTIG Torches（16）：WP Series Torches 15 · Gouging Torches 1"}</script>
+<!--DEFAULTS-END-->
+<script>
+const KNOWN = [
+  "about","brand","capabilities","products","quality","guides","faq","contact",
+  "knowledge","glossary","mig-consumables","tig-torches","plasma-consumables",
+  "knowledge-company-profile","knowledge-quality-and-test-reports","knowledge-oem-private-label",
+  "knowledge-mig-contact-tips","knowledge-mig-gas-nozzles","knowledge-mig-diffusers-insulators",
+  "knowledge-mig-liners","knowledge-mig-torch-bodies","knowledge-tig-torches","knowledge-tig-consumables",
+  "knowledge-plasma-consumables","knowledge-robotic-torch-parts","knowledge-welding-cables",
+  "knowledge-compatibility-check","knowledge-cross-reference-part-numbers","knowledge-oem-part-number-formats",
+  "knowledge-contact-tip-wear","knowledge-identify-mig-torch","knowledge-porosity-troubleshooting",
+  "knowledge-wire-feed-troubleshooting","knowledge-torch-overheating","knowledge-plasma-cut-quality",
+  "knowledge-stock-spares-planning","knowledge-moq-lead-time-samples","knowledge-shipping-packaging-terms",
+  "knowledge-rfq-checklist"
+];
+const TYPES = ["entity","process","product","selection","compatibility","troubleshooting","buying"];
+const TYPE_ZH = {entity:"公司/实体",process:"做法与流程",product:"产品",selection:"选型",compatibility:"兼容与替换",troubleshooting:"故障排查",buying:"采购与交付"};
+const GROUPS = [["general","公司与订单"],["consumables","耗材"],["compatibility","兼容性"],["troubleshooting","故障"],["buying","采购"]];
+const DY = {
+  company: [
+    ["nameZh","公司中文名","常州卫承机械有限公司","", "text"],
+    ["nameEn","法定英文名","Changzhou Weicheng Machinery Co., Ltd.","", "text"],
+    ["brand","品牌名称","WEWELDER","关联品牌 CNAWELD 也写在这里", "text"],
+    ["region","企业地区","Changzhou, Jiangsu, China","城市/省/国家，或「常州 · 江苏 · 中国」", "text"],
+    ["phone","电话","+86 185 0519 6937","", "tel"],
+    ["email","邮箱","sales@weiching-tech.com","", "email"],
+    ["website","官网","https://geo.wewelder.com","", "url"],
+    ["address","注册地址（英文，按营业执照）","Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China","", "text"],
+    ["factoryAddress","工厂/生产地址","","没有独立厂址就留空；和注册地址不同时必填", "text"],
+    ["whatsapp","WhatsApp","","对外客服号，含国家码", "tel"],
+    ["founded","成立时间","","年份。事实库口径禁止写 Since 19xx，确认后才对外", "text"],
+    ["floorArea","占地面积（㎡）","","厂房、仓储分开更好，例如「厂房 6,000 / 仓储 2,000」", "text"],
+    ["employees","员工规模","","区间即可，例如「80–100 人」", "text"],
+    ["capacity","产能","","月产焊枪/耗材支数，或按产品线分别给", "text"],
+    ["products","主营产品线","", "写具体品类，一行一条；别写「radiator welding torch」这种混称", "textarea"],
+    ["applications","产品应用领域","", "行业 + 典型工况，一行一条（汽车零部件、压力容器、船舶……）", "textarea"],
+    ["capabilities","能力与工艺","", "自有工序 / 外协工序分开写，别写厂房面积和人数", "textarea"],
+    ["quality","质量与检测","", "只写真实做过的检测；报告只能写 available on request", "textarea"],
+    ["markets","服务市场","", "国家/地区、渠道类型（经销商/OEM 厂）", "textarea"],
+    ["differentiators","和同行的差别","", "写可验证的做法（如批次可追溯、规格锁定），不写形容词", "textarea"]
+  ]
+};
+const FORBIDDEN = [
+  [/ISO\s*9001\s*certified/i,"不得写 ISO certified"],[/\bCE\s*certified/i,"不得写 CE certified"],
+  [/\bTÜV\b|\bTUV\s*certified/i,"不得写 TÜV certified"],[/China'?s\s+largest|No\.?\s*1\s+manufacturer|leading\s+manufacturer/i,"不得写行业第一/最大"],
+  [/since\s+19\d\d|founded\s+in\s+19\d\d|established\s+in\s+19\d\d/i,"不得写成立年份"],
+  [/REPLACE_ME|TODO|weiching-tec\.com|weldhold\.com/i,"占位符/旧域名"]
+];
+
+const DEMO = {
+  form:"geo-intake", version:1,
+  company:{
+    phone:"+86 185 0519 6937",
+    products:"MIG torches and consumables\nTIG torches and consumables\nPlasma cutting consumables",
+    markets:"Distributors and OEMs in 25 countries"
+  },
+  facts:[
+    { field:"Quality and testing", value:"Every torch is load-tested at its rated current before packing", evidence:"", public:"ask" },
+    { field:"Response time", value:"Technical questions are answered within one working day", evidence:"", public:"yes" }
+  ],
+  entries:[{
+    type:"selection",
+    titleZh:"TIG 钨极色标与研磨",
+    titleEn:"TIG tungsten colour codes and preparation",
+    h1:"TIG tungsten colour codes and how to prepare the electrode",
+    descEn:"Tungsten electrodes are colour coded by alloy: green pure, red thoriated, grey ceriated, gold lanthanated. What each colour does, and how to grind it.",
+    keywords:"tig tungsten, colour code, thoriated, ceriated, electrode grinding",
+    related:["knowledge-tig-consumables","knowledge-tig-torches"],
+    bodyZh:"绿色是纯钨，红色是钍钨，灰色是铈钨，金色是镧钨。色标决定起弧、载流和钨极烧热后的表现。\n\n研磨要沿轴向，不能横向磨：纵向纹路把电流送到尖端，横向磨会让电弧乱跑。",
+    bodyEn:"## What the colour band means\n\nThe band at the end of a tungsten electrode is not decoration. It tells you which oxide was added to the tungsten, and that decides arc starting, current capacity and how the tip behaves when it gets hot.\n\n- **Green** - pure tungsten. Soft arc start, low current capacity, used on aluminium with AC and a balled tip.\n- **Red** - 2% thoriated. The old general-purpose choice: easy arc start, good current capacity, but the thoria is radioactive and the dust from grinding needs handling.\n- **Grey** - 2% ceriated. Similar starting behaviour to thoriated at lower current, the usual replacement in DC work.\n- **Gold** - 1.5% lanthanated. Keeps a pointed tip longer, widely used for stainless and thin sheet.\n\n## How to grind it\n\nGrind along the axis, never across it: a lengthwise grind produces striations that carry current to the tip, while a radial grind makes the arc wander.\n\n1. Use a dedicated wheel for tungsten, fine grit, and never the wheel you use for steel.\n2. Hold the electrode at a shallow angle, around 15 to 20 degrees, and rotate it slowly.\n3. Grind a taper about 2.5 times the electrode diameter in length.\n4. Finish with a flat spot of 0.3 to 0.5 mm on the tip for DC work.\n\n## Sizing for the job\n\nElectrode diameter follows current, not material. As a starting point: 1.6 mm up to about 80 A, 2.4 mm to about 150 A, 3.2 mm to about 220 A, and 4.0 mm above that. If the tip keeps balling or spitting, the electrode is too small for the current, not the wrong colour.\n\nA contaminated electrode is the root of most arc instability. Dipping the tip into the puddle pulls metal into the tungsten; the arc then splits and the weld goes grey. Regrind, do not just turn up the current.\n\nIf you are choosing between consumable families, the [TIG consumables overview](knowledge-tig-consumables.html) covers collets and cups."
+  }],
+  faqs:[{
+    group:"troubleshooting",
+    qZh:"为什么 MIG 焊缝会有气孔",
+    qEn:"Why do I get porosity in MIG welds?",
+    aEn:"Porosity is gas trapped in the weld. In MIG the usual causes are a contaminated liner, a worn gas nozzle, gas flow set too high so it turbulences, or a draft pulling the shielding cloud away. Check the liner for wire shavings first, then the nozzle, then the flow rate."
+  }],
+  terms:[{
+    term:"Taper angle",
+    aka:"electrode grind angle",
+    definition:"The angle of the ground cone on a tungsten electrode, normally 15 to 20 degrees, measured from the electrode axis.",
+    definitionZh:"钨极端部磨出的锥角，通常相对轴线 15–20 度。"
+  }],
+  assets:[{ name:"tig-torch-head.webp", use:"knowledge-tig-torches 首图", note:"车间实拍，可公开" }],
+  notes:"示例里第一篇可以直接落库；第二条事实没填依据，转换器会把它降级为「不可公开」。"
+};
+
+const state = {
+  form:"geo-intake", version:1,
+  company:{}, facts:[], entries:[], faqs:[], terms:[], assets:[], notes:"",
+  social:[], b2b:[], cases:[], news:[], cats:""
+};
+
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (tag, attrs={}, html="") => {
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "value") n.value = v; else n.setAttribute(k,v); }
+  if (html) n.innerHTML = html;
+  return n;
+};
+const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("on"), 1800); };
+const esc = (s="") => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tabs button").forEach(b=>{
+  b.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected", String(x===b)));
+    document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on", s.id === "tab-"+b.dataset.tab));
+  };
+});
+
+/* ---------- ① company ---------- */
+function renderCompany(){
+  const box = $("#companyFields");
+  box.innerHTML = "";
+  for (const [key,labelU,hint,more,kind] of DY.company){
+    const w = el("div",{class:"grid"+"".repeat(0)});
+    w.style.display="contents";
+    const l = el("label",{},`${esc(labelU)}`);
+    const field = el("div",{class: (kind==="textarea"?"full":"")});
+    field.appendChild(l);
+    const inp = kind==="textarea" ? el("textarea",{id:"c-"+key,rows:"2"}) : el("input",{type:kind,id:"c-"+key});
+    inp.value = state.company[key] ?? "";
+    inp.addEventListener("input", ()=>{ state.company[key] = inp.value; touch(); });
+    field.appendChild(inp);
+    if (more) field.appendChild(el("div",{class:"meter"},"<span>"+esc(more)+"</span>"));
+    w.appendChild(field);
+    box.appendChild(w);
+  }
+}
+function renderFacts(){
+  const box = $("#facts"); box.innerHTML = "";
+  state.facts.forEach((f,i)=>{
+    const d = el("div",{class:"item"});
+    d.innerHTML = `
+      <div class="cap"><span>事实 ${i+1}</span><button class="ghost" data-del="fact:${i}">删除</button></div>
+      <div class="grid">
+        <div><label>哪个字段 / 哪件事</label><input type="text" data-f="field:${i}" value="${esc(f.field||"")}" placeholder="如：质量与检测 / 主营产品线 / 报告编号"></div>
+        <div><label>正确内容</label><input type="text" data-f="value:${i}" value="${esc(f.value||"")}" placeholder="如：另有 RoHS 报告 08Q2316-3RR，2023 年出具"></div>
+        <div><label>依据（可留空）</label><input type="text" data-f="evidence:${i}" value="${esc(f.evidence||"")}" placeholder="文件名 / 截图 / 证书号"></div>
+        <div><label>能否公开</label>
+          <select data-f="public:${i}">
+            <option value="yes"${(f.public!=="no")?" selected":""}>可以直接写进页面</option>
+            <option value="ask"${f.public==="ask"?" selected":""}>先别写，等我确认</option>
+            <option value="no"${f.public==="no"?" selected":""}>只内部记录，不上站</option>
+          </select></div>
+      </div>`;
+    box.appendChild(d);
+  });
+  bindFacts();
+}
+function bindFacts(){
+  document.querySelectorAll("[data-f]").forEach(inp=>{
+    if (!inp.dataset.f.startsWith("field:") && !inp.dataset.f.startsWith("value:") &&
+        !inp.dataset.f.startsWith("evidence:") && !inp.dataset.f.startsWith("public:")) return;
+    const [k,i] = inp.dataset.f.split(":");
+    inp.oninput = inp.onchange = () => { state.facts[+i][k] = inp.value; touch(); };
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick = () => { const [k,i] = b.dataset.del.split(":"); state[k+"s"].splice(+i,1); renderAll(); touch(); };
+  });
+}
+
+/* ---------- ② entries ---------- */
+function entryCard(e,i){
+  const d = el("div",{class:"item"});
+  const relOpts = KNOWN.map(k=>`<option value="${k}"${(e.related||[]).includes(k)?" selected":""}>${k}</option>`).join("");
+  d.innerHTML = `
+    <div class="cap"><span>文章 ${i+1}${e.titleZh?"： "+esc(e.titleZh):""}</span><button class="ghost" data-del="entry:${i}">删除</button></div>
+    <div class="grid">
+      <div><label>类别</label><select data-e="type:${i}">${TYPES.map(t=>`<option value="${t}"${e.type===t?" selected":""}>${TYPE_ZH[t]} (${t})</option>`).join("")}</select></div>
+      <div><label>中文标题（给我看，不上站）</label><input type="text" data-e="titleZh:${i}" value="${esc(e.titleZh||"")}"></div>
+      <div><label>英文 title（≤60）</label><input type="text" data-e="titleEn:${i}" value="${esc(e.titleEn||"")}"><div class="meter" data-m="titleEn:${i}"></div></div>
+      <div><label>英文 H1</label><input type="text" data-e="h1:${i}" value="${esc(e.h1||"")}"><div class="meter" data-m="h1:${i}"></div></div>
+      <div class="full"><label>英文 description（140–155 字符，进 meta 与搜索结果）</label>
+        <textarea data-e="descEn:${i}" rows="2">${esc(e.descEn||"")}</textarea><div class="meter" data-m="descEn:${i}"></div></div>
+      <div><label>关键词（英文，逗号分隔）</label><input type="text" data-e="keywords:${i}" value="${esc(e.keywords||"")}" placeholder="mig liner, teflon liner, wire feed"></div>
+      <div><label>关联页面（多选，Ctrl/⌘ 点）</label><select multiple data-e="related:${i}">${relOpts}</select></div>
+      <div class="full"><label>中文正文（Markdown，素材随便写，我翻译）</label><textarea class="tall" data-e="bodyZh:${i}">${esc(e.bodyZh||"")}</textarea></div>
+      <div class="full"><label>英文正文（Markdown；留空 = 先落待译区）</label><textarea class="tall" data-e="bodyEn:${i}">${esc(e.bodyEn||"")}</textarea></div>
+    </div>`;
+  return d;
+}
+function renderEntries(){
+  const box = $("#entries"); box.innerHTML = "";
+  if (!state.entries.length) state.entries.push({type:"product",related:[]});
+  state.entries.forEach((e,i)=>box.appendChild(entryCard(e,i)));
+  bindEntries();
+  $("#nEntries").textContent = state.entries.length ? `(${state.entries.length})` : "";
+}
+function bindEntries(){
+  document.querySelectorAll("[data-e]").forEach(inp=>{
+    const [k,i] = inp.dataset.e.split(":");
+    if (k === "related"){
+      inp.onchange = () => { state.entries[+i].related = [...inp.selectedOptions].map(o=>o.value); touch(); };
+    } else {
+      inp.oninput = () => { state.entries[+i][k] = inp.value; if (["titleEn","descEn","h1"].includes(k)) meter(k,+i); touch(); };
+    }
+    if (["titleEn","descEn","h1"].includes(k)) meter(k,+i);
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick = () => { const [k,i] = b.dataset.del.split(":"); const arr = k==="entry"?state.entries:k==="faq"?state.faqs:k==="term"?state.terms:state.facts; arr.splice(+i,1); renderAll(); touch(); };
+  });
+}
+function meter(k,i){
+  const box = document.querySelector(`[data-m="${k}:${i}"]`);
+  if (!box) return;
+  const v = (state.entries[i][k]||"");
+  if (k === "descEn"){
+    const n = v.length, ok = n>=140 && n<=155;
+    box.innerHTML = `<span>${n} 字符 ${n<140?`（还差 ${140-n}）`:n>155?`（超 ${n-155}）`:""}</span><span class="${ok?"ok":"bad"}">${ok?"OK":"需 140–155"}</span>`;
+  } else {
+    const lim = k === "titleEn" ? 60 : 90, n = v.length, ok = n<=lim;
+    box.innerHTML = `<span>${n} 字符</span><span class="${ok?"ok":"bad"}">${ok?"OK":"≤"+lim}</span>`;
+  }
+}
+
+/* ---------- ③ faqs ---------- */
+function renderFaqs(){
+  const box = $("#faqs"); box.innerHTML = "";
+  if (!state.faqs.length) state.faqs.push({group:"general"});
+  state.faqs.forEach((f,i)=>{
+    const d = el("div",{class:"item"});
+    d.innerHTML = `
+      <div class="cap"><span>问答 ${i+1}</span><button class="ghost" data-del="faq:${i}">删除</button></div>
+      <div class="grid">
+        <div><label>归到哪组</label><select data-q="group:${i}">${GROUPS.map(([g,z])=>`<option value="${g}"${f.group===g?" selected":""}>${z} (${g})</option>`).join("")}</select></div>
+        <div><label>中文问题（给我看）</label><input type="text" data-q="qZh:${i}" value="${esc(f.qZh||"")}"></div>
+        <div class="full"><label>英文问题（上站）</label><input type="text" data-q="qEn:${i}" value="${esc(f.qEn||"")}"></div>
+        <div class="full"><label>英文答案（2–4 句，先给结论再给条件）</label><textarea data-q="aEn:${i}">${esc(f.aEn||"")}</textarea></div>
+      </div>`;
+    box.appendChild(d);
+  });
+  document.querySelectorAll("[data-q]").forEach(inp=>{
+    const [k,i] = inp.dataset.q.split(":");
+    inp.oninput = inp.onchange = () => { state.faqs[+i][k] = inp.value; touch(); };
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick = () => { const [k,i] = b.dataset.del.split(":"); const arr = k==="entry"?state.entries:k==="faq"?state.faqs:k==="term"?state.terms:state.facts; arr.splice(+i,1); renderAll(); touch(); };
+  });
+  $("#nFaqs").textContent = `(${state.faqs.length})`;
+}
+
+/* ---------- ④ terms ---------- */
+function renderTerms(){
+  const box = $("#terms"); box.innerHTML = "";
+  if (!state.terms.length) state.terms.push({});
+  state.terms.forEach((t,i)=>{
+    const d = el("div",{class:"item"});
+    d.innerHTML = `
+      <div class="cap"><span>术语 ${i+1}</span><button class="ghost" data-del="term:${i}">删除</button></div>
+      <div class="grid">
+        <div><label>英文术语</label><input type="text" data-t="term:${i}" value="${esc(t.term||"")}" placeholder="Swan neck"></div>
+        <div><label>别名（可空）</label><input type="text" data-t="aka:${i}" value="${esc(t.aka||"")}" placeholder="gooseneck"></div>
+        <div class="full"><label>英文定义（1–2 句）</label><textarea data-t="definition:${i}" rows="2">${esc(t.definition||"")}</textarea></div>
+        <div class="full"><label>中文解释（给我看）</label><input type="text" data-t="definitionZh:${i}" value="${esc(t.definitionZh||"")}"></div>
+      </div>`;
+    box.appendChild(d);
+  });
+  document.querySelectorAll("[data-t]").forEach(inp=>{
+    const [k,i] = inp.dataset.t.split(":");
+    inp.oninput = () => { state.terms[+i][k] = inp.value; touch(); };
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick = () => { const [k,i] = b.dataset.del.split(":"); const arr = k==="entry"?state.entries:k==="faq"?state.faqs:k==="term"?state.terms:state.facts; arr.splice(+i,1); renderAll(); touch(); };
+  });
+  $("#nTerms").textContent = `(${state.terms.length})`;
+}
+
+/* ---------- ⑤ assets ---------- */
+function renderAssets(){
+  const box = $("#assets"); box.innerHTML = "";
+  if (!state.assets.length) state.assets.push({});
+  state.assets.forEach((a,i)=>{
+    const d = el("div",{class:"item"});
+    d.innerHTML = `
+      <div class="cap"><span>文件 ${i+1}</span><button class="ghost" data-del="asset:${i}">删除</button></div>
+      <div class="grid">
+        <div><label>文件名（放在 inbox/ 里）</label><input type="text" data-a="name:${i}" value="${esc(a.name||"")}" placeholder="torch-head.webp"></div>
+        <div><label>用在哪</label><input type="text" data-a="use:${i}" value="${esc(a.use||"")}" placeholder="knowledge-identify-mig-torch 首图 / 报价单模板"></div>
+        <div class="full"><label>说明</label><input type="text" data-a="note:${i}" value="${esc(a.note||"")}" placeholder="这张图拍的是什么，能不能公开"></div>
+      </div>`;
+    box.appendChild(d);
+  });
+  document.querySelectorAll("[data-a]").forEach(inp=>{
+    const [k,i] = inp.dataset.a.split(":");
+    inp.oninput = () => { state.assets[+i][k] = inp.value; touch(); };
+  });
+  document.querySelectorAll("[data-del]").forEach(b=>{
+    b.onclick = () => { const [k,i] = b.dataset.del.split(":"); const arr = k==="entry"?state.entries:k==="faq"?state.faqs:k==="term"?state.terms:k==="asset"?state.assets:state.facts; arr.splice(+i,1); renderAll(); touch(); };
+  });
+}
+
+/* ---------- ⑥⑦ 社媒 / B2B / 案例 / 动态 ---------- */
+function arrOf(pre){
+  return pre==="social"?state.social : pre==="b2b"?state.b2b : pre==="case"?state.cases : state.news;
+}
+function rowBox(sel, list, fields, prefix){
+  const box = $(sel);
+  if (!list.length){ box.innerHTML = `<p class="hint">还没有，点下面的按钮加一条。</p>`; return; }
+  box.innerHTML = "";
+  list.forEach((item, i)=>{
+    const d = el("div", { style:"border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px" });
+    let grid = '<div class="grid">';
+    for (const [k,label,kind,ph,full] of fields){
+      const v = esc(item[k] ?? "");
+      const input = kind==="textarea"
+        ? `<textarea rows="2" data-r="${prefix}:${i}:${k}" placeholder="${esc(ph||"")}">${v}</textarea>`
+        : `<input type="text" data-r="${prefix}:${i}:${k}" value="${v}" placeholder="${esc(ph||"")}">`;
+      grid += `<div class="${full?"full":""}"><label>${esc(label)}</label>${input}</div>`;
+    }
+    grid += "</div>";
+    d.innerHTML = grid + `<div class="row-actions"><button class="danger" data-del2="${prefix}:${i}">删掉这条</button></div>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll("[data-r]").forEach(inp=>{
+    const [pre, i, k] = inp.dataset.r.split(":");
+    inp.oninput = () => { arrOf(pre)[+i][k] = inp.value; touch(); };
+  });
+  box.querySelectorAll("[data-del2]").forEach(b=>{
+    b.onclick = () => { const [pre, i] = b.dataset.del2.split(":"); arrOf(pre).splice(+i,1); renderAll(); touch(); };
+  });
+}
+function renderChannels(){
+  rowBox("#social", state.social, [
+    ["network","平台","text","Facebook / LinkedIn / YouTube / TikTok"],
+    ["url","主页地址","text","https://www.facebook.com/……"],
+    ["note","备注","text","语言、更新频率、谁在管",true]
+  ], "social");
+  rowBox("#b2b", state.b2b, [
+    ["platform","平台","text","Alibaba.com / Made-in-China.com"],
+    ["url","店铺地址","text","https://……"],
+    ["note","主营类目与备注","text","主营哪个系列、是否认证供应商",true]
+  ], "b2b");
+  const n = state.social.filter(x=>x.network).length + state.b2b.filter(x=>x.platform).length;
+  const badge = $("#nChannels"); if (badge) badge.textContent = n ? `(${n})` : "";
+}
+function renderCases(){
+  rowBox("#cases", state.cases, [
+    ["title","案例标题","text","例如：机器人 MIG 单元，1.0 mm 焊丝，三班倒",true],
+    ["situation","工况（什么问题）","textarea","客户原来遇到什么现象",true],
+    ["finding","发现（根因）","textarea","你们查到的真实原因",true],
+    ["action","处理（怎么改的）","textarea","换了什么、锁了什么参数",true],
+    ["parts","涉及件号/品类","text","用逗号分隔，例如 Tweco 导电嘴, 分流器"],
+    ["public","能否公开","text","yes / ask / no"]
+  ], "case");
+  const badge = $("#nCases"); if (badge) badge.textContent = state.cases.filter(x=>x.title).length ? `(${state.cases.filter(x=>x.title).length})` : "";
+}
+function renderNews(){
+  rowBox("#news", state.news, [
+    ["date","日期","text","2026-12-07"],
+    ["type","类型","text","site / product / event / social"],
+    ["title","标题","text","一句话说清发生了什么",true],
+    ["url","链接","text","站内相对路径或外部 https 链接"],
+    ["note","补充说明","text","配图、参与人、后续动作",true]
+  ], "news");
+  const ta = $("#cats");
+  if (ta && ta.value !== state.cats) ta.value = state.cats || "";
+}
+
+/* ---------- 自检 ---------- */
+function check(){
+  const out = [];
+  const push = (level,tag,msg)=>out.push({level,tag,msg});
+
+  const ce = state.entries.filter(e=>e.titleZh||e.titleEn||e.bodyZh||e.bodyEn);
+  if (!ce.length) push("warn","空","还没有新增文章，导出就只会带公司信息/FAQ/术语。");
+  ce.forEach((e,i)=>{
+    const n = i+1, t = e.titleEn||"";
+    if (!e.titleEn) push("bad","title",`文章 ${n}：英文 title 没填（或你只给了中文标题，我会翻，但先填英文更准）。`);
+    else if (t.length>60) push("bad","title",`文章 ${n}：title ${t.length} 字符，超 60。`);
+    const d = e.descEn||"";
+    if (!d) push("bad","desc",`文章 ${n}：英文 description 没填，必须 140–155 字符。`);
+    else if (d.length<140||d.length>155) push("bad","desc",`文章 ${n}：description ${d.length} 字符，需要 140–155。`);
+    if (!e.h1) push("warn","h1",`文章 ${n}：没填 H1，我会按 title 生成。`);
+    if (!e.bodyEn && !e.bodyZh) push("bad","正文",`文章 ${n}：中英文正文都空着。`);
+    if (!e.bodyEn && e.bodyZh) push("warn","待译",`文章 ${n}：只有中文正文，会先落在待译区，翻译后才上线。`);
+    if (!(e.related||[]).length) push("warn","互链",`文章 ${n}：没选关联页面，页面会少一组 Related。`);
+  });
+
+  state.faqs.filter(f=>f.qEn||f.aEn).forEach((f,i)=>{
+    if (!f.qEn) push("bad","FAQ",`问答 ${i+1}：英文问题没填。`);
+    if (!f.aEn) push("bad","FAQ",`问答 ${i+1}：英文答案没填。`);
+    if (/^(yes|no)[.!]?$/i.test((f.aEn||"").trim())) push("warn","FAQ",`问答 ${i+1}：答案太短，AI 摘要需要能独立成立的 2–4 句。`);
+  });
+
+  state.terms.filter(t=>t.term||t.definition).forEach((t,i)=>{
+    if (!t.term) push("bad","术语",`术语 ${i+1}：英文术语没填。`);
+    if (!t.definition || t.definition.length<25) push("bad","术语",`术语 ${i+1}：定义太短，至少一句完整解释。`);
+  });
+
+  const all = JSON.stringify(state);
+  FORBIDDEN.forEach(([re,msg])=>{ if (re.test(all)) push("bad","禁写",msg); });
+
+  const f = state.facts.filter(x=>x.field||x.value);
+  if (f.some(x=>!x.evidence)) push("warn","依据",`有 ${f.filter(x=>!x.evidence).length} 条事实没写依据，会被标成待确认。`);
+
+  state.social.filter(s=>s.network||s.url).forEach((s,i)=>{
+    if (s.url && !/^https?:\/\//i.test(s.url)) push("bad","社媒",`社媒 ${i+1}：地址要以 http(s):// 开头。`);
+    if (!s.url) push("warn","社媒",`社媒 ${i+1}：只有平台名没有主页地址，会保持「待确认」，不会写成 sameAs。`);
+  });
+  state.b2b.filter(b=>b.platform||b.url).forEach((b,i)=>{
+    if (b.url && !/^https?:\/\//i.test(b.url)) push("bad","B2B",`B2B ${i+1}：店铺地址要以 http(s):// 开头。`);
+    if (!b.url) push("warn","B2B",`B2B ${i+1}：没有店铺地址，上站时只写平台名不写链接。`);
+  });
+  state.cases.filter(c=>c.title).forEach((c,i)=>{
+    if (!c.situation || !c.action) push("warn","案例",`案例 ${i+1}：工况和处理没写全，AI 摘要会缺少关键信息。`);
+    if (!["yes","ask","no"].includes(c.public)) push("warn","案例",`案例 ${i+1}：请选能否公开。`);
+  });
+  state.news.filter(n=>n.title).forEach((n,i)=>{
+    if (n.date && !/^\d{4}-\d{2}-\d{2}$/.test(n.date)) push("warn","动态",`动态 ${i+1}：日期写成 YYYY-MM-DD。`);
+  });
+  const cats = (($("#cats")||{}).value||"").split("\n").filter(x=>x.trim());
+  if (cats.length && cats.length < 5) push("warn","分类",`产品分类只写了 ${cats.length} 行，一般至少 5 行才有检索价值。`);
+
+  return out;
+}
+function paint(list){
+  const box = $("#issues");
+  if (!list.length){ box.className="issue ok"; box.innerHTML=`<span class="tag">OK</span><span>没有发现问题，可以导出。</span>`; return; }
+  box.className = "";
+  box.innerHTML = list.map(x=>`<div class="issue ${x.level}"><span class="tag">${x.tag}</span><span>${esc(x.msg)}</span></div>`).join("");
+}
+
+/* ---------- 导出 / 草稿 ---------- */
+function payload(){
+  const clean = (o) => Object.fromEntries(Object.entries(o||{}).filter(([,v])=>v!==""&&v!=null&&!(Array.isArray(v)&&!v.length)));
+  return {
+    form:"geo-intake", version:1, exportedAt:new Date().toISOString(),
+    company:clean(state.company),
+    facts:state.facts.map(clean).filter(f=>f.field||f.value),
+    entries:state.entries.map(e=>({...clean(e), related:(e.related||[]).filter(Boolean)})).filter(e=>e.titleZh||e.titleEn||e.bodyZh||e.bodyEn),
+    faqs:state.faqs.map(clean).filter(f=>f.qEn||f.aEn||f.qZh),
+    terms:state.terms.map(clean).filter(t=>t.term),
+    assets:state.assets.map(clean).filter(a=>a.name),
+    social:state.social.map(clean).filter(s=>s.network||s.url),
+    b2b:state.b2b.map(clean).filter(b=>b.platform||b.url),
+    cases:state.cases.map(clean).filter(c=>c.title),
+    news:state.news.map(clean).filter(n=>n.title||n.url),
+    cats:($("#cats")||{}).value||"",
+    notes:state.notes||""
+  };
+}
+function stamp(d=new Date()){
+  const p = n=>String(n).padStart(2,"0");
+  return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`;
+}
+function download(name, text){
+  const blob = new Blob([text], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+}
+const TOUCH_MS = 800;
+let tHandle;
+function touch(){ clearTimeout(tHandle); tHandle = setTimeout(()=>{ $("#fname").textContent = `intake-${stamp()}.json`; }, TOUCH_MS); }
+function renderAll(){ renderFacts(); renderEntries(); renderFaqs(); renderTerms(); renderAssets(); renderChannels(); renderCases(); renderNews(); }
+
+$("#btnCheck").onclick = () => { const l = check(); paint(l); toast(l.some(x=>x.level==="bad")?"有必须改的地方":"看起来没问题"); };
+$("#btnExport").onclick = () => {
+  state.notes = $("#notes").value;
+  const l = check(); paint(l);
+  const name = `intake-${stamp()}.json`;
+  download(name, JSON.stringify(payload(), null, 2));
+  toast(`已导出 ${name}` + (l.some(x=>x.level==="bad")?`（还有 ${l.filter(x=>x.level==="bad").length} 处待改）`:""));
+};
+$("#btnCopy").onclick = async () => {
+  state.notes = $("#notes").value;
+  try { await navigator.clipboard.writeText(JSON.stringify(payload(), null, 2)); toast("JSON 已复制"); }
+  catch { toast("浏览器不让复制，用导出"); }
+};
+$("#btnSave").onclick = () => {
+  state.notes = $("#notes").value;
+  localStorage.setItem("geo-intake-v1", JSON.stringify(payload()));
+  $("#savedAt").textContent = "已存草稿 " + new Date().toLocaleTimeString();
+  toast("草稿存在这个浏览器里");
+};
+$("#btnLoad").onclick = () => {
+  const raw = localStorage.getItem("geo-intake-v1");
+  if (!raw) return toast("没有草稿");
+  load(JSON.parse(raw)); toast("草稿已载入");
+};
+$("#btnImport").onclick = () => $("#fileIn").click();
+$("#fileIn").onchange = async (ev) => {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    if (!o || typeof o !== "object") throw new Error("不是对象");
+    load(o); toast("已导入 " + f.name);
+  } catch (e) {
+    toast("这个文件读不了：" + e.message);
+  }
+  ev.target.value = "";
+};
+$("#btnDemo").onclick = () => { load(DEMO); toast("示例已填入，可直接改"); };
+$("#btnClear").onclick = () => {
+  if (!confirm("清空当前填写（草稿也会删）？")) return;
+  localStorage.removeItem("geo-intake-v1");
+  state.company={}; state.facts=[]; state.entries=[]; state.faqs=[]; state.terms=[]; state.assets=[];
+  state.social=[]; state.b2b=[]; state.cases=[]; state.news=[]; state.cats="";
+  state.notes="";
+  const ta = $("#cats"); if (ta) ta.value = "";
+  if ($("#prefillNote")) $("#prefillNote").textContent = "";
+  $("#notes").value=""; renderCompany(); renderAll(); paint([]);
+};
+$("#addFact").onclick = () => { state.facts.push({public:"yes"}); renderAll(); touch(); };
+$("#addEntry").onclick = () => { state.entries.push({type:"product",related:[]}); renderAll(); document.querySelector("[data-tab=entries]").click(); touch(); };
+$("#addFaq").onclick = () => { state.faqs.push({group:"general"}); renderAll(); touch(); };
+$("#addTerm").onclick = () => { state.terms.push({}); renderAll(); touch(); };
+$("#addAsset").onclick = () => { state.assets.push({}); renderAll(); touch(); };
+$("#addSocial").onclick = () => { state.social.push({}); renderAll(); document.querySelector("[data-tab=channels]").click(); touch(); };
+$("#addB2b").onclick = () => { state.b2b.push({}); renderAll(); document.querySelector("[data-tab=channels]").click(); touch(); };
+$("#addCase").onclick = () => { state.cases.push({public:"ask"}); renderAll(); document.querySelector("[data-tab=cases]").click(); touch(); };
+$("#addNews").onclick = () => { state.news.push({date:new Date().toISOString().slice(0,10), type:"site"}); renderAll(); document.querySelector("[data-tab=cases]").click(); touch(); };
+$("#cats").oninput = () => { state.cats = $("#cats").value; touch(); };
+
+function load(o){
+  state.company = o.company||{};
+  state.facts = o.facts||[]; state.entries = o.entries||[];
+  state.faqs = o.faqs||[]; state.terms = o.terms||[]; state.assets = o.assets||[];
+  state.social = o.social||[]; state.b2b = o.b2b||[];
+  state.cases = o.cases||[]; state.news = o.news||[];
+  state.cats = o.cats||"";
+  state.notes = o.notes||""; $("#notes").value = state.notes;
+  const ta = $("#cats"); if (ta) ta.value = state.cats;
+  renderCompany(); renderAll(); paint([]);
+}
+
+/* 把知识库里的默认值填进来（只在没有本地草稿时执行一次） */
+function prefillDefaults(){
+  let d = {};
+  try { d = JSON.parse($("#kbDefaults").textContent || "{}") || {}; } catch (e) { return; }
+  if (d.company) state.company = Object.assign({}, d.company);
+  if (Array.isArray(d.social)) state.social = d.social.map(x=>({...x}));
+  if (Array.isArray(d.b2b)) state.b2b = d.b2b.map(x=>({...x}));
+  if (Array.isArray(d.cases)) state.cases = d.cases.map(x=>({...x}));
+  if (Array.isArray(d.news)) state.news = d.news.map(x=>({...x}));
+  if (typeof d.cats === "string") state.cats = d.cats;
+  renderCompany(); renderAll();
+  const ta = $("#cats"); if (ta) ta.value = state.cats;
+  const note = $("#prefillNote");
+  if (note) note.textContent = d.meta ? `已按知识库最新版本预填（${d.meta.generated || ""}）—— 只改需要变的部分。` : "";
+}
+
+/* 自动存草稿 */
+setInterval(()=>{ state.notes = $("#notes").value; localStorage.setItem("geo-intake-v1", JSON.stringify(payload())); }, 20000);
+window.addEventListener("beforeunload", ()=>{ state.notes = $("#notes").value; localStorage.setItem("geo-intake-v1", JSON.stringify(payload())); });
+
+/* init */
+if (!localStorage.getItem("geo-intake-v1")) prefillDefaults(); else renderCompany();
+renderAll();
+$("#notes").oninput = () => { state.notes = $("#notes").value; touch(); };
+$("#fname").textContent = `intake-${stamp()}.json`;
+</script>
+</body>
+</html>

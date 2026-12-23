@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkweb_entry_wm=self.webpackChunkweb_entry_wm||[]).push([[6896],{926219:function(e,t,c){c(202784);t.Z=c.p+"static/deliver-center-effect.0589161a.svg"}}]);
+//# sourceMappingURL=5164b708-50b78220b50a6a69042b.js.map

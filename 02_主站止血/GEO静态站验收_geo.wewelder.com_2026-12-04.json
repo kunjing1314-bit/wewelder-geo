@@ -1,0 +1,135 @@
+{
+  "target": "https://geo.wewelder.com",
+  "checkedAt": "2026-12-04T05:54:33.540Z",
+  "summary": {
+    "total": 22,
+    "pass": 22,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "name": "首页 HTTP 200 且未被重定向",
+      "pass": true,
+      "detail": "status=200 final=https://geo.wewelder.com/"
+    },
+    {
+      "name": "首页 canonical 自指",
+      "pass": true,
+      "detail": "https://geo.wewelder.com/"
+    },
+    {
+      "name": "首页有且仅有 1 个 H1",
+      "pass": true,
+      "detail": "h1=1 text=MIG, TIG and plasma welding torches and consumables"
+    },
+    {
+      "name": "首页 title 含 WEWELDER",
+      "pass": true,
+      "detail": "WEWELDER - MIG, TIG and Plasma Welding Torches"
+    },
+    {
+      "name": "首页正文含法定代表人实体",
+      "pass": true,
+      "detail": "body contains legal name?"
+    },
+    {
+      "name": "首页含反仿冒句",
+      "pass": true,
+      "detail": "anti-impersonation sentence"
+    },
+    {
+      "name": "存在 Organization JSON-LD",
+      "pass": true,
+      "detail": "found"
+    },
+    {
+      "name": "Organization.legalName 正确",
+      "pass": true,
+      "detail": "Changzhou Weicheng Machinery Co., Ltd."
+    },
+    {
+      "name": "Organization.sameAs 含主站",
+      "pass": true,
+      "detail": "[\"https://www.weiching-tech.com\",\"https://geo.wewelder.com\",\"https://www.linkedin.com/company/weiching-tech\"]"
+    },
+    {
+      "name": "Organization.sameAs 含自身",
+      "pass": true,
+      "detail": "[\"https://www.weiching-tech.com\",\"https://geo.wewelder.com\",\"https://www.linkedin.com/company/weiching-tech\"]"
+    },
+    {
+      "name": "llms.txt HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "llms.txt 含 legal name",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "llms.txt 含官网 URL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "llms.txt 含静态站自身 URL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "robots.txt HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "robots 允许 GPTBot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "robots 允许 ClaudeBot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "robots 含 sitemap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap.xml HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "sitemap 含 URL",
+      "pass": true,
+      "detail": "loc=16"
+    },
+    {
+      "name": "GPTBot 可访问首页",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "ClaudeBot 可访问首页",
+      "pass": true,
+      "detail": "status=200"
+    }
+  ],
+  "evidence": {
+    "rootStatus": 200,
+    "finalUrl": "https://geo.wewelder.com/",
+    "title": "WEWELDER - MIG, TIG and Plasma Welding Torches",
+    "canonical": "https://geo.wewelder.com/",
+    "h1Count": 1,
+    "orgFound": true,
+    "llmsStatus": 200,
+    "robotsStatus": 200,
+    "sitemapStatus": 200,
+    "locCount": 16,
+    "gptStatus": 200,
+    "claudeStatus": 200
+  }
+}

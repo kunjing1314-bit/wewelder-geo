@@ -1,0 +1,15 @@
+const target=process.argv[2]||'https://geo.wewelder.com/';
+const t=await (await fetch('http://127.0.0.1:9222/json/new?'+encodeURIComponent('https://search.google.com/search-console?resource_id=sc-domain%3Awewelder.com'),{method:'PUT'})).json();
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+const ev=async expr=>{const r=await call('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});return r.result.value};
+await new Promise(r=>setTimeout(r,7000));
+console.log('fill', await ev(`(()=>{const i=[...document.querySelectorAll('input')].find(e=>(e.getAttribute('aria-label')||'').includes('检查'));if(!i)return 'input not found';const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;set.call(i,${JSON.stringify(target)});i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));i.focus();return {aria:i.getAttribute('aria-label'),value:i.value}})()`));
+await new Promise(r=>setTimeout(r,700));
+console.log('enter', await ev(`(()=>{const i=[...document.querySelectorAll('input')].find(e=>(e.getAttribute('aria-label')||'').includes('检查'));if(!i)return 'no';i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));i.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true}));return 'sent'})()`));
+await new Promise(r=>setTimeout(r,1200));
+console.log('click', await ev(`(()=>{const b=[...document.querySelectorAll('button,[role=button]')].find(e=>(e.innerText||'').trim()==='搜索');if(b){b.click();return 'clicked'}return 'no btn'})()`));
+await new Promise(r=>setTimeout(r,12000));
+console.log(JSON.stringify({url:await ev('location.href'),body:(await ev('document.body.innerText')).slice(0,3000),buttons:(await ev(`[...document.querySelectorAll('button,[role=button],a')].map(e=>(e.innerText||e.getAttribute('aria-label')||'').trim()).filter(Boolean).slice(0,80)`))},null,2));
+ws.close();

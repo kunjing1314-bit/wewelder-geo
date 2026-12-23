@@ -1,0 +1,626 @@
+{
+  "sample": 100,
+  "ok": 100,
+  "bad": 0,
+  "shortDescriptions": 91,
+  "duplicateParagraphs": [
+    {
+      "n": 70,
+      "text": "strict quality control system oemodm customization services fast sample delivery professional technical customer service support changzhou w"
+    },
+    {
+      "n": 20,
+      "text": "wewelder is the welding brand of changzhou weicheng machinery co ltd"
+    },
+    {
+      "n": 20,
+      "text": "official website httpswwwweichingtechcom"
+    },
+    {
+      "n": 5,
+      "text": "minimise hand fatigue with ergonomic handle design get the ultimate heat and abrasion resistance plus flexibility with the proflex performan"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.weiching-tech.com/products/Thoriated-TIG-Tungsten-Electrode-10mm.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/BND-Q20-200A-MIG-Welding-Torch-Bernard-Compatible-10ft.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/LINC-200-Pro-MIG-Welding-Torch-Lincoln-Compatible-15ft.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/OTC-200-MIG-Welding-Torch-OTC-Compatible.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Mechafin-Style-MIG-Torch-ME.html",
+      "status": 200,
+      "words": 67,
+      "paras": 6
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Miller-Style-MIG-Torch-M15.html",
+      "status": 200,
+      "words": 86,
+      "paras": 9
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Zirconiated-TIG-Tungsten-Electrode-10mm.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Kemppi-Style-MIG-Torch-MMT-PMT-3.html",
+      "status": 200,
+      "words": 59,
+      "paras": 5
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Kemppi-Compatible-MIG-Wire-Liner.html",
+      "status": 200,
+      "words": 5,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Mechafin-Style-MIG-Torch-ME-4.html",
+      "status": 200,
+      "words": 67,
+      "paras": 6
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/OTC-Style-MIG-Torch-OTC-2.html",
+      "status": 200,
+      "words": 83,
+      "paras": 8
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/500A-Earth-Clamp.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/9-Series-Valve-TIG-Torch-VIPER-MULTI-135-ARC-140-4m.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/26-Series-TIG-Torch-4m.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/SC80-Plasma-Gouging-Shield-Cap.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Binzel-Style-24-Tapered-Gas-Nozzles.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/SB38-Binzel-Style-MIG-Torch-3m.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/9-20-17-18-26-Series-TIG-Gas-Lens-Ceramic-Cups-Size-5.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Super-12-Ceramic-Cup.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Tweco-Style-TWC2-4-12mm-Contact-Tips.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Tweco-Style-TWC5-09-12mm-Tip-Holder.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/M520W-Water-Cooled-MIG-Torch-3m-Suit-ENVY.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/9-20-Series-TIG-Long-Back-Caps.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/CN-MHP-250i-G-Power-Cable-35m-4300044439-for-Fronius-FNS-G.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Heavy-Duty-Gas-Lens-3-48243-ø195x73mm-27S75GL-for-Profax-FC250-FC400-etc.html",
+      "status": 200,
+      "words": 25,
+      "paras": 2
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Rear-Cable-Support-3137900-for-Kemppi-GX-605W-GX303W-305W-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-3403501820-for-Fronius-FNS-AW5000.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-ø12×55-05002668-for-Sumig-SU220.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Front-Handle-P200F-for-Panasonic-OTC200-P200A-etc.html",
+      "status": 200,
+      "words": 81,
+      "paras": 7
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Corrugated-Pipe-P500AFEC-for-Panasonic-P500A-Fume-Extraction.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M8x30x16mm-0700025285-for-ESAB-MXL-341-PSF411W.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/CNM-25-to-AccuLock-MDX-S-Diffuse-1070116-for-Miller-ML-25-New-Air-Cooled.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Insulator-4323R-for-Bernard-BND200A-BND300-350A-etc.html",
+      "status": 200,
+      "words": 35,
+      "paras": 4
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Neck-Liner-PTFE-15-40-Blue-ø08-12mm-L280mm-126D001-for-Binzel-WT340.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Special-Long-ø18×895-4308190-for-Kemppi-MMT-PMT42-MMT-PMT-52W.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Tip-Holder-KP2908-1-for-Lincoln-K126pro.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Gas-Diffuser-DMC-114P002007-for-TBi360.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Dual-Taper-Heavy-Duty-Retaining-Head-404-26-for-Tregaskiss-TR400-TR500.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Liner-Grey-for-0783-3220-24mm-10FT30m-45410-for-Bernard-BNDQ600A.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Liner-for-030035”08-09mm-15FT45m-194011-for-Miller-ML-10-ML-15-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-W5-16×725×12mm-05001087-for-Sumig-SU535-SU595.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Steel-Liner-Red-10-12mm-5m-GM0012-2-for-Trafimet-MAXI350.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-03008mm-T1030-for-Bernard-BND-Series.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-U5347B00-for-OTC350.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-Cu-M7x36x16mm-MD0300-16-for-Trafimet-TMAX-300HD.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M6x28x12mm-05001045-for-Sumig-SU260.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M6x28x12mm-1400379-for-Binzel-26KD-A255-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Heavy-Duty-5-8ø159x73mm-27S62-for-Profax-FC250-FC400-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Bottleneck-ø13×625mm-4200014917-for-Fronius-FNS-MTG320i-FNS-MTW400i-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-M8-copsil-32-28-aluminium-round-57844-for-Mechafin-ME-600W.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-60KP1928-1-for-Lincoln-LINC400.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M8x30x08mm-OD8mm-MA060-for-Oximig-SBME350-SBME450-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-02306mm-T023-for-Bernard-BNDQ200A-BNDQ300A.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/S105-Plasma-Consumables.html",
+      "status": 200,
+      "words": 30,
+      "paras": 4
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Rear-Handle-Water-76054-for-Mechafin-ME-500W-ME-600W.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/CN-GX20G-Swan-Neck-SP014682-for-Kemppi-GX203G-205G.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M6x28x08mm-05001042-for-Sumig-SU260.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Blue-Steel-Liner-06-08mm-3m-1240011-for-Binzel-15AK-A155-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-5-8159mm-21-62-for-Tweco-TW100.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Lincoln-Control-Wire-Direct-Plug-9SM16325-1-for-Lincoln-LINC-PRO-Curve-HDE-LINC-PRO-Curve-HDE-250-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Insulating-Ring-Swan-Neck-4254670-for-Kemppi-MT38.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-90KP1920-1-for-Lincoln-K345.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Clamp-S15921-2-for-Lincoln-LINC200-LINC200pro-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/CB150-Plasma-Cutting-Torch.html",
+      "status": 200,
+      "words": 64,
+      "paras": 6
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-60505-60-for-Tregaskiss-TR500.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Conical-ø12mmx52mm-145D001-for-Binzel-A155-AT155.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-3-8”FlushTaperCopper0938″274401-4-38-for-Tregaskiss-TR300.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-M8-3-3224mm-9580128-for-Kemppi-MMT-PMT27-MMT-PMT32-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-60MS63-60-for-Tweco-TWspy250-TWspy350.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/CB100-Plasma-Cutting-Torch.html",
+      "status": 200,
+      "words": 64,
+      "paras": 6
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Gas-Hose-ø5×8-Units100m-9370184-for-Kemppi-GX-605W-GX303W-305W-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-4403503262-for-Fronius-FNS-MTW500i.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-0366315880-for-ESAB-PSF250.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Hose-Clamp-ø90mm-1730001-for-Binzel-EVO240D-EVO401D-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/MTG-MTW-Liner-Clamping-Piece-14-16mm-Black-Nut-4403503320-for-Fronius-FNS-MTG400i-FNS-MTG550i-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-7-3256mm-1-7-8Long-KP1962-5B1-S10125-7-32-for-Lincoln-K231-1.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Brass-5-8ø159×607-N1B58Q-for-Bernard-BND-Series.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Velocity-Medium-Duty-Contact-Tip-02306mm-VTM23-for-Tweco-TWspyV250-TWspyV350-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Central-Adaptor-WZ-2-57341-for-Mechafin-ME-600W.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-ø13×60-05002669-for-Sumig-SU260.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M10x35x32mm-1400734-for-Binzel-601D-61GD.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/17SLT-40-Contact-Tip-04010mm-Tapered-17SLT-40-for-Profax-FC250-FC400-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-M6x24x08mm-4200014461-for-Fronius-FNS-MTG2100S-FNS-MTG2500S-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-neck-holder-54016-for-Mechafin-ME-400A.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-1-2127mm-EL22CT-50-for-Tweco-TWspy350.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle5-8lDflush-brass-N5800B-for-Bernard-BNDQ400A-BNDQ500A-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Steel-Liner-08-10mm-3m-U4186G01-for-OTC200.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Steel-Liner-08mm-3m-230T-270-W100000273-for-Lincoln-LINC-PRO-Curve-HDE.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Spatter-Protector-For-Gas-Nozzle-ø20×28-1460080-for-Binzel-WT540.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-Holder-CuCrZr-M8x30-342P008072-for-TBi8G-TBi8W.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Fastener-Cap-Blue-501DFCB-for-Binzel-501D-Fume-Extraction.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Thick-Wall-ø14×605-9580101E-for-Kemppi-GX253G-255G-MMG20-22-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Heavy-Duty-Nozzle-Body-550A-KP3582-1-for-Lincoln-LINC-PRO-Curve-HDE-550.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-03008mm-TT-030-for-Bernard-BNDQ500A-BNDQ600A.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Horizontal-TIG-Cladding-Torch.html",
+      "status": 200,
+      "words": 69,
+      "paras": 7
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-Adapter-169728-for-Miller-ML-25-ML-25-New-Air-Cooled-etc.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M6x33x12mm-4200010055-for-Fronius-FNS-AL2300-FNS-AW2500.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Black-Steel-Liner-06-08mm-40m-57153-for-Mechafin-ME-300A-ME-350A.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-3-895mm-Stickout-1-8KP3075-1-38S-for-Lincoln-LINC100pro.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-7-6428mm-T1764-for-Bernard-BND-Series.html",
+      "status": 200,
+      "words": 20,
+      "paras": 1
+    }
+  ]
+}

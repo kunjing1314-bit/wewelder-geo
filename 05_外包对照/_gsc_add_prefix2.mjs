@@ -1,0 +1,15 @@
+﻿const pages=await (await fetch('http://127.0.0.1:9222/json')).json();
+const t=pages.find(x=>x.type==='page'&&x.url.includes('search.google.com/search-console'));
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+const ev=async expr=>{const r=await call('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+const inputs=await ev(`JSON.stringify([...document.querySelectorAll('input')].map((i,idx)=>({idx,ph:i.placeholder,type:i.type,vis:i.offsetParent!==null})))`);
+const buttons=await ev(`JSON.stringify([...document.querySelectorAll('button,div[role=button]')].map((b,idx)=>({idx,text:b.innerText.trim(),vis:b.offsetParent!==null,disabled:b.disabled})))`);
+console.log('INPUTS',inputs);console.log('BUTTONS',buttons);
+const filled=await ev(`(()=>{const i=[...document.querySelectorAll('input')].find(x=>x.offsetParent!==null&&x.placeholder&&x.placeholder.includes('网址前缀'));if(!i)return 'noinput';i.focus();const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(i,'https://geo.wewelder.com/');i.dispatchEvent(new InputEvent('input',{bubbles:true,data:'https://geo.wewelder.com/',inputType:'insertText'}));i.dispatchEvent(new Event('change',{bubbles:true}));return i.value})()`);
+await new Promise(r=>setTimeout(r,800));
+const clicked=await ev(`(()=>{const bs=[...document.querySelectorAll('button,div[role=button]')].filter(b=>b.innerText.trim()==='继续'&&b.offsetParent!==null&&!b.disabled);if(!bs.length)return 'nobtn';const b=bs[bs.length-1];b.click();return 'ok:'+bs.length})()`);
+await new Promise(r=>setTimeout(r,5000));
+console.log(JSON.stringify({filled,clicked,url:await ev('location.href'),body:(await ev('document.body.innerText')).slice(0,2500)},null,2));
+ws.close();

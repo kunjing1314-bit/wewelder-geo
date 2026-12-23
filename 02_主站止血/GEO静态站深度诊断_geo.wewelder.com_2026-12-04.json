@@ -1,0 +1,1440 @@
+{
+  "target": "https://geo.wewelder.com",
+  "checkedAt": "2026-12-18T02:17:48.933Z",
+  "summary": {
+    "total": 143,
+    "pass": 105,
+    "fail": 38
+  },
+  "pages": [
+    {
+      "url": "https://geo.wewelder.com/brand",
+      "status": 200,
+      "ms": 1173,
+      "title": "WEWELDER brand and trademarks - how to verify",
+      "descriptionLength": 154,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "WebPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/",
+      "status": 0,
+      "ms": 25016,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/about",
+      "status": 0,
+      "ms": 25019,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/products",
+      "status": 0,
+      "ms": 25018,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/mig-consumables",
+      "status": 0,
+      "ms": 25006,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/tig-torches",
+      "status": 0,
+      "ms": 25010,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/plasma-consumables",
+      "status": 0,
+      "ms": 25008,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/capabilities",
+      "status": 0,
+      "ms": 25008,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/quality",
+      "status": 0,
+      "ms": 25014,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/guide-mig-contact-tip",
+      "status": 200,
+      "ms": 2131,
+      "title": "How to choose a MIG contact tip (and when to replace it)",
+      "descriptionLength": 145,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/guides",
+      "status": 200,
+      "ms": 2501,
+      "title": "Welding consumable guides - selection and troubleshooting",
+      "descriptionLength": 140,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "CollectionPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/guide-mig-torch-consumables",
+      "status": 200,
+      "ms": 2502,
+      "title": "MIG Torch Consumables: Tips, Nozzles &amp; Liners | WEWELDER",
+      "descriptionLength": 144,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/contact",
+      "status": 200,
+      "ms": 3654,
+      "title": "Contact WEWELDER - request a quotation",
+      "descriptionLength": 144,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "ContactPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/guide-mig-torch-selection",
+      "status": 200,
+      "ms": 4990,
+      "title": "MIG Torch Selection: Current, Cooling &amp; Cable | WEWELDER",
+      "descriptionLength": 152,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/guide-welding-consumable-compatibility",
+      "status": 200,
+      "ms": 4029,
+      "title": "Welding Consumable Compatibility Guide | WEWELDER",
+      "descriptionLength": 150,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/faq",
+      "status": 200,
+      "ms": 3663,
+      "title": "FAQ - orders, compatibility, samples and documents",
+      "descriptionLength": 140,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "FAQPage"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-company-profile",
+      "status": 0,
+      "ms": 25002,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-quality-and-test-reports",
+      "status": 0,
+      "ms": 25002,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-oem-private-label",
+      "status": 0,
+      "ms": 25003,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-mig-contact-tips",
+      "status": 0,
+      "ms": 25002,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-mig-torch-bodies",
+      "status": 200,
+      "ms": 21598,
+      "title": "MIG Torch Bodies and Swan Necks",
+      "descriptionLength": 142,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-mig-diffusers-insulators",
+      "status": 200,
+      "ms": 21603,
+      "title": "MIG Diffusers, Tip Holders and Insulators",
+      "descriptionLength": 155,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-mig-gas-nozzles",
+      "status": 0,
+      "ms": 25007,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-mig-liners",
+      "status": 0,
+      "ms": 25005,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-tig-torches",
+      "status": 200,
+      "ms": 23000,
+      "title": "TIG Torches: WP-Series Sizes and Cooling",
+      "descriptionLength": 149,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-tig-consumables",
+      "status": 0,
+      "ms": 25014,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-plasma-consumables",
+      "status": 0,
+      "ms": 25013,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-robotic-torch-parts",
+      "status": 0,
+      "ms": 25011,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-welding-cables",
+      "status": 0,
+      "ms": 25014,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-compatibility-check",
+      "status": 0,
+      "ms": 25002,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-cross-reference-part-numbers",
+      "status": 0,
+      "ms": 25009,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-contact-tip-wear",
+      "status": 0,
+      "ms": 25009,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-porosity-troubleshooting",
+      "status": 0,
+      "ms": 25011,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-wire-feed-troubleshooting",
+      "status": 0,
+      "ms": 25006,
+      "title": "",
+      "descriptionLength": 0,
+      "h1": 0,
+      "schemaTypes": [],
+      "issues": [
+        "HTTP 0 final=",
+        "canonical=missing",
+        "title length=0",
+        "description length=0",
+        "H1=0",
+        "Organization schema missing"
+      ]
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-plasma-cut-quality",
+      "status": 200,
+      "ms": 22690,
+      "title": "Plasma Cut Quality: Dross, Bevel and Kerf",
+      "descriptionLength": 140,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-torch-overheating",
+      "status": 200,
+      "ms": 22692,
+      "title": "Torch Overheating: Cooling, Duty Cycle and Connections",
+      "descriptionLength": 140,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-stock-spares-planning",
+      "status": 200,
+      "ms": 3094,
+      "title": "Planning a Welding Consumable Stock",
+      "descriptionLength": 153,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-moq-lead-time-samples",
+      "status": 200,
+      "ms": 1956,
+      "title": "MOQ, Lead Time and Samples for Torch Parts",
+      "descriptionLength": 143,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-rfq-checklist",
+      "status": 200,
+      "ms": 2346,
+      "title": "RFQ Checklist for Welding Torch Parts",
+      "descriptionLength": 149,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-oem-part-number-formats",
+      "status": 200,
+      "ms": 2346,
+      "title": "How OEM Torch and Consumable Part Numbers Work",
+      "descriptionLength": 150,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-shipping-packaging-terms",
+      "status": 200,
+      "ms": 5079,
+      "title": "Shipping, Packaging and Trade Terms for Torch Parts",
+      "descriptionLength": 143,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge-identify-mig-torch",
+      "status": 200,
+      "ms": 5092,
+      "title": "Identify a MIG Torch From Five Measurements",
+      "descriptionLength": 147,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "Article",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/knowledge",
+      "status": 200,
+      "ms": 5876,
+      "title": "Welding knowledge base - torches, consumables, repair",
+      "descriptionLength": 152,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/glossary",
+      "status": 200,
+      "ms": 7013,
+      "title": "Welding glossary - MIG, TIG and plasma terms",
+      "descriptionLength": 152,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "DefinedTermSet",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/company",
+      "status": 200,
+      "ms": 4412,
+      "title": "Company profile - WEWELDER welding torches",
+      "descriptionLength": 148,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    },
+    {
+      "url": "https://geo.wewelder.com/catalog",
+      "status": 200,
+      "ms": 4859,
+      "title": "Product catalogue - torches and consumables",
+      "descriptionLength": 152,
+      "h1": 1,
+      "schemaTypes": [
+        "Organization",
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "issues": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "sitemap has >=16 clean URLs",
+      "pass": true,
+      "detail": "status=200 loc=46"
+    },
+    {
+      "name": "page /brand",
+      "pass": true,
+      "detail": "1173ms"
+    },
+    {
+      "name": "page /",
+      "pass": false,
+      "detail": "HTTP 0 final=; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /about",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /products",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /mig-consumables",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /tig-torches",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /plasma-consumables",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /capabilities",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /quality",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /guide-mig-contact-tip",
+      "pass": true,
+      "detail": "2131ms"
+    },
+    {
+      "name": "page /guides",
+      "pass": true,
+      "detail": "2501ms"
+    },
+    {
+      "name": "page /guide-mig-torch-consumables",
+      "pass": true,
+      "detail": "2502ms"
+    },
+    {
+      "name": "page /contact",
+      "pass": true,
+      "detail": "3654ms"
+    },
+    {
+      "name": "page /guide-mig-torch-selection",
+      "pass": true,
+      "detail": "4990ms"
+    },
+    {
+      "name": "page /guide-welding-consumable-compatibility",
+      "pass": true,
+      "detail": "4029ms"
+    },
+    {
+      "name": "page /faq",
+      "pass": true,
+      "detail": "3663ms"
+    },
+    {
+      "name": "page /knowledge-company-profile",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-quality-and-test-reports",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-oem-private-label",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-mig-contact-tips",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-mig-torch-bodies",
+      "pass": true,
+      "detail": "21598ms"
+    },
+    {
+      "name": "page /knowledge-mig-diffusers-insulators",
+      "pass": true,
+      "detail": "21603ms"
+    },
+    {
+      "name": "page /knowledge-mig-gas-nozzles",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-mig-liners",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-tig-torches",
+      "pass": true,
+      "detail": "23000ms"
+    },
+    {
+      "name": "page /knowledge-tig-consumables",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-plasma-consumables",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-robotic-torch-parts",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-welding-cables",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-compatibility-check",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-cross-reference-part-numbers",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-contact-tip-wear",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-porosity-troubleshooting",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-wire-feed-troubleshooting",
+      "pass": false,
+      "detail": "HTTP 0 final=; canonical=missing; title length=0; description length=0; H1=0; Organization schema missing"
+    },
+    {
+      "name": "page /knowledge-plasma-cut-quality",
+      "pass": true,
+      "detail": "22690ms"
+    },
+    {
+      "name": "page /knowledge-torch-overheating",
+      "pass": true,
+      "detail": "22692ms"
+    },
+    {
+      "name": "page /knowledge-stock-spares-planning",
+      "pass": true,
+      "detail": "3094ms"
+    },
+    {
+      "name": "page /knowledge-moq-lead-time-samples",
+      "pass": true,
+      "detail": "1956ms"
+    },
+    {
+      "name": "page /knowledge-rfq-checklist",
+      "pass": true,
+      "detail": "2346ms"
+    },
+    {
+      "name": "page /knowledge-oem-part-number-formats",
+      "pass": true,
+      "detail": "2346ms"
+    },
+    {
+      "name": "page /knowledge-shipping-packaging-terms",
+      "pass": true,
+      "detail": "5079ms"
+    },
+    {
+      "name": "page /knowledge-identify-mig-torch",
+      "pass": true,
+      "detail": "5092ms"
+    },
+    {
+      "name": "page /knowledge",
+      "pass": true,
+      "detail": "5876ms"
+    },
+    {
+      "name": "page /glossary",
+      "pass": true,
+      "detail": "7013ms"
+    },
+    {
+      "name": "page /company",
+      "pass": true,
+      "detail": "4412ms"
+    },
+    {
+      "name": "page /catalog",
+      "pass": true,
+      "detail": "4859ms"
+    },
+    {
+      "name": "internal link /brand",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /brand#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/brand (cached html)"
+    },
+    {
+      "name": "internal link /catalog",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /knowledge",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /guides",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /faq",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /company",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /contact",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /quality",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /guide-mig-contact-tip",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guides (cached html)"
+    },
+    {
+      "name": "internal link /guide-mig-contact-tip#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guide-mig-contact-tip (cached html)"
+    },
+    {
+      "name": "internal link /guides#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guides (cached html)"
+    },
+    {
+      "name": "internal link /guide-welding-consumable-compatibility",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guide-welding-consumable-compatibility (cached html)"
+    },
+    {
+      "name": "internal link /guide-mig-torch-selection",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guide-mig-torch-selection (cached html)"
+    },
+    {
+      "name": "internal link /guide-mig-torch-consumables",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guide-welding-consumable-compatibility (cached html)"
+    },
+    {
+      "name": "internal link /",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /products",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /knowledge-plasma-cut-quality",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /mig-consumables",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /guide-mig-torch-consumables#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guide-mig-torch-consumables (cached html)"
+    },
+    {
+      "name": "internal link /contact#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/contact (cached html)"
+    },
+    {
+      "name": "internal link /guide-mig-torch-selection#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guide-mig-torch-selection (cached html)"
+    },
+    {
+      "name": "internal link /guide-welding-consumable-compatibility#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/guide-welding-consumable-compatibility (cached html)"
+    },
+    {
+      "name": "internal link /faq#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/faq (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-mig-torch-bodies",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-mig-torch-bodies#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-mig-torch-bodies (cached html)"
+    },
+    {
+      "name": "internal link /capabilities",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /knowledge-mig-diffusers-insulators",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-mig-diffusers-insulators#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-mig-diffusers-insulators (cached html)"
+    },
+    {
+      "name": "internal link /tig-torches",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /knowledge-tig-torches",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-tig-torches#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-tig-torches (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-plasma-cut-quality#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-plasma-cut-quality (cached html)"
+    },
+    {
+      "name": "internal link /plasma-consumables",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /knowledge-torch-overheating",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-torch-overheating#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-torch-overheating (cached html)"
+    },
+    {
+      "name": "internal link /about",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /knowledge-stock-spares-planning",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-stock-spares-planning#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-stock-spares-planning (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-moq-lead-time-samples",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-moq-lead-time-samples#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-moq-lead-time-samples (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-shipping-packaging-terms",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-rfq-checklist",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-rfq-checklist#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-rfq-checklist (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-mig-liners",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-oem-part-number-formats",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-oem-part-number-formats#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-oem-part-number-formats (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-identify-mig-torch",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-shipping-packaging-terms#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-shipping-packaging-terms (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-identify-mig-torch#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge-identify-mig-torch (cached html)"
+    },
+    {
+      "name": "internal link /knowledge#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-tig-consumables",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-cross-reference-part-numbers",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-plasma-consumables",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-mig-contact-tips",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-mig-gas-nozzles",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-contact-tip-wear",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-compatibility-check",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "internal link /glossary",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/glossary (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-company-profile",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-quality-and-test-reports",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /glossary#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/glossary (cached html)"
+    },
+    {
+      "name": "internal link /company#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/company (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-robotic-torch-parts",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /catalog#main",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/catalog (cached html)"
+    },
+    {
+      "name": "internal link /knowledge-oem-private-label",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-welding-cables",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-porosity-troubleshooting",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /knowledge-wire-feed-troubleshooting",
+      "pass": false,
+      "detail": "0 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /data/knowledge.json",
+      "pass": false,
+      "detail": "0 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /llms.txt",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/knowledge"
+    },
+    {
+      "name": "internal link /data/company.json",
+      "pass": true,
+      "detail": "200 <- https://geo.wewelder.com/company"
+    },
+    {
+      "name": "internal link /data/catalog.json",
+      "pass": false,
+      "detail": "0 <- https://geo.wewelder.com/catalog"
+    },
+    {
+      "name": "asset /assets/favicon.svg",
+      "pass": false,
+      "detail": "status=0"
+    },
+    {
+      "name": "asset /assets/styles.css",
+      "pass": false,
+      "detail": "status=0"
+    },
+    {
+      "name": "asset /cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+      "pass": false,
+      "detail": "status=0"
+    },
+    {
+      "name": "asset /assets/app.js",
+      "pass": false,
+      "detail": "status=0"
+    },
+    {
+      "name": "FAQ visible and schema counts are 22",
+      "pass": false,
+      "detail": "details=38 schema=38"
+    },
+    {
+      "name": "llms has GEO host and all new clean guide URLs",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "legacy HTML redirect guides.html",
+      "pass": true,
+      "detail": "status=308 location=/guides"
+    },
+    {
+      "name": "legacy HTML redirect guide-mig-torch-consumables.html",
+      "pass": true,
+      "detail": "status=308 location=/guide-mig-torch-consumables"
+    },
+    {
+      "name": "legacy HTML redirect guide-mig-torch-selection.html",
+      "pass": true,
+      "detail": "status=308 location=/guide-mig-torch-selection"
+    },
+    {
+      "name": "legacy HTML redirect guide-welding-consumable-compatibility.html",
+      "pass": true,
+      "detail": "status=308 location=/guide-welding-consumable-compatibility"
+    },
+    {
+      "name": "unknown URL returns real 404",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "security header content-security-policy",
+      "pass": false,
+      "detail": "missing"
+    },
+    {
+      "name": "security header x-frame-options",
+      "pass": false,
+      "detail": "missing"
+    },
+    {
+      "name": "security header x-content-type-options",
+      "pass": false,
+      "detail": "missing"
+    },
+    {
+      "name": "CSP allows required Cloudflare Insights endpoints",
+      "pass": false,
+      "detail": ""
+    },
+    {
+      "name": "private artifact not public /tools/build.mjs",
+      "pass": false,
+      "detail": "status=0"
+    },
+    {
+      "name": "private artifact not public /tools/check.mjs",
+      "pass": false,
+      "detail": "status=0"
+    },
+    {
+      "name": "private artifact not public /tools/clean_urls.mjs",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "private artifact not public /tools/make_images.py",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "private artifact not public /DEMO_内容与维护清单.md",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "private artifact not public /.wrangler/cache/pages.json",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "brand redirect wewelder.com",
+      "pass": false,
+      "detail": "status=0 location="
+    },
+    {
+      "name": "brand redirect www.wewelder.com",
+      "pass": true,
+      "detail": "status=301 location=https://www.weiching-tech.com/"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const empty=JSON.parse(fs.readFileSync('02_主站止血/空分类渲染复核_25页_20261201.json','utf8')).map(x=>'/category/'+x.slug+'.html');
+const t=await (await fetch('http://127.0.0.1:9223/json/new?'+encodeURIComponent('https://www.weiching-tech.com/'),{method:'PUT'})).json();
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+await new Promise(r=>setTimeout(r,8000));
+const rr=await call('Runtime.evaluate',{expression:`JSON.stringify({hrefs:[...new Set([...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')))],text:document.body.innerText.slice(0,500)})`,returnByValue:true});
+const v=JSON.parse(rr.result.value);
+const cats=v.hrefs.filter(h=>h&&h.includes('/category/')).map(h=>h.replace('https://www.weiching-tech.com',''));
+const hit=cats.filter(h=>empty.includes(h));
+const res={totalAnchors:v.hrefs.length,categoryLinks:[...new Set(cats)],emptyLinked:[...new Set(hit)],emptyTotal:empty.length};
+fs.writeFileSync('02_主站止血/首页导航与空分类交集_20261201.json',JSON.stringify(res,null,2),'utf8');
+console.log('category links on home:',res.categoryLinks.length,'empty linked:',res.emptyLinked.length);
+console.log('empty linked:',res.emptyLinked.join(', ')||'(none)');
+await fetch('http://127.0.0.1:9223/json/close/'+t.id);

@@ -1,0 +1,67 @@
+﻿WINDOW: Home - Bing Webmaster Tools - Google Chrome
+[Hyperlink] 跳到主内容
+[Button] 显示必应工具
+[Image] white bwt logo microsoft bing webmaster
+[Button] Copilot
+[Button] 通知
+[Button] 帮助
+[Button] 反馈
+[Button] 设置
+[Button] 个人资料
+[Button] 选择网站
+[Text] weiching-tech.com/
+[Group] 主菜单
+[TreeItem] 首页
+[TreeItem] 搜索性能
+[TreeItem] AI Performance 测试版
+[TreeItem] URL 检查
+[TreeItem] 站点管理器
+[TreeItem] 网站地图
+[TreeItem] IndexNow
+[TreeItem] URL 提交
+[TreeItem] 反向链接
+[TreeItem] 关键字研究
+[TreeItem] Recommendations
+[TreeItem] 网站扫描
+[TreeItem] 配置
+[TreeItem] 工具与增强功能
+[TreeItem] 安全与隐私
+[TreeItem] 用户管理
+[TreeItem] Microsoft Clarity
+[Text] 正在处理你的数据和报告，可能需要 48 小时才会反映。与此同时，要加快索引编制流程，请使用 
+[Hyperlink] 网站地图
+[Text]  功能提交你的网站地图。
+[Text] 入门
+[ListItem] URL 提交...Webmasters can submit URLs to Bing for immediate crawl and indexation as soon as the URLs are published or updated online.
+[Hyperlink] URL 提交 ... Webmasters can submit URLs to Bing for immediate crawl and indexation as soon as the URLs are published or updated online.
+[Text] URL 提交
+[ListItem] 网站地图...Sitemaps are an excellent way to tell Bing about URLs on your site that would be otherwise hard to discover by our web crawler
+[Hyperlink] 网站地图 ... Sitemaps are an excellent way to tell Bing about URLs on your site that would be otherwise hard to discover by our web crawler
+[Text] 网站地图
+[ListItem] URL 检查...URL Inspection is a tool to inspect any url from your domain to quickly check index status, seo issues and markups.
+[Hyperlink] URL 检查 ... URL Inspection is a tool to inspect any url from your domain to quickly check index status, seo issues and markups.
+[Text] URL 检查
+[ListItem] 网站扫描...Site Scan is an on-demand site audit tool which crawls your site and checks for common technical SEO issues. With this tool, you can improve your website performance not only on Bing but on other search engines as well.
+[Hyperlink] 网站扫描 ... Site Scan is an on-demand site audit tool which crawls your site and checks for common technical SEO issues. With this tool, you can improve your website performance not only on Bing but on other search engines as well.
+[Text] 网站扫描
+[ListItem] 关键字研究...The keyword research tool is designed to specifically assist webmasters and content creators to see which phrases searchers enter queries for, and in what volumes. The tool uses organic data to understand the relative popularity of terms.
+[Hyperlink] 关键字研究 ... The keyword research tool is designed to specifically assist webmasters and content creators to see which phrases searchers enter queries for, and in what volumes. The tool uses organic data to understand the relative popularity of terms.
+[Text] 关键字研究
+[ListItem] 阻止 URL...The Block URLs feature allows you to temporarily block page and directory URLs as well as cached pages from showing up in the Bing Search result.
+[Hyperlink] 阻止 URL ... The Block URLs feature allows you to temporarily block page and directory URLs as well as cached pages from showing up in the Bing Search result.
+[Text] 阻止 URL
+[Text] 最新更新
+[Button] 转到上一幻灯片
+[Button] 转到下一幻灯片
+[Text] 在5中滑动1
+[Text] Introducing Topics Portfolio (Beta) in AI Performance
+[Text] ...
+[Text] Bing Webmaster Tools introduces Topics Portfolio, a beta view of sites’ presence across thematic AI Search clusters. It combines portfolio-level context with query-level opportunities for planning growth.Each topic shows Topic Size, Sites Cited, and Queries, indicating demand, competition, and activity.Topic detail pages separate existing grounding queries from Opportunity Queries where other sites appear.AI-generated classifications and ecosystem metrics are approximate, so users should treat results as directional and provide feedback through built-in controls.
+[Hyperlink] 了解更多 - Introducing Topics Portfolio (Beta) in AI Performance
+[Group] 了解更多 - Introducing Topics Portfolio (Beta) in AI Performance
+[Text] 使用 Microsoft 使网站盈利
+[Text] ...
+[Text] Microsoft 正在试用新的网站货币化产品，为任何规模的发布者提供一种简单的方法，以从其网站中获得更多收益。提供与网站外观匹配的精美广告。
+[Text] Bing Team
+[Hyperlink] 了解更多 - 使用 Microsoft 使网站盈利
+[Group] 了解更多 - 使用 Microsoft 使网站盈利

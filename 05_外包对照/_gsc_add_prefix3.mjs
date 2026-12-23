@@ -1,0 +1,14 @@
+﻿const pages=await (await fetch('http://127.0.0.1:9222/json')).json();
+const t=pages.find(x=>x.type==='page'&&x.url.includes('search.google.com/search-console'));
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+const ev=async expr=>{const r=await call('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+const buttons=await ev(`JSON.stringify([...document.querySelectorAll('button,div[role=button]')].filter(b=>b.offsetParent!==null&&b.innerText.trim()==='继续').map(b=>{const r=b.getBoundingClientRect();return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),disabled:b.disabled}}))`);
+console.log('BTNS',buttons);
+const set=await ev(`(()=>{const i=document.querySelector('input[aria-label="https://www.example.com"]');if(!i)return 'no';i.focus();const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'https://geo.wewelder.com/');i.dispatchEvent(new InputEvent('input',{bubbles:true,data:'https://geo.wewelder.com/',inputType:'insertText'}));i.dispatchEvent(new Event('change',{bubbles:true}));return i.value})()`);
+await new Promise(r=>setTimeout(r,500));
+const click=await ev(`(()=>{const bs=[...document.querySelectorAll('button,div[role=button]')].filter(b=>b.offsetParent!==null&&b.innerText.trim()==='继续'&&!b.disabled);const b=bs.sort((a,b)=>b.getBoundingClientRect().x-a.getBoundingClientRect().x)[0];if(!b)return 'nobtn';b.click();return 'ok'})()`);
+await new Promise(r=>setTimeout(r,5000));
+console.log(JSON.stringify({set,click,url:await ev('location.href'),body:(await ev('document.body.innerText')).slice(0,2000)},null,2));
+ws.close();

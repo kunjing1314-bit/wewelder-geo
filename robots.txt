@@ -1,0 +1,21 @@
+User-agent: GPTBot
+Allow: /
+Disallow: /404.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /404.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /404.html
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://geo.wewelder.com/sitemap.xml

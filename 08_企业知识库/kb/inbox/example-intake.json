@@ -1,0 +1,63 @@
+{
+  "form": "geo-intake",
+  "version": 1,
+  "company": {
+    "phone": "+86 185 0519 6937",
+    "products": "MIG torches and consumables\nTIG torches and consumables\nPlasma cutting consumables",
+    "markets": "Distributors and OEMs in 25 countries"
+  },
+  "facts": [
+    {
+      "field": "Quality and testing",
+      "value": "Every torch is load-tested at its rated current before packing",
+      "evidence": "",
+      "public": "ask"
+    },
+    {
+      "field": "Response time",
+      "value": "Technical questions are answered within one working day",
+      "evidence": "",
+      "public": "yes"
+    }
+  ],
+  "entries": [
+    {
+      "type": "selection",
+      "titleZh": "TIG 钨极色标与研磨",
+      "titleEn": "TIG tungsten colour codes and preparation",
+      "h1": "TIG tungsten colour codes and how to prepare the electrode",
+      "descEn": "Tungsten electrodes are colour coded by alloy: green pure, red thoriated, grey ceriated, gold lanthanated. What each colour does, and how to grind it.",
+      "keywords": "tig tungsten, colour code, thoriated, ceriated, electrode grinding",
+      "related": [
+        "knowledge-tig-consumables",
+        "knowledge-tig-torches"
+      ],
+      "bodyZh": "绿色是纯钨，红色是钍钨，灰色是铈钨，金色是镧钨。色标决定起弧、载流和钨极烧热后的表现。\n\n研磨要沿轴向，不能横向磨：纵向纹路把电流送到尖端，横向磨会让电弧乱跑。",
+      "bodyEn": "## What the colour band means\n\nThe band at the end of a tungsten electrode is not decoration. It tells you which oxide was added to the tungsten, and that decides arc starting, current capacity and how the tip behaves when it gets hot.\n\n- **Green** - pure tungsten. Soft arc start, low current capacity, used on aluminium with AC and a balled tip.\n- **Red** - 2% thoriated. The old general-purpose choice: easy arc start, good current capacity, but the thoria is radioactive and the dust from grinding needs handling.\n- **Grey** - 2% ceriated. Similar starting behaviour to thoriated at lower current, the usual replacement in DC work.\n- **Gold** - 1.5% lanthanated. Keeps a pointed tip longer, widely used for stainless and thin sheet.\n\n## How to grind it\n\nGrind along the axis, never across it: a lengthwise grind produces striations that carry current to the tip, while a radial grind makes the arc wander.\n\n1. Use a dedicated wheel for tungsten, fine grit, and never the wheel you use for steel.\n2. Hold the electrode at a shallow angle, around 15 to 20 degrees, and rotate it slowly.\n3. Grind a taper about 2.5 times the electrode diameter in length.\n4. Finish with a flat spot of 0.3 to 0.5 mm on the tip for DC work.\n\n## Sizing for the job\n\nElectrode diameter follows current, not material. As a starting point: 1.6 mm up to about 80 A, 2.4 mm to about 150 A, 3.2 mm to about 220 A, and 4.0 mm above that. If the tip keeps balling or spitting, the electrode is too small for the current, not the wrong colour.\n\nA contaminated electrode is the root of most arc instability. Dipping the tip into the puddle pulls metal into the tungsten; the arc then splits and the weld goes grey. Regrind, do not just turn up the current.\n\nIf you are choosing between consumable families, the [TIG consumables overview](knowledge-tig-consumables.html) covers collets and cups."
+    }
+  ],
+  "faqs": [
+    {
+      "group": "troubleshooting",
+      "qZh": "为什么 MIG 焊缝会有气孔",
+      "qEn": "Why do I get porosity in MIG welds?",
+      "aEn": "Porosity is gas trapped in the weld. In MIG the usual causes are a contaminated liner, a worn gas nozzle, gas flow set too high so it turbulences, or a draft pulling the shielding cloud away. Check the liner for wire shavings first, then the nozzle, then the flow rate."
+    }
+  ],
+  "terms": [
+    {
+      "term": "Taper angle",
+      "aka": "electrode grind angle",
+      "definition": "The angle of the ground cone on a tungsten electrode, normally 15 to 20 degrees, measured from the electrode axis.",
+      "definitionZh": "钨极端部磨出的锥角，通常相对轴线 15–20 度。"
+    }
+  ],
+  "assets": [
+    {
+      "name": "tig-torch-head.webp",
+      "use": "knowledge-tig-torches 首图",
+      "note": "车间实拍，可公开"
+    }
+  ],
+  "notes": "示例里第一篇可以直接落库；第二条事实没填依据，转换器会把它降级为「不可公开」。"
+}

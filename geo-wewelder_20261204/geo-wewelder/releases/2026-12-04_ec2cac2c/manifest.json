@@ -1,0 +1,15 @@
+﻿{
+    "release":  "2026-12-04_ec2cac2c",
+    "deployed_at":  "2026-12-04 13:47 +08:00",
+    "project":  "wewelder-geo",
+    "deployment":  "ec2cac2c",
+    "domain":  "https://geo.wewelder.com",
+    "pages":  17,
+    "checks":  {
+                   "deep":  75,
+                   "basic":  22
+               },
+    "files":  32,
+    "source":  "C:\\Users\\Administrator\\Desktop\\SEO\u0026GEO\\geo-wewelder_20261204\\geo-wewelder\\site_deploy17_clean",
+    "note":  "First 75/75 release; functions middleware blocks /tools/*, DEMO_* and .map"
+}

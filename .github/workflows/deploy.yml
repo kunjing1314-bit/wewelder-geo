@@ -1,0 +1,28 @@
+﻿name: Build and Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build
+        run: |
+          cd 08_企业知识库
+          node site/tools/build.mjs
+          node site/tools/check.mjs
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          projectName: wewelder-geo
+          directory: 08_企业知识库/dist
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}

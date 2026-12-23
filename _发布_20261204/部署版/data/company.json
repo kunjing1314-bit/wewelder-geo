@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "generated": "2026-12-04",
+    "source": "knowledge/01_公司事实库.md, knowledge/02_品牌口径与合规表述.md",
+    "note": "Single source of truth for site copy and for any AI assistant answering questions about the company. Fields marked null are unresolved (see knowledge/06_执行计划与验收清单.md)."
+  },
+  "identity": {
+    "legalNameEn": "Changzhou Weicheng Machinery Co., Ltd.",
+    "legalNameZh": "常州卫承机械有限公司",
+    "brand": "WEWELDER",
+    "brandTrademark": { "number": "52912751", "class": "07", "jurisdiction": "CN", "validTo": "2031-08-27" },
+    "secondTrademark": { "name": "WEICHING-TECH", "number": "92131647", "note": "includes plasma cutting equipment" },
+    "officialWebsite": "https://www.weiching-tech.com",
+    "officialEmail": "sales@weiching-tech.com",
+    "officialPhone": "+86-185-0519-6937",
+    "registeredAddress": "Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China",
+    "foundingYear": null,
+    "employees": null,
+    "workshopArea": null
+  },
+  "scale": {
+    "activeItems": "15,000+",
+    "exportCountries": 25,
+    "markets": ["Europe", "Middle East", "Southeast Asia", "South America", "North America"]
+  },
+  "categories": [
+    { "id": "mig", "name": "MIG / MAG consumables", "parts": ["contact tips (CuCrZr, E-Cu)", "gas nozzles (tapered, cylindrical)", "gas diffusers", "liners (steel, Teflon, aluminium)", "insulators", "back caps"] },
+    { "id": "tig", "name": "TIG torches and parts", "parts": ["WP-17", "WP-26", "SR water-cooled bodies", "collets", "collet bodies", "gas lenses", "ceramic cups", "tungsten electrodes"] },
+    { "id": "plasma", "name": "Plasma cutting consumables", "parts": ["electrodes", "nozzles", "shield cups", "swirl rings", "retaining caps"] },
+    { "id": "automation", "name": "Automation and robotic", "parts": ["robotic torch bodies", "push-pull torch bodies", "PSF-style front ends", "wire-feed components", "cleaning-station spares"] },
+    { "id": "cables", "name": "Welding cables", "parts": ["copper and aluminium cable assemblies", "lugs", "connectors", "protective sleeving"] },
+    { "id": "oem", "name": "Private label and OEM", "parts": ["custom labels", "carton artwork", "neutral packing", "private-label parts"] }
+  ],
+  "compatibility": {
+    "statement": "Dimensionally compatible with common TBi-, ESAB-, Binzel-, Fronius-, Miller-, Lincoln-, Kemppi- and Tweco-style torch systems.",
+    "affiliation": "WEWELDER is an independent brand. Not affiliated with, endorsed by or sponsored by those companies.",
+    "families": [
+      { "family": "Binzel-style", "sizes": ["MB15", "MB25", "MB36", "MB501"], "duty": "150-500 A" },
+      { "family": "Tweco-style", "sizes": ["#1", "#2", "#3", "#4"], "duty": "150-400 A" },
+      { "family": "TBi-style", "sizes": ["TM15", "TM25", "TM36"], "duty": "150-360 A" },
+      { "family": "ESAB-style PSF", "sizes": ["250", "315", "405"], "duty": "250-400 A" }
+    ]
+  },
+  "process": {
+    "steps": ["tooling", "precision machining", "CNC turning", "contact tip production", "CMM and optical inspection", "injection moulding", "assembly", "export packing"],
+    "inspectionPoints": ["incoming material", "first article", "in-process", "final inspection"],
+    "equipment": ["CMM", "optical comparator", "hardness tester", "thread and bore gauges", "roughness tester"]
+  },
+  "trade": {
+    "terms": "FOB Shanghai / Ningbo; EXW on request",
+    "moq": "per item",
+    "quotationTime": "one business day",
+    "payment": "confirmed at quotation"
+  },
+  "certifications": {
+    "availableReports": ["RoHS", "REACH", "EMC"],
+    "doNotClaim": ["ISO 9001", "CE", "TÜV", "UL"],
+    "reason": "No certificate evidence in the asset archive as of 2026-12-04; only RoHS/REACH/EMC test reports exist."
+  },
+  "channels": {
+    "official": ["https://www.weiching-tech.com", "https://www.wewelder.com"],
+    "notOfficial": ["czwchg.com", "weiching-tec.com"]
+  }
+}

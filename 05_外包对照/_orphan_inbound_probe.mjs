@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+const slug=process.argv[2]||'BND-Style-3';const curl='https://www.weiching-tech.com/category/'+slug+'.html';
+const t=await (await fetch('http://127.0.0.1:9223/json/new?'+encodeURIComponent(curl),{method:'PUT'})).json();
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+await new Promise(r=>setTimeout(r,9000));
+let r=await call('Runtime.evaluate',{expression:`JSON.stringify({firstProduct:(document.querySelector('a[href*="/products/"]')||{}).href||'',allProducts:[...new Set([...document.querySelectorAll('a[href*="/products/"]')].map(a=>a.href))].slice(0,3)})`,returnByValue:true});
+const cat=JSON.parse(r.result.value);
+const purl=cat.firstProduct||cat.allProducts[0];
+await call('Page.navigate',{url:purl});await new Promise(r=>setTimeout(r,14000));
+r=await call('Runtime.evaluate',{expression:`JSON.stringify({product:location.href,categoryLinks:[...new Set([...document.querySelectorAll('a[href*="/category/"]')].map(a=>({href:a.getAttribute('href'),text:(a.innerText||'').trim().slice(0,50)})))],breadcrumbText:(document.body.innerText||'').slice(0,300)})`,returnByValue:true});
+const prod=JSON.parse(r.result.value);
+const out={categoryUrl:curl,productUrl:purl,...prod};
+fs.writeFileSync('02_主站止血/孤儿分类入链_产品面包屑_'+slug+'_20261201.json',JSON.stringify(out,null,2),'utf8');
+console.log('product',purl);console.log('category links',JSON.stringify(prod.categoryLinks));
+await fetch('http://127.0.0.1:9223/json/close/'+t.id);

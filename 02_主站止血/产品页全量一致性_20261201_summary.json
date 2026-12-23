@@ -1,0 +1,12 @@
+{
+  "total": 3571,
+  "ok": 3514,
+  "bad": 22,
+  "h1_0": 0,
+  "h1_multi": 0,
+  "title_gt60": 29,
+  "brandMismatch": 6,
+  "numMismatch": 46,
+  "errors": 35,
+  "seconds": "405"
+}

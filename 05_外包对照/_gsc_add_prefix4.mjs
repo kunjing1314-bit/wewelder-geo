@@ -1,0 +1,21 @@
+﻿const pages=await (await fetch('http://127.0.0.1:9222/json')).json();
+const t=pages.find(x=>x.type==='page'&&x.url.includes('search.google.com/search-console'));
+if(!t){console.log('NO_TAB');process.exit(1)}
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+const ev=async expr=>{const r=await call('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+await ev(`(()=>{const el=[...document.querySelectorAll('a,button,span,div')].find(e=>e.innerText&&e.innerText.trim()==='添加网站');if(el)el.click();return 'ok'})()`);
+await new Promise(r=>setTimeout(r,1500));
+await ev(`(()=>{const el=[...document.querySelectorAll('div,span')].find(e=>e.innerText&&e.innerText.trim().startsWith('网址前缀'));if(el)el.click();return 'ok'})()`);
+await new Promise(r=>setTimeout(r,800));
+const focused=await ev(`(()=>{const i=document.querySelector('input[aria-label="https://www.example.com"]');if(!i)return 'no';i.focus();return i.value})()`);
+await call('Input.dispatchKeyEvent',{type:'keyDown',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2});
+await call('Input.dispatchKeyEvent',{type:'keyUp',key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2});
+await call('Input.insertText',{text:'https://geo.wewelder.com/'});
+await new Promise(r=>setTimeout(r,500));
+const state=await ev(`(()=>{const i=document.querySelector('input[aria-label="https://www.example.com"]');return i?{value:i.value,invalid:i.getAttribute('aria-invalid')}:'no'})()`);
+const clicked=await ev(`(()=>{const bs=[...document.querySelectorAll('button,div[role=button]')].filter(b=>b.offsetParent!==null&&b.innerText.trim()==='继续'&&!b.disabled);const b=bs.sort((a,b)=>b.getBoundingClientRect().x-a.getBoundingClientRect().x)[0];if(!b)return 'nobtn';b.click();return 'ok'})()`);
+await new Promise(r=>setTimeout(r,6000));
+console.log(JSON.stringify({focused,state,clicked,url:await ev('location.href'),title:await ev('document.title'),body:(await ev('document.body.innerText')).slice(0,3000)},null,2));
+ws.close();

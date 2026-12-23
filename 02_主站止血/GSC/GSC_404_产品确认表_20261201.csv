@@ -1,0 +1,32 @@
+类型,旧URL,当前跳转目标,候选页面,候选标题,匹配档,产品回答(同款/替代/下架),建议动作,备注
+数字ID,https://www.weiching-tech.com/products/2808515.html,/products/APEX-TIG-Ceramic-Cup-Size-12.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2807722.html,/products/T2-T3W-T4W-Collet-Body-24mm.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803973.html,/products/M350-M580W-08mm-Contact-Tips.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803937.html,/products/APEX-TIG-Ceramic-Cup-Size-10.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803403.html,/products/T2-T3W-T4W-Collet-Body-16mm.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2808507.html,/products/T2-T3W-T4W-Gas-Lens-Collet-Body-24mm.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2808514.html,/products/APEX-TIG-Ceramic-Cup-Size-19.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803933.html,/products/T2-T3W-T4W-Collet-Body-32mm.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803971.html,/products/M350-M580W-16mm-Aluminium-Contact-Tips.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803934.html,/products/T2-T3W-T4W-Gas-Lens-Collet-Body-10mm.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2808513.html,/products/APEX-TIG-Ceramic-Cup-Size-14.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2808506.html,/products/T2-T3W-T4W-Gas-Lens-Collet-Body-32mm.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2805871.html,/products/M350-M580W-12mm-Contact-Tips.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803935.html,/products/T2-T3W-T4W-Gas-Lens-Collet-Body-16mm.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803972.html,/products/M350-M580W-09mm-Contact-Tips.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2804870.html,/products/M350-M580W-10mm-Contact-Tips.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2803970.html,/products/M350-M580W-12mm-Aluminium-Contact-Tips.html,,,无目标,,恢复或410,-1/-2均不存在
+数字ID,https://www.weiching-tech.com/products/2742817.html,/products/Ball-Joint-501DFEBJ-for-Binzel-501D-Fume-Extraction.html,,,无目标,,恢复或410,-1/-2均不存在
+slug产品,https://www.weiching-tech.com/products/TBI-6G-MIG-MAG-Welding-Torch-TBI-Compatible.html,,https://www.weiching-tech.com/products/TBI-Style-MIG-Torch-TBI-6.html,TBI Style MIG Torch 500A Water Cooled,强匹配待确认,,301或410,6G与TBI-6是否同款
+slug产品,https://www.weiching-tech.com/products/EVO-240D-MIG-MAG-Welding-Torch-Binzel-Compatible.html,,https://www.weiching-tech.com/products/EVO-24-MIG-MAG-Welding-Torch-Binzel-Compatible.html,EVO 24 MIG/MAG Torch – Binzel Compatible,强匹配待确认,,301或410,240D与EVO 24是否同款
+slug产品,https://www.weiching-tech.com/products/Air-Cooled-Binzel-MB-Evo-36-MIG-Welding-Torch-0140528.html,,https://www.weiching-tech.com/products/EVO-36-MIG-MAG-Welding-Torch-Binzel-Compatible.html,EVO 36 MIG/MAG Torch - Binzel Compatible,强匹配待确认,,301或410,0140528与EVO 36是否同款
+slug产品,https://www.weiching-tech.com/products/Maxi350A-Air-Cooled-MIG-Welding-Torch.html,,https://www.weiching-tech.com/products/M25-New-Air-Cooled-MIG-Welding-Torch-Miller-Compatible-10ft.html,M25 Miller兼容焊枪,可能,,301或410,品牌型号均不同
+slug产品,https://www.weiching-tech.com/products/AL-2300-MIG-MAG-Welding-Torch-Fronius-Compatible.html,,https://www.weiching-tech.com/products/Fronius-Style-MIG-Torch-AL.html,Fronius Style MIG Torch AL 300A OEM,可能,,301或410,2300与AL 300A规格不同
+slug产品,https://www.weiching-tech.com/products/MTG-400i-MIG-MAG-Welding-Torch-Fronius-Compatible.html,,https://www.weiching-tech.com/products/Fronius-Style-MIG-Torch-MTG.html,Fronius Style MTG 320A MIG Torch OEM,可能,,301或410,400i与320A规格不同
+slug产品,https://www.weiching-tech.com/products/MTG-550i-MIG-MAG-Welding-Torch-Fronius-Compatible.html,,https://www.weiching-tech.com/products/Fronius-Style-MIG-Torch-MTG.html,Fronius Style MTG 320A MIG Torch OEM,可能,,301或410,550i与320A规格不同
+slug产品,https://www.weiching-tech.com/products/PSF-410W-MIG-MAG-Welding-Torch-ESAB-Compatible.html,,https://www.weiching-tech.com/products/ESAB-Style-MIG-Torch-PSF.html,ESAB PSF 411W Compatible MIG Torch 410A,可能,,301或410,410W与411W是否同款
+slug产品,https://www.weiching-tech.com/products/Front-Handle-501DFEFH-for-Binzel-501D-Fume-Extraction.html,,,无匹配,,,恢复或410,无Binzel 501D对应页
+slug产品,https://www.weiching-tech.com/products/ESAB-Style-MIG-Torch-PSF-515.html,,,无匹配,,,恢复或410,sitemap只有PSF 411W
+slug产品,https://www.weiching-tech.com/products/Nozzle-1-2coarse-thread-fixednozzle-used-with-34CT-insulator-CN24CT-50F-for-Tweco-TW400.html,,,无匹配,,,恢复或410,仅找到insulator非喷嘴
+slug产品,https://www.weiching-tech.com/products/Wp18-Water-Cooled-TIG-Welding-Torch-for-TIG-Weld.html,,,无匹配,,,恢复或410,仅有CCT5W/T3W/T4W
+slug产品,https://www.weiching-tech.com/products/Quick-Couplings-501DAPQC-for-Binzel-501D-Fume-Extraction.html,,,无匹配,,,恢复或410,只有cable support

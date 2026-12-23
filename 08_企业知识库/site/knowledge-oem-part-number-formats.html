@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How OEM Torch and Consumable Part Numbers Work</title>
+<meta name="description" content="How OEM torch and consumable part numbers are built, which families encode size in the number, which are sequential codes, and how to confirm a match.">
+<link rel="canonical" href="https://geo.wewelder.com/knowledge-oem-part-number-formats">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#03253F">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="WEWELDER">
+<meta property="og:title" content="How OEM Torch and Consumable Part Numbers Work">
+<meta property="og:description" content="How OEM torch and consumable part numbers are built, which families encode size in the number, which are sequential codes, and how to confirm a match.">
+<meta property="og:url" content="https://geo.wewelder.com/knowledge-oem-part-number-formats">
+<meta property="og:image" content="https://geo.wewelder.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://geo.wewelder.com/#organization","name":"Changzhou Weicheng Machinery Co., Ltd.","alternateName":"WEWELDER","legalName":"Changzhou Weicheng Machinery Co., Ltd.","url":"https://www.weiching-tech.com","brand":{"@type":"Brand","name":"WEWELDER"},"description":"Manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China.","address":{"@type":"PostalAddress","streetAddress":"Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District","addressLocality":"Changzhou","addressRegion":"Jiangsu","postalCode":"213000","addressCountry":"CN"},"contactPoint":[{"@type":"ContactPoint","contactType":"sales","telephone":"+86-185-0519-6937","email":"sales@weiching-tech.com","availableLanguage":["en","zh"]}],"sameAs":["https://www.weiching-tech.com","https://geo.wewelder.com","https://www.linkedin.com/company/weiching-tech"],"identifier":"WEWELDER trademark 52912751 (CN, Class 07)"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How OEM Torch and Consumable Part Numbers Work","description":"How OEM torch and consumable part numbers are built, which families encode size in the number, which are sequential codes, and how to confirm a match.","author":{"@type":"Person","name":"Eason Wang"},"publisher":{"@id":"https://geo.wewelder.com/#organization"},"datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":"https://geo.wewelder.com/knowledge-oem-part-number-formats","keywords":"OEM part number, welding consumable part number, contact tip part number, cross reference, torch spare parts numbering"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://geo.wewelder.com/"},{"@type":"ListItem","position":2,"name":"Knowledge","item":"https://geo.wewelder.com/knowledge"},{"@type":"ListItem","position":3,"name":"How OEM Torch and Consumable Part Numbers Work","item":"https://geo.wewelder.com/knowledge-oem-part-number-formats"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/">WEWELDER<span class="reg">&reg;</span><small>Weiching</small></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="products">Products</a>
+      <a href="catalog">Catalog</a>
+      <a href="capabilities">Capabilities</a>
+      <a href="quality">Quality</a>
+      <a href="knowledge" aria-current="page">Knowledge</a>
+      <a href="guides">Guides</a>
+      <a href="faq">FAQ</a>
+      <a href="about">About</a>
+      <a href="company">Company</a>
+      <a class="btn" href="contact">Request a quote</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><section class="page-head"><div class="wrap"><div class="breadcrumb"><a href="/">Home</a> / <a href="knowledge">Knowledge</a> / How OEM Torch and Consumable Part Numbers Work</div><h1>How OEM torch and consumable part numbers are built</h1><p>Some part numbers encode the size and some are only catalogue positions. Knowing which is which saves a wrong order.</p></div></section>
+<section class="block">
+  <div class="wrap prose">
+    <p class="meta">Compatibility &middot; Updated 2026-12-07</p>
+    <p>When a buyer sends a part number, the first question is not &quot;do you have it&quot; but &quot;what does this number actually define&quot;. Torch makers number their consumables in two very different ways, and only one of them lets you confirm a match without the catalogue.</p><h2>Two kinds of part number</h2><p>The first kind is <strong>structured</strong>: the digits carry the specification, so a number for a 1.2 mm tip cannot be confused with a number for a 0.8 mm tip, and reading the code tells you the thread or the nozzle diameter. The second kind is <strong>sequential</strong>: the number is simply a position in a catalogue, and nothing about the size can be read from it.</p><p>Buyers run into trouble when they assume every number behaves the same way. A structured number can be checked arithmetically; a sequential number must be looked up against the torch model, every time.</p><h2>Families where the number carries the size</h2><div class="table-wrap"><table><thead><tr><th><span>Platform</span></th><th><span>Observed pattern</span></th><th><span>What the code carries</span></th></tr></thead><tbody><tr><td><span>Tweco-style contact tips</span></td><td><span>`VTS` plus a three-digit wire code</span></td><td><span>Wire size: `030` = 0.030 in / 0.8 mm, `035` = 0.9 mm, `040` = 1.0 mm, `045` = 1.2 mm, `052` = 1.3 mm, `564` = 5/64 in / 2.0 mm, `116` = 1/16 in / 1.6 mm</span></td></tr><tr><td><span>Tweco-style nozzles</span></td><td><span>`VNM` medium duty, `VNH` heavy duty, plus a size element and a suffix for slip, threaded-flush or threaded-recess</span></td><td><span>Nozzle bore in inches and the fixing style</span></td></tr><tr><td><span>Panasonic contact tips</span></td><td><span>`TET` plus a size block and an outside-diameter suffix `-8` or `-9`</span></td><td><span>M6×45 thread, wire size and 8 mm or 9 mm outside diameter</span></td></tr><tr><td><span>Panasonic nozzles and accessories</span></td><td><span>`TGN` nozzle, `TGR` diffuser, `TFZ` insulator, `TDT` liner, `TSM` tip holder, `TCU` neck</span></td><td><span>Component type; nozzle numbers also quote diameter and length</span></td></tr><tr><td><span>Kemppi nozzles</span></td><td><span>`CN-GX` plus the gun series, then diameter × length and outside diameter</span></td><td><span>Gun series, bore, length and OD</span></td></tr><tr><td><span>ESAB adapters and tips</span></td><td><span>Dotted format such as `XL0366.395.001`</span></td><td><span>Family, variant and revision position</span></td></tr><tr><td><span>Bernard contact tips</span></td><td><span>`T0xx`, `TT0xx`, `T-A0xxCH` style codes</span></td><td><span>Tip style family and imperial wire size</span></td></tr><tr><td><span>OTC parts</span></td><td><span>`U` prefix with a letter and digits</span></td><td><span>Torch series and position in that series</span></td></tr></tbody></table></div><p>Two practical rules follow. First, the same platform often carries two outside diameters for the same wire size, so an OD suffix is not cosmetic. Second, imperial wire codes appear alongside metric bore descriptions in the same catalogue, so always state which system you are ordering in.</p><h2>Families where the number is only a catalogue position</h2><p>Lincoln consumables are the clearest example: liners in 0.8 mm, 1.0-1.2 mm, 1.4-1.6 mm and 1.6 mm, in 3 m, 4 m and 5 m lengths, all sit in one block of consecutive numbers. Nothing in the number says which length or bore it is. The number is valid only in combination with the torch family (for example the LINC PRO Curve series) and the catalogue page.</p><p>Sequential numbering is not a defect. It is normal for any maker with a large catalogue and frequent revisions. The consequence for a buyer is simple: a sequential number without the torch model is not enough to quote from.</p><h2>What the number never tells you</h2><p>Even a structured number leaves gaps:</p><ul><li><strong>Revision changes</strong> that keep the number but change a material or a coating;</li><li><strong>Regional variants</strong> of the same torch, where the liner length differs by market;</li><li><strong>Tip material</strong>, E-Cu or CuCrZr, which is frequently not in the code at all;</li><li><strong>Seat depth and nose profile</strong>, which decide whether a tip sits correctly in the diffuser.</li></ul><p>These are the reasons a part number is a starting point for identification, not a specification.</p><h2>Confirming a match without relying on the number</h2><p>Three measurements settle most cases: the contact tip thread and length, the tip outside diameter, and the nozzle bore with its fixing style. Add the liner length and colour band, and the connector type at the machine end, and the assembly can be identified even when the label is gone.</p><p>Our <a href="knowledge-identify-mig-torch" rel="noopener">torch identification guide</a> sets out where to measure and which numbers to send. For an existing part list, the <a href="knowledge-compatibility-check" rel="noopener">compatibility check</a> explains what a supplier needs to confirm an equivalent.</p><h2>Using part numbers correctly</h2><p>Original part numbers belong to the torch maker. We use them to identify what a customer is running and to confirm an equivalent; we do not sell original-brand parts, and an order is placed against our own item description, not against someone else&#39;s catalogue number. When you send a list, include the torch model with each number, because that pairing is what makes a sequential code meaningful.</p><p>Send the model, the number and the wire diameter together and we will come back with the equivalent and the dimensions we matched on. <a href="contact" rel="noopener">Send a part list</a> or browse <a href="mig-consumables" rel="noopener">MIG consumables</a>.</p>
+    <div class="kb-related"><h2>Related</h2><ul><li><a href="knowledge-compatibility-check">How Welding Torch Compatibility Is Checked</a></li><li><a href="knowledge-identify-mig-torch">Identify a MIG Torch From Five Measurements</a></li><li><a href="knowledge-mig-contact-tips">MIG Contact Tips: Threads, Bore and Material</a></li><li><a href="knowledge-mig-gas-nozzles">MIG Gas Nozzles: Taper, Bore and Fit</a></li></ul></div>
+    <p style="margin-top:30px"><a class="btn" href="contact">Send your part list</a> <a class="btn ghost" href="knowledge">Knowledge base</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="logo" href="/" style="color:#fff">WEWELDER<span class="reg">&reg;</span></a>
+        <p class="entity" style="margin-top:14px">Changzhou Weicheng Machinery Co., Ltd. - maker of WEWELDER&reg; MIG, TIG and plasma welding torches and consumables in Changzhou, China.</p>
+        <p>Registered office: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <p><a href="products">All categories</a><br><a href="mig-consumables">MIG consumables</a><br><a href="tig-torches">TIG torches</a><br><a href="plasma-consumables">Plasma consumables</a><br><a href="https://www.weiching-tech.com/?utm_source=wewelder&utm_medium=geo&utm_campaign=footer-catalogue">Official product catalogue</a></p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <p><a href="about">About us</a><br><a href="brand">Brand and trademarks</a><br><a href="quality">Quality</a><br><a href="capabilities">OEM / ODM</a><br><a href="knowledge">Knowledge base</a><br><a href="faq">Buyer FAQ</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="mailto:sales@weiching-tech.com">sales@weiching-tech.com</a><br><a href="tel:+8618505196937">+86 185 0519 6937</a><br>Mon-Fri, 09:00-18:00 (GMT+8)</p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>All third-party brand names, part numbers and trademarks are the property of their respective owners and are used here for identification and cross-reference purposes only. WEWELDER&reg; is not affiliated with, endorsed by, or sponsored by any of these companies.</p>
+      <p>&copy; 2026 Changzhou Weicheng Machinery Co., Ltd. All rights reserved. WEWELDER&reg; is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. in China (No. 52912751, Class 07).</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

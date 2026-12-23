@@ -1,0 +1,13 @@
+﻿import fs from 'node:fs';
+const url='https://search.google.com/search-console?resource_id=sc-domain%3Ageo.wewelder.com';
+const t=await (await fetch('http://127.0.0.1:9222/json/new?'+encodeURIComponent(url),{method:'PUT'})).json();
+const ws=new WebSocket(t.webSocketDebuggerUrl);await new Promise((a,b)=>{ws.onopen=a;ws.onerror=b});
+let s=0;const p=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&p.has(m.id)){const q=p.get(m.id);p.delete(m.id);m.error?q.reject(m.error):q.resolve(m.result)}};
+const call=(method,params={})=>new Promise((a,b)=>{const id=++s;p.set(id,{resolve:a,reject:b});ws.send(JSON.stringify({id,method,params}))});
+const ev=async expr=>{const r=await call('Runtime.evaluate',{expression:expr,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+await new Promise(r=>setTimeout(r,7000));
+const clicked=await ev(`(()=>{const els=[...document.querySelectorAll('a,button,span,div')];const el=els.find(e=>e.innerText&&e.innerText.trim()==='验证您的所有权');if(!el)return 'no';el.click();return el.tagName+':'+el.innerText})()`);
+await new Promise(r=>setTimeout(r,5000));
+const out={clicked,url:await ev('location.href'),title:await ev('document.title'),body:(await ev('document.body.innerText')).slice(0,4000),inputs:JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('input,textarea')].map(i=>({type:i.type,name:i.name,value:i.value,placeholder:i.placeholder})))`)),codes:JSON.parse(await ev(`JSON.stringify([...document.querySelectorAll('code,pre,.code,[class*=token]')].map(e=>e.innerText).filter(Boolean).slice(0,20))`))};
+fs.writeFileSync('02_主站止血/GSC/_verify_page.json',JSON.stringify(out,null,2),'utf8');
+console.log(JSON.stringify(out,null,2));

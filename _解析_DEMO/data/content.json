@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "guides": [
+    {
+      "title": "MIG Torch Consumables: Tips, Nozzles & Liners | WEWELDER",
+      "slug": "mig-torch-consumables",
+      "date": "2026-12-04",
+      "description": "How MIG contact tips, nozzles, liners and diffusers work together — and how to match them to Binzel-, Tweco-, Kemppi- and Fronius-style torches.",
+      "h1": "MIG Torch Consumables Explained: Contact Tips, Nozzles, Liners and Diffusers",
+      "lead": "Learn how contact tips, nozzles, liners, diffusers and insulators work together, how to match them to your torch and when to replace them.",
+      "body": "A MIG torch is a wear item. The machine may last for years, but the parts at the hot end decide whether the arc stays stable through a shift. Buying the wrong tip or liner can cause porosity, spatter, wire jams and downtime.\n\n## 1. The five consumables in a MIG torch\nA standard MIG torch has five main wear parts:\n\n1. **Contact tip** — guides the wire and transfers current to it.\n2. **Nozzle** — directs shielding gas around the weld pool.\n3. **Liner** — guides the wire from the feeder to the torch.\n4. **Diffuser** — distributes gas and supports the tip and nozzle.\n5. **Insulator** — isolates the nozzle from the torch body.\n\nEach part has a different wear pattern. Replacing all five on a calendar is wasteful; replacing none until the weld fails is worse.\n\n## 2. Contact tips: size, material and replacement\nThe contact tip must match the wire diameter, torch interface and working current. A 1.0 mm tip is intended for 1.0 mm wire; an oversized bore can cause inconsistent electrical contact, while an undersized bore increases friction and the risk of jams.\n\n| Material | Conductivity | Wear resistance | Typical use |\n|---|---|---|---|\n| E-Cu | High | Moderate | Light or intermittent work |\n| CuCrZr | High | Higher at elevated temperature | Production and higher duty cycle |\n\nReplace a tip when wire feed becomes erratic, the arc wanders, spatter increases, or the bore is visibly oval or enlarged. There is no universal interval: current, wire quality, duty cycle and setup all affect service life.\n\n## 3. Nozzles: access and gas coverage\nA tapered nozzle improves access in corners and narrow joints. A cylindrical nozzle can provide wider gas coverage and better visibility in some positions. The best choice depends on joint access and the torch front end.\n\nCheck the nozzle when porosity appears, spatter bridges the bore, or gas coverage cannot be restored by cleaning. Inspect the insulator whenever the nozzle is removed.\n\n## 4. Liners: material, diameter and length\nThe liner carries wire from the feeder to the torch. Steel liners are commonly used for carbon steel and stainless wire. Teflon liners reduce friction for aluminium and softer wires; aluminium liners are another option in some setups.\n\nMatch the liner to:\n\n- wire type and diameter;\n- torch length and connection;\n- the bends in the working setup;\n- the original part number where available.\n\nA liner that is too short can pull at the torch; excess length can kink. Replace it when feeding remains inconsistent after the contact tip and feed rolls have been checked. See our [MIG consumables category](mig-consumables.html) for the main product families.\n\n## 5. Diffusers and insulators\nThe diffuser distributes gas and holds the tip and nozzle in their intended positions. The insulator separates the nozzle from the torch body.\n\nInspect these parts whenever you change a tip or nozzle. Replace cracked, burned, loose or otherwise damaged components. A loose front end can disturb both electrical contact and gas coverage.\n\n## 6. What Binzel-style and Tweco-style mean\nAftermarket consumables described as Binzel-style, Tweco-style, Kemppi-style or Fronius-style are designed to fit the corresponding torch family. They are not original-brand parts unless explicitly stated.\n\nWhen ordering, provide:\n\n1. the torch model or family;\n2. the part number being replaced;\n3. wire material and diameter;\n4. current range and torch length for liners;\n5. a photo or drawing if the interface is unclear.\n\nWEWELDER is an independent brand. Third-party names and part numbers are used only for identification and cross-reference.\n\n## 7. Replacement inspection: a practical starting point\nThe intervals below are inspection prompts, not a warranty or a fixed replacement schedule.\n\n| Part | Light repair | Production |\n|---|---|---|\n| Contact tip | Inspect regularly | Inspect each shift |\n| Nozzle | Clean as required | Inspect frequently for spatter |\n| Liner | Inspect when feeding changes | Inspect after repeated feeding issues |\n| Diffuser | Inspect during front-end service | Inspect during front-end service |\n| Insulator | Inspect when the nozzle is removed | Inspect when the nozzle is removed |\n\nHigh current, poor wire quality, contamination and difficult torch routing can shorten service life.\n\n## 8. Troubleshooting four common failures\n**Porosity:** check gas flow, nozzle condition, diffuser seating and draughts.\n\n**Spatter build-up:** check welding parameters and gas, then clean or replace a damaged nozzle.\n\n**Wire jam:** check liner length and condition, feed rolls and contact-tip size.\n\n**Unstable arc:** check contact-tip wear, work return connection and wire feed.\n\n## 9. How to order the right part\nIdentify the torch family, note the old part number, confirm wire diameter and current, and specify torch length for liners. If you are unsure, send a photo and the torch model so the interface can be checked before quotation.\n\nWEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd., a welding torch and consumables manufacturer based in Changzhou, China. [Send your part number and torch model](contact.html) for a compatibility check.",
+      "faqs": [
+        {
+          "q": "How often should I replace a MIG contact tip?",
+          "a": "Replace on condition: erratic wire feed, increasing spatter, an unstable arc or a visibly enlarged or oval bore. In production, keep spares and inspect the tip regularly."
+        },
+        {
+          "q": "Can I use a contact tip from another brand?",
+          "a": "Only when the thread, length and bore match the torch. A style reference identifies an interface family, not original-brand manufacture or automatic compatibility."
+        },
+        {
+          "q": "What happens if the contact tip is too large?",
+          "a": "An oversized bore can allow inconsistent electrical contact between the tip and wire, contributing to arc instability and spatter. Match the nominal tip size to the wire."
+        },
+        {
+          "q": "How long should a MIG torch liner be?",
+          "a": "Match the liner to the torch length and connection. A short liner can pull at the torch, while excess length can kink and increase feeding resistance."
+        },
+        {
+          "q": "Why does my nozzle turn black?",
+          "a": "Heat and spatter commonly cause discolouration. Clean the nozzle and replace it if the bore is damaged or gas coverage cannot be restored."
+        },
+        {
+          "q": "How do I confirm compatibility?",
+          "a": "Send the torch model, old part number, wire material and diameter. A photo or dimensioned drawing helps confirm the interface before quotation."
+        }
+      ],
+      "related": "mig-consumables.html",
+      "author": "Eason Wang",
+      "cta": "Send your part number",
+      "source": "03_持续运营/初稿_MIG耗材指南_20261201.md；官网 FAQ 02.03、02.04、03.01–03.03"
+    },
+    {
+      "title": "MIG Torch Selection: Current, Cooling & Cable | WEWELDER",
+      "slug": "mig-torch-selection",
+      "date": "2026-12-04",
+      "description": "Choose a MIG/MAG torch by current, duty cycle, cooling, cable length, connection and wear parts. Prepare the details for a precise compatibility review.",
+      "h1": "How to Choose a MIG/MAG Torch: Current, Cooling, Cable and Connection",
+      "lead": "Specify the complete torch system for your actual workload, including cooling, cable routing, power-source connection and the wear-part package.",
+      "body": "A MIG/MAG torch should be selected as part of a complete welding system. A familiar connector or a similar appearance does not establish suitability for the working current, duty cycle, cable routing or wear parts.\n\nStart with the job, then confirm the interface. This approach makes the quotation and sample review more precise.\n\n## 1. Start with the process and application\nRecord the process, base material, wire diameter, shielding gas and typical working pattern. State whether the job is intermittent repair, repeated fabrication or sustained production.\n\nThese details affect heat load, torch access and consumable selection. They are more useful than a broad request for a heavy-duty torch.\n\n## 2. Use actual current and duty cycle\nStart with the current you normally use and the time the torch runs within the working cycle. A brief peak current does not describe the sustained load.\n\nConfirm the torch rating against its specification and the power-source operating limits. The complete system is only as suitable as its actual working point and cooling arrangement.\n\n## 3. Compare air-cooled and water-cooled torches\n| Consideration | Air-cooled torch | Water-cooled torch |\n|---|---|---|\n| System | Simpler installation | Requires cooling equipment |\n| Maintenance | Fewer supporting components | Cooler, hoses and coolant need attention |\n| Access and routing | Often simpler for light work | Depends on hose and cable routing |\n| Selection basis | Actual heat load and duty | Actual heat load and duty |\n\nDo not choose cooling from current alone. Torch access, cable routing, maintenance preference and the complete duty cycle all matter.\n\n## 4. Specify cable, connection and routing\nProvide cable length, power-source-end connection, plug or connector reference and any routing constraints. Photos of both ends help separate visible geometry from details that still need confirmation.\n\nFor a custom request, include a marked drawing and the torch or OEM reference. If the installation has tight bends or limited space, describe them before the sample is approved.\n\n## 5. Confirm the wear-part package\nThe torch and its consumables should be reviewed together. Identify the contact tip, nozzle, liner and diffuser system, including dimensions and original references where available.\n\nOur [MIG torch consumables guide](guide-mig-torch-consumables.html) explains how these parts affect feeding, electrical contact and gas coverage. A torch quotation that ignores the wear-part interface can create avoidable purchasing work later.\n\n## 6. Which features can be reviewed for customization\nCable assembly, connection interface, handle configuration, cooling arrangement, wear-part package and identification labels can be evaluated against the application.\n\nFeasibility depends on the complete system and order requirements. Record the approved configuration in the technical confirmation rather than assuming that every option is interchangeable.\n\n## 7. Prepare the RFQ inputs\n| Input | What to provide |\n|---|---|\n| Application | Process, base material, wire and workload |\n| Working point | Current, duty cycle and cooling method |\n| Identification | Torch or OEM reference and label photos |\n| Mechanical details | Cable length, connections and routing constraints |\n| Purchasing | Quantity, destination and required arrival date |\n\nPDF is useful for marked dimensions and notes. STEP or IGES can support three-dimensional geometry. Add photographs of the complete assembly, connection ends and labels.\n\n## 8. Approve the sample and control changes\nCheck identification, critical dimensions and assembly fit first. Then test under representative settings and duty conditions, recording wire, gas, current, cooling and observed wear.\n\nAfter approval, reference the sample and drawing revision in the next order. Identify every change to dimensions, materials, connectors or packaging before production.\n\n## 9. A practical final check\nBefore requesting a quotation, make sure the model, working point, connections, wear parts, quantity and destination are all covered. Unknown dimensions can be reviewed, but unknown application conditions should not be hidden behind a generic torch name.\n\nWEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd., a welding torch and consumables manufacturer based in Changzhou, China. [Send your torch reference and application](contact.html) for a configuration review.",
+      "faqs": [
+        {
+          "q": "How do I choose a MIG/MAG torch current rating?",
+          "a": "Start with actual welding current, duty cycle, wire diameter, shielding gas and working pattern. Select cooling and capacity for the sustained load, then confirm the final rating against the torch specification and power-source limits."
+        },
+        {
+          "q": "When should I compare air-cooled and water-cooled torches?",
+          "a": "Compare them when heat load, access, cable routing and maintenance affect the job. Air cooling simplifies the system; water cooling adds equipment and maintenance. The complete duty cycle matters more than current alone."
+        },
+        {
+          "q": "What should a custom torch RFQ include?",
+          "a": "Include process, current, duty cycle, cooling, cable length, power-source connection, torch or OEM reference, quantity and destination. Photos of both ends and a marked drawing improve the review."
+        },
+        {
+          "q": "Which torch features can be customized?",
+          "a": "Cable assembly, connection interface, handle configuration, cooling, wear-part package and labels can be reviewed. Feasibility depends on the complete system and must be recorded in the technical confirmation."
+        },
+        {
+          "q": "Why should the wear-part package be confirmed with the torch?",
+          "a": "Contact tips, nozzles, liners and diffusers determine the service interface and affect feeding, electrical contact and gas coverage. Confirming them with the torch reduces later compatibility work."
+        },
+        {
+          "q": "How should I evaluate a torch sample?",
+          "a": "Check identification, dimensions and fit, then test under representative current, duty cycle, wire, gas and cooling. Record the results and reference the approved sample and revision in later orders."
+        }
+      ],
+      "related": "mig-consumables.html",
+      "author": "Eason Wang",
+      "cta": "Request a torch review",
+      "source": "官网 FAQ 01.02、01.05、02.01、02.02、05.02（weiching-tech.com/support.html）"
+    },
+    {
+      "title": "Welding Consumable Compatibility Guide | WEWELDER",
+      "slug": "welding-consumable-compatibility",
+      "date": "2026-12-04",
+      "description": "Match MIG, TIG and plasma consumables by torch model, OEM reference, dimensions and operating conditions. Avoid guesswork based on similar appearance.",
+      "h1": "How to Match Welding and Cutting Consumables to Your Torch",
+      "lead": "Use model, interface, dimensions and application details to match MIG, TIG and plasma consumables instead of relying on appearance alone.",
+      "body": "A similar appearance does not prove compatibility. Thread engagement, seating position, internal passages, material and operating conditions can differ even when two parts look alike.\n\nA reliable review starts with the complete system: torch, reference part, application and the dimensions that define the interface.\n\n## 1. Prepare the identification checklist\nBefore requesting a replacement, collect:\n\n1. torch and related equipment model;\n2. OEM or original part reference;\n3. clear photographs of the complete part and connection ends;\n4. process, base material and workload;\n5. current, duty cycle and cooling where relevant;\n6. critical dimensions and quantity.\n\nUnknown dimensions can be reviewed later. Clear identification of what is known gives the review a useful starting point.\n\n## 2. Identify a MIG contact tip\nProvide the torch model or OEM reference, wire diameter, tip thread, overall length and a clear side-profile photograph.\n\nWire diameter alone is not enough. Similar tips can differ in thread engagement and seating position, changing how the front end fits and performs. Our [MIG consumables guide](guide-mig-torch-consumables.html) explains the role of the tip within the complete front end.\n\n## 3. Select the correct MIG liner\nIdentify wire type and diameter, liner length, torch model and both end fittings. Check whether the application uses a replaceable liner and how it is retained.\n\nIf you measure the removed liner, first note its installed routing and end positions. Incorrect sizing, tight bends, debris, poor feeding and inaccurate trimming can all increase friction or blockage.\n\n## 4. Match TIG front-end consumables\nRecord the torch model, collet and collet-body sizes, back-cap style, ceramic cup size and tungsten diameter.\n\nGas-lens and standard arrangements should not be treated as interchangeable without checking the complete front-end assembly. Review the collet, body, cup and back cap together rather than matching only the outside diameter. See our [TIG torch page](tig-torches.html) for the main product family.\n\n## 5. Match plasma consumables to the cutting system\nElectrodes, nozzles, swirl components and shields are designed around a specific torch and operating range.\n\nProvide the power-source and torch model, OEM references and cutting current. Avoid mixing parts from different systems merely because their outside appearance is similar. Our [plasma consumables page](plasma-consumables.html) explains the main wear-part groups.\n\n## 6. Understand brand-style references\nThird-party brand and model references identify compatibility and help buyers locate a required style. Unless explicitly stated otherwise, they do not indicate manufacture, endorsement or supply by the referenced brand owner.\n\nWEWELDER is an independent brand. A style reference should narrow the search, not replace a dimensional and application review.\n\n## 7. Use drawings and photographs effectively\nA dimensioned drawing helps review geometry, interfaces and tolerances. For compatibility, also provide the torch or equipment model, OEM reference and application; a drawing alone does not establish material, electrical or thermal requirements.\n\n| File or record | Useful purpose |\n|---|---|\n| PDF | Marked dimensions and notes |\n| STEP or IGES | Three-dimensional geometry |\n| Complete assembly photo | Overall identification |\n| Connection-end photos | Interface details |\n| Label photo | Model and reference confirmation |\n\nState the drawing revision or date so the review uses the intended version.\n\n## 8. Evaluate the sample before volume ordering\nCheck identification, critical dimensions and assembly fit first. Then test under representative settings and duty conditions, recording wire or electrode size, gas, current, cooling and observed wear.\n\nShare successful results and failures so the production specification reflects the approved sample. Reference the sample and drawing revision in later orders.\n\n## 9. What to do if a received part does not fit\nStop installation if forcing the part could damage the torch or related equipment. Send the order reference, product label, comparison photos, key dimensions and model information.\n\nDescribe exactly where the fit fails so the interface can be reviewed before another replacement is selected. Verify product references, revisions, quantities, packaging and delivery details on the consolidated order confirmation.\n\nWEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd., a welding torch and consumables manufacturer based in Changzhou, China. [Send your reference photos and dimensions](contact.html) for a compatibility review.",
+      "faqs": [
+        {
+          "q": "Can you review a consumable from a drawing alone?",
+          "a": "A dimensioned drawing is a useful starting point for geometry and tolerances. Compatibility also requires the torch or equipment model, OEM reference and application because a drawing alone does not establish material, electrical or thermal requirements."
+        },
+        {
+          "q": "What information identifies a MIG contact tip?",
+          "a": "Provide the torch model or OEM reference, wire diameter, thread, overall length and a clear side-profile photograph. Similar tips can differ in thread engagement and seating position."
+        },
+        {
+          "q": "How do I select the correct MIG liner?",
+          "a": "Identify wire type and diameter, liner length, torch model and both end fittings. Note the installed routing and end positions before measuring the removed liner."
+        },
+        {
+          "q": "Which details matter when matching TIG consumables?",
+          "a": "Record torch model, collet and collet-body sizes, back-cap style, ceramic cup size and tungsten diameter. Check the complete front-end assembly before treating gas-lens and standard parts as interchangeable."
+        },
+        {
+          "q": "Do brand-style references mean the parts are original OEM products?",
+          "a": "No. They identify compatibility and product style. Unless explicitly stated otherwise, they do not indicate manufacture, endorsement or supply by the referenced brand owner."
+        },
+        {
+          "q": "What should I do if a received part does not fit?",
+          "a": "Stop installation if forcing could cause damage. Send the order reference, product label, comparison photos, dimensions and model details, and describe where the fit fails."
+        }
+      ],
+      "related": "products.html",
+      "author": "Eason Wang",
+      "cta": "Request a compatibility review",
+      "source": "官网 FAQ 01.01–01.04、02.03–02.06、04.02、04.04、04.05"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do I choose a MIG/MAG torch current rating?",
+      "answer": "Start with actual welding current, duty cycle, wire diameter, shielding gas and working pattern. Select cooling and capacity for the sustained load, then confirm the final rating against the torch specification and power-source operating limits.",
+      "source": "https://www.weiching-tech.com/support.html#selection"
+    },
+    {
+      "question": "When should I compare air-cooled and water-cooled torches?",
+      "answer": "Compare them when heat load, torch access, cable routing and maintenance preferences affect the job. Air cooling simplifies the system, while water cooling adds equipment and maintenance requirements. The complete duty cycle matters more than current alone.",
+      "source": "https://www.weiching-tech.com/support.html#selection"
+    },
+    {
+      "question": "What information identifies a MIG contact tip?",
+      "answer": "Provide the torch model or OEM reference, wire diameter, tip thread, overall length and a clear side-profile photograph. Similar tips can differ in thread engagement and seating position, so wire diameter alone is not enough.",
+      "source": "https://www.weiching-tech.com/support.html#selection"
+    },
+    {
+      "question": "How do I select the correct MIG liner?",
+      "answer": "Identify wire type and diameter, liner length, torch model and both end fittings. Check how the liner is retained, and note its installed routing and end positions before measuring the removed liner.",
+      "source": "https://www.weiching-tech.com/support.html#selection"
+    },
+    {
+      "question": "Which details matter when matching TIG consumables?",
+      "answer": "Record the torch model, collet and collet-body sizes, back-cap style, ceramic cup size and tungsten diameter. Gas-lens and standard arrangements should not be treated as interchangeable without checking the complete front-end assembly.",
+      "source": "https://www.weiching-tech.com/support.html#selection"
+    },
+    {
+      "question": "Can you identify a replacement from an OEM reference without a physical sample?",
+      "answer": "An OEM or equipment reference can narrow the search, especially with clear photos and key dimensions. A physical sample may still be needed when connector geometry, internal passages or wear-part interfaces cannot be verified reliably from documents.",
+      "source": "https://www.weiching-tech.com/support.html#engineering"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "generated": "2026-12-04",
+    "note": "Category and SKU scaffold for the GEO site. Prices and stock are confirmed per quotation; do not publish them. Original-brand part numbers are third-party property and are cross-referenced on request, not printed as WEWELDER codes."
+  },
+  "categories": [
+    {
+      "slug": "mig-consumables",
+      "name": "MIG / MAG consumables",
+      "intro": "Contact tips, gas nozzles, diffusers, liners, insulators and back caps for Binzel-, Tweco-, TBi- and ESAB-style torches.",
+      "products": [
+        { "name": "Contact tip, CuCrZr", "spec": "M6 / M8 thread; 0.6 / 0.8 / 1.0 / 1.2 / 1.6 mm bore", "use": "Production welding, high duty cycle" },
+        { "name": "Contact tip, E-Cu", "spec": "M6 / M8 thread; 0.6 / 0.8 / 1.0 / 1.2 mm bore", "use": "Light intermittent work" },
+        { "name": "Gas nozzle, tapered", "spec": "Copper or chrome-plated; 10-20 mm", "use": "Corner access, general fabrication" },
+        { "name": "Gas nozzle, cylindrical", "spec": "Copper or chrome-plated; 12-20 mm", "use": "Better gas coverage on flat joints" },
+        { "name": "Gas diffuser", "spec": "Brass / copper, standard and long", "use": "Shielding gas distribution" },
+        { "name": "Liner, steel", "spec": "3 / 4.5 / 5 m", "use": "Carbon steel wire" },
+        { "name": "Liner, Teflon", "spec": "3 / 4.5 / 5 m", "use": "Stainless and aluminium wire" },
+        { "name": "Insulator", "spec": "Fibre / ceramic / plastic, torch-specific", "use": "Electrical isolation of the nozzle" },
+        { "name": "Back cap", "spec": "Short / medium / long", "use": "Access to tip and diffuser" }
+      ]
+    },
+    {
+      "slug": "tig-torches",
+      "name": "TIG torches and parts",
+      "intro": "Air-cooled WP-17 and WP-26 bodies, water-cooled SR series, and the consumables that keep them running.",
+      "products": [
+        { "name": "WP-17 torch body", "spec": "Air-cooled, up to 150 A, 1.6-2.4 mm electrode", "use": "Light fabrication, repair" },
+        { "name": "WP-26 torch body", "spec": "Air-cooled, up to 200 A, 2.4-3.2 mm electrode", "use": "Longer runs on stainless and aluminium" },
+        { "name": "SR-26 torch body", "spec": "Water-cooled, up to 250 A", "use": "Continuous production" },
+        { "name": "Collet", "spec": "1.0 / 1.6 / 2.4 / 3.2 mm", "use": "Holds the tungsten electrode" },
+        { "name": "Collet body", "spec": "Standard and gas-lens", "use": "Electrode seating and gas path" },
+        { "name": "Gas lens", "spec": "#4-#8, gas-lens thread", "use": "Stable gas coverage on stainless and titanium" },
+        { "name": "Ceramic cup", "spec": "#4-#8, alumina or lava", "use": "Shielding gas cup" },
+        { "name": "Tungsten electrode", "spec": "Thoriated / ceriated / lanthanated, 1.6-3.2 mm", "use": "Arc emission" }
+      ]
+    },
+    {
+      "slug": "plasma-consumables",
+      "name": "Plasma cutting consumables",
+      "intro": "Electrodes, nozzles, shield cups and swirl rings for hand-held and machine plasma torches.",
+      "products": [
+        { "name": "Electrode", "spec": "Hafnium insert; 30-120 A classes", "use": "Arc emission" },
+        { "name": "Nozzle", "spec": "0.8-1.5 mm orifice", "use": "Arc constriction" },
+        { "name": "Shield cup", "spec": "Drag and non-drag", "use": "Nozzle protection and secondary gas" },
+        { "name": "Swirl ring", "spec": "Torch-specific", "use": "Plasma gas swirl" },
+        { "name": "Retaining cap", "spec": "Torch-specific", "use": "Holds the consumable stack" }
+      ]
+    },
+    {
+      "slug": "automation",
+      "name": "Automation and robotic",
+      "intro": "Robotic and push-pull torch bodies and front-end parts compatible with common PSF-style systems.",
+      "products": [
+        { "name": "Robotic torch body", "spec": "PSF-style front end", "use": "Automated welding cells" },
+        { "name": "Push-pull torch body", "spec": "Aluminium and steel wire", "use": "Long-reach wire feed" },
+        { "name": "Front end kit", "spec": "Nozzle, tip, diffuser, insulator", "use": "Fast changeover" },
+        { "name": "Cleaning-station spares", "spec": "Cutters, reamers, seals", "use": "Torch cleaning stations" }
+      ]
+    },
+    {
+      "slug": "cables",
+      "name": "Welding cables",
+      "intro": "Cable assemblies from 16 mm2 to 95 mm2 with lugs, connectors and protective sleeving.",
+      "products": [
+        { "name": "Welding cable assembly", "spec": "16 / 25 / 35 / 50 / 70 / 95 mm2", "use": "Power and work return" },
+        { "name": "Crimp lug", "spec": "Copper, matched to cable", "use": "Termination" },
+        { "name": "Quick connector", "spec": "Dinse-style and compatible", "use": "Machine connection" },
+        { "name": "Cable sleeving", "spec": "Rubber / neoprene", "use": "Abrasion protection" }
+      ]
+    },
+    {
+      "slug": "oem",
+      "name": "Private label and OEM",
+      "intro": "Your brand on the label, your packaging, our tooling and process control.",
+      "products": [
+        { "name": "Private-label consumables", "spec": "Your logo on part and packing", "use": "Distributor own-brand ranges" },
+        { "name": "Custom torch part", "spec": "Drawing, 3D model or sample", "use": "OEM equipment" },
+        { "name": "Neutral packing", "spec": "Unbranded cartons and labels", "use": "Resale" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "sample": 40,
+  "ok": 40,
+  "words": {
+    "min": 18,
+    "median": 27,
+    "max": 55
+  },
+  "short40": 38,
+  "short80": 40,
+  "duplicateSentences": [
+    {
+      "n": 30,
+      "text": "oem references are for compatibility identification only"
+    },
+    {
+      "n": 7,
+      "text": "manufactured to oemequivalent dimensions and tolerances with 100 inspection before shipment"
+    },
+    {
+      "n": 3,
+      "text": "suitable for bernard type migmag torches bnd series"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.weiching-tech.com/products/Tweco-Style-MIG-Torch-TW.html",
+      "title": "TW Spary Master V250 MIG Torch Tweco Style 10ft | WEWELDER",
+      "intro": "Product Introduction\n\nWewelder® TW Spary Master V250 MIG Torch (Tweco Compatible) 10ft\n\nTweco style connector\n250A CO₂\nAir cooled\n0.8~1.2mm Wire Sizes",
+      "words": 22,
+      "chars": 148,
+      "text": "Product Introduction Wewelder® TW Spary Master V250 MIG Torch (Tweco Compatible) 10ft Tweco style connector 250A CO₂ Air cooled 0.8~1.2mm Wire Sizes"
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/17-18-26-Series-TIG-Gas-Lens-Ceramic-Cups-Size-5.html",
+      "title": "17/18/26 Series TIG Gas Lens Ceramic Cups Size 5 | WEWELDER",
+      "intro": "Product Introduction\n17/18/26 Series TIG Gas Lens Ceramic Cups Size 5\n\nWEWELDER gas lens. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment.",
+      "words": 25,
+      "chars": 184,
+      "text": "Product Introduction 17/18/26 Series TIG Gas Lens Ceramic Cups Size 5 WEWELDER gas lens. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/M520W-Water-Cooled-MIG-Torch-5m-Suit-ENVY.html",
+      "title": "M520W Water-Cooled MIG Torch 5m Suit ENVY | WEWELDER",
+      "intro": "Product Introduction\nM520W Water-Cooled MIG Torch 5m Suit ENVY\n\nWEWELDER MIG welding torch. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment.",
+      "words": 24,
+      "chars": 186,
+      "text": "Product Introduction M520W Water-Cooled MIG Torch 5m Suit ENVY WEWELDER MIG welding torch. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/P80-Plasma-Consumables-1.html",
+      "title": "P80 Plasma Consumables | WEWELDER",
+      "intro": "Product Introduction\nModel: P80  |  OEM ref: P80 (consumable series)\nCompatible replacement part. OEM references for identification only.",
+      "words": 18,
+      "chars": 135,
+      "text": "Product Introduction Model: P80 | OEM ref: P80 (consumable series) Compatible replacement part. OEM references for identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Binzel-Style-MIG-Torch-A-1.html",
+      "title": "AT 155 MIG/MAG Torch Binzel Style | WEWELDER",
+      "intro": "Product Introduction\n\nWewelder® AT 155 MIG/MAG Torch (Binzel Compatible)\n\nEuro connector\n150A CO₂ / 130A Mixed Gas\nAir cooled\n0.6~1.0mm Wire Sizes",
+      "words": 22,
+      "chars": 144,
+      "text": "Product Introduction Wewelder® AT 155 MIG/MAG Torch (Binzel Compatible) Euro connector 150A CO₂ / 130A Mixed Gas Air cooled 0.6~1.0mm Wire Sizes"
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Thoriated-TIG-Tungsten-Electrode-10mm.html",
+      "title": "Thoriated TIG Tungsten Electrode 1.0mm | WEWELDER",
+      "intro": "Product Introduction\nThoriated TIG Tungsten Electrode 1.0mm\n\nWEWELDER tungsten electrode. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment.",
+      "words": 21,
+      "chars": 184,
+      "text": "Product Introduction Thoriated TIG Tungsten Electrode 1.0mm WEWELDER tungsten electrode. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Gas-Diffuser-Ceramic-TGR01001-for-Panasonic-P350A-P350A-Fume-Extraction.html",
+      "title": "Gas Diffuser Ceramic (TGR01001) for Panasonic P350A / P350A Fume Extraction | WEWELDER",
+      "intro": "Product Introduction\n\nCompatible replacement MIG/MAG torch for Panasonic P350A. 350 A CO2 / 300 A mixed gas · 60% duty cycle, air cooled · 0.8–1.2 mm wire. OEM references are for compatibility identification only.",
+      "words": 34,
+      "chars": 212,
+      "text": "Product Introduction Compatible replacement MIG/MAG torch for Panasonic P350A. 350 A CO2 / 300 A mixed gas · 60% duty cycle, air cooled · 0.8–1.2 mm wire. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/SB36-Binzel-Style-MIG-Torch-4m.html",
+      "title": "SB36 Binzel Style MIG Torch 4m | WEWELDER",
+      "intro": "Product Introduction\nSB36 Binzel Style MIG Torch 4m\n\nWEWELDER Binzel style MIG welding torch. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment.",
+      "words": 25,
+      "chars": 188,
+      "text": "Product Introduction SB36 Binzel Style MIG Torch 4m WEWELDER Binzel style MIG welding torch. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Tweco-Style-TWC5-16mm-Fixed-Gas-Nozzle.html",
+      "title": "Tweco Style TWC5 16mm Fixed Gas Nozzle | WEWELDER",
+      "intro": "Product Introduction\nTweco Style TWC5 16mm Fixed Gas Nozzle\n\nWEWELDER Tweco style gas nozzle. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment.",
+      "words": 25,
+      "chars": 188,
+      "text": "Product Introduction Tweco Style TWC5 16mm Fixed Gas Nozzle WEWELDER Tweco style gas nozzle. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/9-20-Series-TIG-Collet-Body-24mm.html",
+      "title": "9/20 Series TIG Collet Body 2.4mm | WEWELDER",
+      "intro": "Product Introduction\n9/20 Series TIG Collet Body 2.4mm\n\nWEWELDER collet body. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment.",
+      "words": 22,
+      "chars": 172,
+      "text": "Product Introduction 9/20 Series TIG Collet Body 2.4mm WEWELDER collet body. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Bernard-Style-10mm-Contact-Tips.html",
+      "title": "Bernard Style 1.0mm Contact Tips | WEWELDER",
+      "intro": "Product Introduction\nBernard Style 1.0mm Contact Tips\n\nWEWELDER Bernard style contact tip. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment.",
+      "words": 23,
+      "chars": 185,
+      "text": "Product Introduction Bernard Style 1.0mm Contact Tips WEWELDER Bernard style contact tip. Manufactured to OEM-equivalent dimensions and tolerances, with 100% inspection before shipment."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Handle-Expert-Mini-0700025900-for-ESAB-MXL-201-MXL-271-etc.html",
+      "title": "Handle Expert Mini (0700.025.900) for ESAB MXL 201 / MXL 271 etc. | WEWELDER",
+      "intro": "Product Introduction\nHandle Expert Mini. Part number: CN-0700.025.900; OEM reference: 0700.025.900. Suitable for ESAB type MIG/MAG torches: MXL 201, MXL 271, MXL 341, PSF250, PSF260. OEM references are for compatibility identification only.",
+      "words": 32,
+      "chars": 240,
+      "text": "Product Introduction Handle Expert Mini. Part number: CN-0700.025.900; OEM reference: 0700.025.900. Suitable for ESAB type MIG/MAG torches: MXL 201, MXL 271, MXL 341, PSF250, PSF260. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-Holder-M8-0914690-for-TBI-Pro-353-453.html",
+      "title": "Contact Tip Holder M8 (0914690) for TBI Pro 353/453 | WEWELDER",
+      "intro": "Product Introduction\nContact Tip Holder M8. Part number: CN-0914690; OEM reference: 0914690. Suitable for TBI type MIG/MAG torches: TBI Pro 353/453. OEM references are for compatibility identification only.",
+      "words": 28,
+      "chars": 206,
+      "text": "Product Introduction Contact Tip Holder M8. Part number: CN-0914690; OEM reference: 0914690. Suitable for TBI type MIG/MAG torches: TBI Pro 353/453. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-03008mm-000067-for-Miller-ML-10-ML-15-etc.html",
+      "title": "Contact Tip .030″ 0.8mm (000067) for Miller ML-10 / ML-15 etc. | WEWELDER",
+      "intro": "Product Introduction\nContact Tip .030″ 0.8mm. Part number: CN-000067; OEM reference: 000067. Suitable for Miller type MIG/MAG torches: ML-10, ML-15, ML-25, ML-25 New Air Cooled, ML-40. OEM references are for compatibility identification only.",
+      "words": 33,
+      "chars": 242,
+      "text": "Product Introduction Contact Tip .030″ 0.8mm. Part number: CN-000067; OEM reference: 000067. Suitable for Miller type MIG/MAG torches: ML-10, ML-15, ML-25, ML-25 New Air Cooled, ML-40. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M6x25x10mm-1400256-for-Binzel-15AK-A155-etc.html",
+      "title": "Contact Tip CuCrZr M6x25x1.0mm (140.0256) for Binzel 15AK / A155 etc. | WEWELDER",
+      "intro": "Product Introduction\nContact Tip CuCrZr M6x25x1.0mm. Part number: CN-140.0256; OEM reference: 140.0256. Suitable for Binzel type MIG/MAG torches: 15AK, A155, AT155, EVO15AK, RF15. OEM references are for compatibility identification only.",
+      "words": 30,
+      "chars": 237,
+      "text": "Product Introduction Contact Tip CuCrZr M6x25x1.0mm. Part number: CN-140.0256; OEM reference: 140.0256. Suitable for Binzel type MIG/MAG torches: 15AK, A155, AT155, EVO15AK, RF15. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Flux-Cored-226190-for-Miller-ML-10-ML-15.html",
+      "title": "Nozzle Flux Cored (226190) for Miller ML-10 / ML-15 | WEWELDER",
+      "intro": "Product Introduction\nNozzle Flux Cored. Part number: CN-226190; OEM reference: 226190. Suitable for Miller type MIG/MAG torches: ML-10, ML-15. OEM references are for compatibility identification only.",
+      "words": 26,
+      "chars": 200,
+      "text": "Product Introduction Nozzle Flux Cored. Part number: CN-226190; OEM reference: 226190. Suitable for Miller type MIG/MAG torches: ML-10, ML-15. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Small-Thread-On-Diffuser-DS-A1-for-Bernard-BND-Series.html",
+      "title": "Small Thread-On Diffuser (DS-A1) for Bernard BND Series | WEWELDER",
+      "intro": "Product Introduction\nSmall Thread-On Diffuser. Part number: CN-DS-A1; OEM reference: DS-A1. Suitable for Bernard type MIG/MAG torches: BND Series. OEM references are for compatibility identification only.",
+      "words": 26,
+      "chars": 204,
+      "text": "Product Introduction Small Thread-On Diffuser. Part number: CN-DS-A1; OEM reference: DS-A1. Suitable for Bernard type MIG/MAG torches: BND Series. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M8x30x14mm-1400536-for-Binzel-36KD-36KD-Fume-Extraction-etc.html",
+      "title": "Contact Tip CuCrZr M8x30x1.4mm (140.0536) for Binzel 36KD / 36KD Fume Extraction etc. | WEWELDER",
+      "intro": "Product Introduction\nContact Tip CuCrZr M8x30x1.4mm. Part number: CN-140.0536; OEM reference: 140.0536. Suitable for Binzel type MIG/MAG torches: 36KD, 36KD Fume Extraction, 401D / 501D / HD511, 40KD, A305, A355, A405, AT305, AT355, AT405, AT455, AUT355, AUT501D, AUT501D Dual Water-Cooled, EVO36, EVO401D, EVO501D, PSF511W, RF45, WH500, WT440, WT540. OEM references are for compatibility identification only.",
+      "words": 55,
+      "chars": 409,
+      "text": "Product Introduction Contact Tip CuCrZr M8x30x1.4mm. Part number: CN-140.0536; OEM reference: 140.0536. Suitable for Binzel type MIG/MAG torches: 36KD, 36KD Fume Extraction, 401D / 501D / HD511, 40KD, A305, A355, A405, AT305, AT355, AT405, AT455, AUT355, AUT501D, AUT501D Dual Water-Cooled, EVO36, EVO401D, EVO501D, PSF511W, RF45, WH500, WT440, WT540. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-Cu-AL-M6x24x16mm-4200016523-for-Fronius-FNS-MTG2100S-FNS-MTG2500S-etc.html",
+      "title": "Contact Tip CUCRZR AL M6x24x1.6mm (42.0001.6523) for Fronius FNS-MTG2100S / FNS-MTG2500S etc. | WEWELDER",
+      "intro": "Product Introduction\nContact Tip CUCRZR AL M6x24x1.6mm. Part number: CN-42.0001.6523; OEM reference: 42.0001.6523. Suitable for Fronius type MIG/MAG torches: FNS-MTG2100S, FNS-MTG2500S, FNS-MTG250i, FNS-MTW250i. OEM references are for compatibility identification only.",
+      "words": 30,
+      "chars": 269,
+      "text": "Product Introduction Contact Tip CUCRZR AL M6x24x1.6mm. Part number: CN-42.0001.6523; OEM reference: 42.0001.6523. Suitable for Fronius type MIG/MAG torches: FNS-MTG2100S, FNS-MTG2500S, FNS-MTG250i, FNS-MTW250i. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Liner-Steel-Blank-25-45-Wire-ø16-4m-1220060-for-Binzel-EVO401D-EVO501D.html",
+      "title": "Liner Steel Blank 2.5/4.5 Wire ø1.6 4m (122.0060) for Binzel EVO401D / EVO501D | WEWELDER",
+      "intro": "Product Introduction\nLiner Steel Blank 2.5/4.5 Wire ø1.6 4m. Part number: CN-122.0060; OEM reference: 122.0060. Suitable for Binzel type MIG/MAG torches: EVO401D, EVO501D. OEM references are for compatibility identification only.",
+      "words": 30,
+      "chars": 229,
+      "text": "Product Introduction Liner Steel Blank 2.5/4.5 Wire ø1.6 4m. Part number: CN-122.0060; OEM reference: 122.0060. Suitable for Binzel type MIG/MAG torches: EVO401D, EVO501D. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M8x30x16mm-OD8mm-MA064-for-Oximig-SBME350-SBME450-etc.html",
+      "title": "Contact Tip E-CU M8x30x1.6mm OD.8mm (MA064) for Oximig SBME350 / SBME450 etc. | WEWELDER",
+      "intro": "Product Introduction\nContact Tip E-CU M8x30x1.6mm OD.8mm. Part number: CN-MA064; OEM reference: MA064. Suitable for Oximig type MIG/MAG torches: SBME350, SBME450, SBME470. OEM references are for compatibility identification only.",
+      "words": 29,
+      "chars": 229,
+      "text": "Product Introduction Contact Tip E-CU M8x30x1.6mm OD.8mm. Part number: CN-MA064; OEM reference: MA064. Suitable for Oximig type MIG/MAG torches: SBME350, SBME450, SBME470. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Cable-Ball-JointSupport-Spring-Big-4001010B-for-Binzel-40KD-FNS-AL4000-etc.html",
+      "title": "Cable Ball Joint & Support Spring Big (400.1010B) for Binzel 40KD / FNS-AL4000 etc. | WEWELDER",
+      "intro": "Product Introduction\nCable Ball Joint & Support Spring Big. Part number: CN-400.1010B; OEM reference: 400.1010B. Suitable for Binzel type MIG/MAG torches: 40KD, FNS-AL4000, MAXI350, MAXI450, P350A, P500A, RF45, TMAX 300HD, TMAX 400, TMAX 500, TW400, TW500, TW600. OEM references are for compatibility identification only.",
+      "words": 44,
+      "chars": 321,
+      "text": "Product Introduction Cable Ball Joint & Support Spring Big. Part number: CN-400.1010B; OEM reference: 400.1010B. Suitable for Binzel type MIG/MAG torches: 40KD, FNS-AL4000, MAXI350, MAXI450, P350A, P500A, RF45, TMAX 300HD, TMAX 400, TMAX 500, TW400, TW500, TW600. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-MF0086-for-Trafimet-MAXI450.html",
+      "title": "Swan Neck (MF0086) for Trafimet MAXI450 | WEWELDER",
+      "intro": "Product Introduction\nSwan Neck. Part number: CN-MF0086; OEM reference: MF0086. Suitable for Trafimet type MIG/MAG torches: MAXI450. OEM references are for compatibility identification only.",
+      "words": 24,
+      "chars": 189,
+      "text": "Product Introduction Swan Neck. Part number: CN-MF0086; OEM reference: MF0086. Suitable for Trafimet type MIG/MAG torches: MAXI450. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-CuCrZr-M6x33x10mm-4200010054-for-Fronius-FNS-AL2300-FNS-AW2500.html",
+      "title": "Contact Tip CuCrZr M6x33x1.0mm (42.0001.0054) for Fronius FNS-AL2300 / FNS-AW2500 | WEWELDER",
+      "intro": "Product Introduction\nContact Tip CuCrZr M6x33x1.0mm. Part number: CN-42.0001.0054; OEM reference: 42.0001.0054. Suitable for Fronius type MIG/MAG torches: FNS-AL2300, FNS-AW2500. OEM references are for compatibility identification only.",
+      "words": 27,
+      "chars": 236,
+      "text": "Product Introduction Contact Tip CuCrZr M6x33x1.0mm. Part number: CN-42.0001.0054; OEM reference: 42.0001.0054. Suitable for Fronius type MIG/MAG torches: FNS-AL2300, FNS-AW2500. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-1-2”127mm-Stickout-1-8KP2742-1-50S-for-Lincoln-LINC-PRO-Curve-HDE-250-LINC200pro-etc.html",
+      "title": "Nozzle 1/2”12.7mm Stickout 1/8” (KP2742-1-50S) for Lincoln LINC PRO Curve HDE 250 / LINC200pro etc. | WEWELDER",
+      "intro": "Product Introduction\nNozzle 1/2”12.7mm Stickout 1/8”. Part number: CN-KP2742-1-50S; OEM reference: KP2742-1-50S. Suitable for Lincoln type MIG/MAG torches: LINC PRO Curve HDE 250, LINC200pro, LINC300pro, LINC400pro. OEM references are for compatibility identification only.",
+      "words": 33,
+      "chars": 273,
+      "text": "Product Introduction Nozzle 1/2”12.7mm Stickout 1/8”. Part number: CN-KP2742-1-50S; OEM reference: KP2742-1-50S. Suitable for Lincoln type MIG/MAG torches: LINC PRO Curve HDE 250, LINC200pro, LINC300pro, LINC400pro. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-Tapered-02306mm-11T-23-for-Tweco-TW100.html",
+      "title": "Contact Tip Tapered .023″ 0.6mm (11T-23) for Tweco TW100 | WEWELDER",
+      "intro": "Product Introduction\nContact Tip Tapered .023″ 0.6mm. Part number: CN-11T-23; OEM reference: 11T-23. Suitable for Tweco type MIG/MAG torches: TW100. OEM references are for compatibility identification only.",
+      "words": 27,
+      "chars": 206,
+      "text": "Product Introduction Contact Tip Tapered .023″ 0.6mm. Part number: CN-11T-23; OEM reference: 11T-23. Suitable for Tweco type MIG/MAG torches: TW100. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-1-832mm-T-A125CH-for-Bernard-BND-Series.html",
+      "title": "Contact Tip 1/8” (3.2mm) (T-A125CH) for Bernard BND Series | WEWELDER",
+      "intro": "Product Introduction\nContact Tip 1/8” (3.2mm). Part number: CN-T-A125CH; OEM reference: T-A125CH. Suitable for Bernard type MIG/MAG torches: BND Series. OEM references are for compatibility identification only.",
+      "words": 27,
+      "chars": 210,
+      "text": "Product Introduction Contact Tip 1/8” (3.2mm). Part number: CN-T-A125CH; OEM reference: T-A125CH. Suitable for Bernard type MIG/MAG torches: BND Series. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Copper-9-16143mm-4592-for-Bernard-BND400A.html",
+      "title": "Nozzle Copper 9/16″ 14.3mm (4592) for Bernard BND400A | WEWELDER",
+      "intro": "Product Introduction\nNozzle Copper 9/16″ 14.3mm. Part number: CN-4592; OEM reference: 4592. Suitable for Bernard type MIG/MAG torches: BND400A. OEM references are for compatibility identification only.",
+      "words": 26,
+      "chars": 201,
+      "text": "Product Introduction Nozzle Copper 9/16″ 14.3mm. Part number: CN-4592; OEM reference: 4592. Suitable for Bernard type MIG/MAG torches: BND400A. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-ø15x58mm-4200014493-for-Fronius-FNS-MTG2500S-FNS-MTG250i-etc.html",
+      "title": "Nozzle ø15x58mm (42.0001.4493) for Fronius FNS-MTG2500S / FNS-MTG250i etc. | WEWELDER",
+      "intro": "Product Introduction\nNozzle ø15x58mm. Part number: CN-42.0001.4493; OEM reference: 42.0001.4493. Suitable for Fronius type MIG/MAG torches: FNS-MTG2500S, FNS-MTG250i, FNS-MTW250i. OEM references are for compatibility identification only.",
+      "words": 26,
+      "chars": 237,
+      "text": "Product Introduction Nozzle ø15x58mm. Part number: CN-42.0001.4493; OEM reference: 42.0001.4493. Suitable for Fronius type MIG/MAG torches: FNS-MTG2500S, FNS-MTG250i, FNS-MTW250i. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/CN-MTB-400iW-ML-0L197-4403503166-for-Fronius-FNS-W.html",
+      "title": "CN-MTB 400iW ML/0°/L197 (44.0350.3166) for Fronius FNS-W | WEWELDER",
+      "intro": "Product Introduction\nCN-MTB 400iW ML/0°/L197. Part number: CN-44.0350.3166; OEM reference: 44.0350.3166. Suitable for Fronius type MIG/MAG torches: FNS-W. OEM references are for compatibility identification only.",
+      "words": 25,
+      "chars": 212,
+      "text": "Product Introduction CN-MTB 400iW ML/0°/L197. Part number: CN-44.0350.3166; OEM reference: 44.0350.3166. Suitable for Fronius type MIG/MAG torches: FNS-W. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Steel-Liner-08-10mm-4m-U4187G01-for-OTC200.html",
+      "title": "Steel Liner 0.8-1.0mm 4m (U4187G01) for OTC200 | WEWELDER",
+      "intro": "Product Introduction\nSteel Liner 0.8-1.0mm 4m. Part number: CN-U4187G01; OEM reference: U4187G01. Suitable for OTC type MIG/MAG torches: OTC200. OEM references are for compatibility identification only.",
+      "words": 26,
+      "chars": 202,
+      "text": "Product Introduction Steel Liner 0.8-1.0mm 4m. Part number: CN-U4187G01; OEM reference: U4187G01. Suitable for OTC type MIG/MAG torches: OTC200. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Swan-Neck-0366388880-for-ESAB-PSF305-PSF405.html",
+      "title": "Swan Neck (0366.388.880) for ESAB PSF305 / PSF405 | WEWELDER",
+      "intro": "Product Introduction\nSwan Neck. Part number: CN-0366.388.880; OEM reference: 0366.388.880. Suitable for ESAB type MIG/MAG torches: PSF305, PSF405. OEM references are for compatibility identification only.",
+      "words": 25,
+      "chars": 204,
+      "text": "Product Introduction Swan Neck. Part number: CN-0366.388.880; OEM reference: 0366.388.880. Suitable for ESAB type MIG/MAG torches: PSF305, PSF405. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-5-8ø159x73mm-27K62-for-Profax-FC250-FC400-etc.html",
+      "title": "Nozzle 5/8″ ø15.9x73mm (27K62) for Profax FC250 / FC400 etc. | WEWELDER",
+      "intro": "Product Introduction\nNozzle 5/8″ ø15.9x73mm. Part number: CN-27K62; OEM reference: 27K62. Suitable for Profax type MIG/MAG torches: FC250, FC400, PROFAX 250A HeavyDuty. OEM references are for compatibility identification only.",
+      "words": 29,
+      "chars": 226,
+      "text": "Product Introduction Nozzle 5/8″ ø15.9x73mm. Part number: CN-27K62; OEM reference: 27K62. Suitable for Profax type MIG/MAG torches: FC250, FC400, PROFAX 250A HeavyDuty. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M6x28x10mm-039CT10C1SD003-for-Kemppi-GX253G-255G.html",
+      "title": "Contact Tip E-CU M6x28x1.0mm .039” (CT10C1SD003) for Kemppi GX253G-255G | WEWELDER",
+      "intro": "Product Introduction\nContact Tip E-CU M6x28x1.0mm .039”. Part number: CN-CT10C1SD003; OEM reference: CT10C1SD003. Suitable for Kemppi type MIG/MAG torches: GX253G-255G. OEM references are for compatibility identification only.",
+      "words": 27,
+      "chars": 226,
+      "text": "Product Introduction Contact Tip E-CU M6x28x1.0mm .039”. Part number: CN-CT10C1SD003; OEM reference: CT10C1SD003. Suitable for Kemppi type MIG/MAG torches: GX253G-255G. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Nozzle-Tapered-ø14-ø24×59-W000345411-for-Lincoln-LINC-PRO-Curve-HDE.html",
+      "title": "Lincoln LINC PRO Curve HDE Tapered Nozzle 14/24x59",
+      "intro": "Product Introduction\nNozzle Tapered ø14/ø24×59. Part number: CN-W000345411; OEM reference: W000345411. Suitable for Lincoln type MIG/MAG torches: LINC PRO Curve HDE. OEM references are for compatibility identification only.",
+      "words": 28,
+      "chars": 223,
+      "text": "Product Introduction Nozzle Tapered ø14/ø24×59. Part number: CN-W000345411; OEM reference: W000345411. Suitable for Lincoln type MIG/MAG torches: LINC PRO Curve HDE. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-Holder-CuCrZr-M8x30-342P008072-for-TBi8G-TBi8W.html",
+      "title": "Contact Tip Holder CuCrZr M8x30 (342P008072) for TBi8G / TBi8W | WEWELDER",
+      "intro": "Product Introduction\nContact Tip Holder CuCrZr M8x30. Part number: CN-342P008072; OEM reference: 342P008072. Suitable for TBI type MIG/MAG torches: TBi8G, TBi8W. OEM references are for compatibility identification only.",
+      "words": 28,
+      "chars": 219,
+      "text": "Product Introduction Contact Tip Holder CuCrZr M8x30. Part number: CN-342P008072; OEM reference: 342P008072. Suitable for TBI type MIG/MAG torches: TBi8G, TBi8W. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-04010mm-KP11-40-for-Lincoln-LINC100.html",
+      "title": "Contact Tip .040” 1.0mm (KP11-40) for Lincoln LINC100 | WEWELDER",
+      "intro": "Product Introduction\nContact Tip .040” 1.0mm. Part number: CN-KP11-40; OEM reference: KP11-40. Suitable for Lincoln type MIG/MAG torches: LINC100. OEM references are for compatibility identification only.",
+      "words": 26,
+      "chars": 204,
+      "text": "Product Introduction Contact Tip .040” 1.0mm. Part number: CN-KP11-40; OEM reference: KP11-40. Suitable for Lincoln type MIG/MAG torches: LINC100. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-E-CU-M6x28x10mm-1400242-for-Binzel-240D-24KD-etc.html",
+      "title": "Contact Tip E-CU M6x28x1.0mm (140.0242) for Binzel 240D / 24KD etc. | WEWELDER",
+      "intro": "Product Introduction\nContact Tip E-CU M6x28x1.0mm. Part number: CN-140.0242; OEM reference: 140.0242. Suitable for Binzel type MIG/MAG torches: 240D, 24KD, 25AK, 26KD, A255, AT255, EVO24, EVO240D, EVO25, EVO26, RF25, RF26, RF36, WT340. OEM references are for compatibility identification only.",
+      "words": 39,
+      "chars": 293,
+      "text": "Product Introduction Contact Tip E-CU M6x28x1.0mm. Part number: CN-140.0242; OEM reference: 140.0242. Suitable for Binzel type MIG/MAG torches: 240D, 24KD, 25AK, 26KD, A255, AT255, EVO24, EVO240D, EVO25, EVO26, RF25, RF26, RF36, WT340. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Fastener-Cap-Blue-4298560-for-Kemppi-MT-51-MW.html",
+      "title": "Fastener Cap Blue (4298560) for Kemppi MT-51 MW | WEWELDER",
+      "intro": "Product Introduction\nFastener Cap Blue. Part number: CN-4298560; OEM reference: 4298560. Suitable for Kemppi type MIG/MAG torches: MT-51 MW. OEM references are for compatibility identification only.",
+      "words": 26,
+      "chars": 198,
+      "text": "Product Introduction Fastener Cap Blue. Part number: CN-4298560; OEM reference: 4298560. Suitable for Kemppi type MIG/MAG torches: MT-51 MW. OEM references are for compatibility identification only."
+    },
+    {
+      "url": "https://www.weiching-tech.com/products/Contact-Tip-Long-Tapered-03509mm-TT-A035CH-for-Bernard-BND-Series.html",
+      "title": "Contact Tip Long Tapered .035” (0.9mm) (TT-A035CH) for Bernard BND Series | WEWELDER",
+      "intro": "Product Introduction\nContact Tip Long Tapered .035” (0.9mm). Part number: CN-TT-A035CH; OEM reference: TT-A035CH. Suitable for Bernard type MIG/MAG torches: BND Series. OEM references are for compatibility identification only.",
+      "words": 29,
+      "chars": 226,
+      "text": "Product Introduction Contact Tip Long Tapered .035” (0.9mm). Part number: CN-TT-A035CH; OEM reference: TT-A035CH. Suitable for Bernard type MIG/MAG torches: BND Series. OEM references are for compatibility identification only."
+    }
+  ]
+}

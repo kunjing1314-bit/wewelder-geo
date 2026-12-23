@@ -1,0 +1,608 @@
+[
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-06mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 0.6mm Contact Tips",
+    "title": "Binzel Style M6x25mm 0.6mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 0.6mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-08mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 0.8mm Contact Tips",
+    "title": "Binzel Style M6x25mm 0.8mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 0.8mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-09mm-Aluminium-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 0.9mm Aluminium Contact Tips",
+    "title": "Binzel Style M6x25mm 0.9mm Aluminium Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 0.9mm Aluminium Contact Tips"
+    ],
+    "descLen": 164,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-09mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 0.9mm Contact Tips",
+    "title": "Binzel Style M6x25mm 0.9mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 0.9mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-10mm-Aluminium-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 1.0mm Aluminium Contact Tips",
+    "title": "Binzel Style M6x25mm 1.0mm Aluminium Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 1.0mm Aluminium Contact Tips"
+    ],
+    "descLen": 164,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-10mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 1.0mm Contact Tips",
+    "title": "Binzel Style M6x25mm 1.0mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 1.0mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-12mm-Aluminium-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 1.2mm Aluminium Contact Tips",
+    "title": "Binzel Style M6x25mm 1.2mm Aluminium Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 1.2mm Aluminium Contact Tips"
+    ],
+    "descLen": 164,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x6mm-12mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x6mm 1.2mm Contact Tips",
+    "title": "Binzel Style M6x25mm 1.2mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x25mm 1.2mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-06mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 0.6mm Contact Tips",
+    "title": "Binzel Style M6x28mm 0.6mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 0.6mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-08mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 0.8mm Contact Tips",
+    "title": "Binzel Style M6x28mm 0.8mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 0.8mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-09mm-Aluminium-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 0.9mm Aluminium Contact Tips",
+    "title": "Binzel Style M6x28mm 0.9mm Aluminium Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 0.9mm Aluminium Contact Tips"
+    ],
+    "descLen": 164,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-09mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 0.9mm Contact Tips",
+    "title": "Binzel Style M6x28mm 0.9mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 0.9mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-10mm-Aluminium-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 1.0mm Aluminium Contact Tips",
+    "title": "Binzel Style M6x28mm 1.0mm Aluminium Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 1.0mm Aluminium Contact Tips"
+    ],
+    "descLen": 164,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-10mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 1.0mm Contact Tips",
+    "title": "Binzel Style M6x28mm 1.0mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 1.0mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-12mm-Aluminium-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 1.2mm Aluminium Contact Tips",
+    "title": "Binzel Style M6x28mm 1.2mm Aluminium Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 1.2mm Aluminium Contact Tips"
+    ],
+    "descLen": 164,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-12mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 1.2mm Contact Tips",
+    "title": "Binzel Style M6x28mm 1.2mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 1.2mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-M6x8mm-16mm-Contact-Tips.html",
+    "expected": "Binzel Style M6x8mm 1.6mm Contact Tips",
+    "title": "Binzel Style M6x28mm 1.6mm Contact Tips | WEWELDER",
+    "h1": [
+      "Binzel Style M6x28mm 1.6mm Contact Tips"
+    ],
+    "descLen": 154,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-16mm.html",
+    "expected": "MEGAFLEX Welding Cable 16mm",
+    "title": "PROFLEX Welding Cable 70mm | WEWELDER",
+    "h1": [
+      "PROFLEX Welding Cable 70mm"
+    ],
+    "descLen": 141,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-25mm.html",
+    "expected": "MEGAFLEX Welding Cable 25mm",
+    "title": "403 Forbidden",
+    "h1": [
+      "403 Forbidden"
+    ],
+    "descLen": 0,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-35mm.html",
+    "expected": "MEGAFLEX Welding Cable 35mm",
+    "title": "PROFLEX Welding Cable 70mm | WEWELDER",
+    "h1": [
+      "PROFLEX Welding Cable 70mm"
+    ],
+    "descLen": 141,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A1",
+    "url": "https://www.weiching-tech.com/products/MEGAFLEX-Welding-Cable-50mm.html",
+    "expected": "MEGAFLEX Welding Cable 50mm",
+    "title": "PROFLEX Welding Cable 70mm | WEWELDER",
+    "h1": [
+      "PROFLEX Welding Cable 70mm"
+    ],
+    "descLen": 141,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-06-08mm-Blue-Aluminium-Torch-Liner-3m.html",
+    "expected": "Binzel Style 0.6-0.8mm Blue Aluminium Torch Liner 3m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-06-08mm-Blue-Aluminium-Torch-Liner-4m.html",
+    "expected": "Binzel Style 0.6-0.8mm Blue Aluminium Torch Liner 4m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-09-12mm-Red-Steel-Torch-Liner-3m.html",
+    "expected": "Binzel 0.9-1.2mm Red Steel Torch Liner 3m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-09-12mm-Red-Steel-Torch-Liner-4m.html",
+    "expected": "Binzel Style 0.9-1.2mm Red Steel Torch Liner 4m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-09-12mm-Red-Steel-Torch-Liner-5m.html",
+    "expected": "Binzel Style 0.9-1.2mm Red Steel Torch Liner 5m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-12-16mm-Yellow-Aluminium-Torch-Liner-3m.html",
+    "expected": "Binzel Style Aluminium Torch Liner 3m Yellow",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-12-16mm-Yellow-Aluminium-Torch-Liner-4m.html",
+    "expected": "Binzel Style 1.2-1.6mm Yellow Aluminium Torch Liner 4m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-12-16mm-Yellow-Steel-Torch-Liner-3m.html",
+    "expected": "Binzel Style 1.2-1.6mm Yellow Steel Torch Liner 3m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-12-16mm-Yellow-Steel-Torch-Liner-4m.html",
+    "expected": "Binzel Style 1.2-1.6mm Yellow Steel Torch Liner 4m",
+    "title": "Binzel Style 1.2-1.6mm Yellow Steel Torch Liner 4m",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 114,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Binzel-Style-12-16mm-Yellow-Steel-Torch-Liner-5m.html",
+    "expected": "Binzel Style 1.2-1.6mm Steel Torch Liner 5m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/M580W-09-12mm-Red-Steel-Torch-Liner-4m.html",
+    "expected": "M580W Red Steel Torch Liner 0.9-1.2mm 4m",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Tweco-Style-TWC4-5-20mm-Steel-Torch-Liner-Green.html",
+    "expected": "Tweco TWC4/5 2.0mm Steel Torch Liner Green",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "A4",
+    "url": "https://www.weiching-tech.com/products/Tweco-Style-TWC4-5-Steel-Torch-Liner-16mm-Yellow.html",
+    "expected": "Tweco TWC4/5 Steel Torch Liner 1.6mm Yellow",
+    "title": "图错 | WEWELDER",
+    "h1": [
+      "图错"
+    ],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符"
+    ]
+  },
+  {
+    "group": "B1",
+    "url": "https://www.weiching-tech.com/category/Binzel-Style-2.html",
+    "expected": "Binzel Style Torch Hardware & Spares",
+    "title": "",
+    "h1": [],
+    "descLen": 128,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "B1",
+    "url": "https://www.weiching-tech.com/category/BND-Style-3.html",
+    "expected": "Bernard BND Style Torch Parts",
+    "title": "BND Style Welding Torches & Parts | WEWELDER®",
+    "h1": [],
+    "descLen": 121,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "B1",
+    "url": "https://www.weiching-tech.com/category/ESAB-PSF-Style-1.html",
+    "expected": "ESAB PSF Style Swan Necks & Torch Parts",
+    "title": "",
+    "h1": [],
+    "descLen": 130,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "B1",
+    "url": "https://www.weiching-tech.com/category/Fronius-Style-6.html",
+    "expected": "Fronius Style Torch Bodies & Swan Necks",
+    "title": "",
+    "h1": [],
+    "descLen": 123,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "B1",
+    "url": "https://www.weiching-tech.com/category/Kemppi-Style-1.html",
+    "expected": "Kemppi Style Torch Hardware & Spares",
+    "title": "",
+    "h1": [],
+    "descLen": 128,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "B1",
+    "url": "https://www.weiching-tech.com/category/Pana-Style-4.html",
+    "expected": "Panasonic Style MIG Torch Parts",
+    "title": "Panasonic Style Welding Consumables | WEWELDER®",
+    "h1": [],
+    "descLen": 131,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "B1",
+    "url": "https://www.weiching-tech.com/category/Tweco-Style-7.html",
+    "expected": "Tweco Style Torch Parts",
+    "title": "",
+    "h1": [],
+    "descLen": 117,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "C1",
+    "url": "https://www.weiching-tech.com/news.html",
+    "expected": "Welding & Cutting News & Product Updates",
+    "title": "Welding Torch & Consumables News | WEWELDER",
+    "h1": [],
+    "descLen": 131,
+    "pass": false,
+    "reasons": [
+      "H1 不符",
+      "H1 数量=0"
+    ]
+  },
+  {
+    "group": "C2",
+    "url": "https://www.weiching-tech.com/news/MIG-Welder-What-Is-That-Guide-by-Changzhou-Weicheng-Machinery.html",
+    "expected": "",
+    "title": "",
+    "h1": [
+      "MIG Welder: What Is It and Why Choose ESAB-Compatible PSF"
+    ],
+    "descLen": 162,
+    "pass": true,
+    "reasons": []
+  },
+  {
+    "group": "C3",
+    "url": "https://www.weiching-tech.com/news/885888718345424915.html",
+    "expected": "",
+    "title": "How To Weld Dissimilar Metals",
+    "h1": [
+      "How To Weld Dissimilar Metals: A Comprehensive Guide"
+    ],
+    "descLen": 0,
+    "pass": false,
+    "reasons": [
+      "description 长度=0"
+    ]
+  }
+]

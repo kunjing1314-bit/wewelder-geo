@@ -1,0 +1,107 @@
+{
+  "schema": "content-workshop/material-manifest@1",
+  "batch": "20261207_送丝管验收标准",
+  "generated_at": "2026-12-07T11:09:13+08:00",
+  "generated_by": "agent-1 / 素材清点",
+  "root": "03_持续运营/内容工坊/20261207_送丝管验收标准",
+  "scope": "00_原件/ 内本批全部导入件",
+  "counts": {
+    "materials": 1,
+    "documents": 1,
+    "images": 0,
+    "videos": 0,
+    "links": 0,
+    "total_pages": 7,
+    "embedded_figures": 11
+  },
+  "materials": [
+    {
+      "id": "M-001",
+      "type": "pdf",
+      "subtype": "work_instruction / acceptance_procedure",
+      "source": "主控任务下发（lead 导入 00_原件/）；无外部 URL、无授权链记录",
+      "path": "03_持续运营/内容工坊/20261207_送丝管验收标准/00_原件/ESAB_AA-ATZ-007_Liner_test_procedure.pdf",
+      "path_local": "00_原件/ESAB_AA-ATZ-007_Liner_test_procedure.pdf",
+      "summary": "客户焊枪实验室编制的送丝管（liner/spiral）验收工装导则，列 10 项检查项与测试方法，多数以“按规格/与标准件对比”为判据，未给具体阈值。",
+      "language": "en（正文）；PDF 语言标记 de",
+      "pages": 7,
+      "body_words": 592,
+      "file_size_bytes": 632847,
+      "sha256": "b4e23bad0348144e8ba9397e99d0b214b3235becaeef53dae4b6714a42a8d7d2",
+      "revision": "0",
+      "doc_date": "2024-06-04",
+      "format": "PDF 1.7 / A4 595x842pt",
+      "text_layer": true,
+      "ocr_needed": false,
+      "extract_chars_by_page": [1956, 1782, 468, 437, 599, 450, 682],
+      "gaps": ["G-01", "G-02", "G-03", "G-04", "G-05", "G-06", "G-07", "G-08", "G-09", "G-10"],
+      "sections": [
+        "1 Purpose",
+        "2 Responsibilities",
+        "3 Test criteria for liners/spirals",
+        "3.1 dimension check incl. wire diameter",
+        "3.2 material check (metal, plastic, nipples)",
+        "3.3 visual inspection (burr, spiral/wire end, color, twist, waviness, insulation)",
+        "3.4 nipple fastening (glued or screwed)",
+        "3.5 pull-off force of the nipple",
+        "3.6 deflection / stiffness comparison",
+        "3.7 comparative internal friction",
+        "3.8 corrosion resistance",
+        "3.9 temperature resistance of plastic",
+        "3.10 length change under tensile load"
+      ],
+      "explicit_thresholds": [
+        "corrosion: 5% NaCl, 35 C, 10 days, daily check, compare with standard liner",
+        "temperature: oven, min. 80 C, 24 h, then check for porosity/melting",
+        "deflection: 100 mm block, vertical until liner rests on table"
+      ],
+      "missing_thresholds": [
+        "pull-off force (N)",
+        "deflection (mm)",
+        "internal friction (N)",
+        "corrosion rating",
+        "tensile elongation (mm)"
+      ],
+      "figures": [
+        {"page": 1, "file": "Image11.png", "w": 168, "h": 42, "kind": "header_logo"},
+        {"page": 2, "file": "Image11.png", "w": 168, "h": 42, "kind": "header_logo"},
+        {"page": 3, "file": "Image45.jpg", "w": 983, "h": 385, "kind": "test_setup_photo", "caption_guess": "pull-off force rig (force gauge + spindle/vice)"},
+        {"page": 3, "file": "Image46.jpg", "w": 593, "h": 333, "kind": "test_setup_photo", "caption_guess": "pull-off force clamping/reading"},
+        {"page": 3, "file": "Image47.jpg", "w": 592, "h": 333, "kind": "test_setup_photo", "caption_guess": "pull-off force clamping/reading"},
+        {"page": 4, "file": "Image49.jpg", "w": 816, "h": 449, "kind": "test_setup_photo", "caption_guess": "deflection test on 100 mm block"},
+        {"page": 4, "file": "Image50.jpg", "w": 841, "h": 199, "kind": "dimension_reference", "caption_guess": "deflection top view / dimension reference"},
+        {"page": 5, "file": "Image52.jpg", "w": 738, "h": 309, "kind": "test_setup_photo", "caption_guess": "internal friction comparison rig"},
+        {"page": 6, "file": "Image54.jpg", "w": 337, "h": 600, "kind": "test_setup_photo", "caption_guess": "temperature test related (portrait)"},
+        {"page": 6, "file": "Image55.jpg", "w": 336, "h": 598, "kind": "test_setup_photo", "caption_guess": "temperature test related (portrait)"},
+        {"page": 7, "file": "Image57.jpg", "w": 1323, "h": 497, "kind": "test_setup_photo", "caption_guess": "length change under tensile load"},
+        {"page": 7, "file": "Image58.jpg", "w": 341, "h": 559, "kind": "test_setup_photo", "caption_guess": "tensile specimen / marking"},
+        {"page": 7, "file": "Image59.jpg", "w": 331, "h": 561, "kind": "test_setup_photo", "caption_guess": "tensile specimen / marking"}
+      ],
+      "figure_text_transcribed": false,
+      "confidential": true,
+      "public_citation_name": "客户验收规程 / customer acceptance procedure"
+    }
+  ],
+  "gaps": [
+    {"id": "G-01", "category": "source", "item": "no external URL / no authorization record", "detail": "仅为任务下发导入件，无出处链接与引用许可；对外只能匿名引用。"},
+    {"id": "G-02", "category": "source", "item": "version control unknown", "detail": "修订版 0、2024-06-04，无受控副本校验与替代版本说明。"},
+    {"id": "G-03", "category": "data", "item": "thresholds missing", "detail": "拉脱力、偏摆、内摩擦、盐雾评级、拉伸形变均无 N/mm/评级数值，只写“按规格/对比”。"},
+    {"id": "G-04", "category": "data", "item": "reference baseline missing", "detail": "多处“与标准送丝管对比”，标准件型号/规格/基线值未给。"},
+    {"id": "G-05", "category": "data", "item": "sample parameters missing", "detail": "丝径范围、管长、接头规格、材料牌号未给；与 事实核对总清单.md B5 缺口叠加。"},
+    {"id": "G-06", "category": "data", "item": "figure annotations not transcribed", "detail": "11 张图中的测量点/标注/刻度未 OCR；3.1/3.2 的定义测量点仅在图中。"},
+    {"id": "G-07", "category": "data", "item": "no WEWELDER measured values", "detail": "无本方实测、检验报告或认证；量化表述一律标【待补：需实测/需样件】。"},
+    {"id": "G-08", "category": "audience", "item": "audience defined only by task", "detail": "素材无受众/渠道/区域说明；海外采购+工艺工程师、英文为主由任务指定。"},
+    {"id": "G-09", "category": "audience", "item": "English product naming undecided", "detail": "主体英文名已定（Changzhou Weicheng Machinery / WEWELDER），送丝管英文品名、型号、slug 未定。"},
+    {"id": "G-10", "category": "compliance", "item": "ISO 9227 is 'inspired by', not adopted", "detail": "不得写成“通过 ISO 9227 认证”，只能写参考该方法思路。"}
+  ],
+  "references": [
+    {"path": "docs/文本.md", "role": "pipeline spec: node duties, expand/imitate rule, 7-item QC"},
+    {"path": "docs/00_运营策略.md", "role": "SEO+GEO strategy and entity consistency"},
+    {"path": "事实核对总清单.md", "role": "brand fact baseline; B5 plastic QC values still pending"}
+  ],
+  "confidentiality": {
+    "level": "internal",
+    "must_not_appear_in_draft": ["客户文件编号", "编制人/审批人姓名", "客户内部实验室名称"],
+    "no_verbatim_copy": true
+  }
+}

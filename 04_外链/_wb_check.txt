@@ -1,0 +1,36 @@
+sheets: ['诊断摘要', '可用外链清单', '执行记录', '400条解析', '53付费推荐', '1551黑名单']
+诊断摘要: 13 rows x 2 cols
+WEWELDER® 外链诊断与可用清单（2026-12-04） | 
+数据源 | 400实测外链-出海SEO独立站-最新.xlsx（Jim Liu / openaitoolshub.
+总记录 | 400 条（全部标记“已成功提交”），另有 53 条付费推荐、1551 条避坑黑名单
+链接属性 | dofollow 74 / nofollow 302 / 未知 24
+
+可用外链清单: 19 rows x 11 cols
+priority | tier | domain | platform_type | link_attr | online_rate | action | target_url | anchor_text | asset | notes
+1 | A | wordpress.com | 博客/品牌站 | dofollow | 33/47 | 建 WEWELDER 品牌博客；发 1 篇 cornerstone 文章；作者简介放签名 | https://wewelder.com/ | WEWELDER® welding torches and consumables | 文章1 | 高信任；不要批量注册；每篇只放 1 个品牌链接
+1 | A | blogger.com | 博客/品牌站 | dofollow | 91/155 | 建品牌博客；发 1 篇技术文章；页脚签名 | https://wewelder.com/ | WEWELDER® official site | 文章1 | Google 资产；保留长期更新
+1 | A | sites.google.com | 品牌档案页 | dofollow | 20/40 | 建 1 页品牌档案（About/产品/联系/官网） | https://wewelder.com/ | WEWELDER® — MIG/TIG/Plasma torches | 档案页 | 适合做实体页；链到官网与 geo
+
+执行记录: 19 rows x 15 cols
+序号 | 域名 | 平台类型 | 计划动作 | 目标URL | 锚文本 | 内容资产 | 负责人 | 计划日期 | 完成日期 | 链接URL | 链接属性 | 是否索引 | GSC引荐域 | 备注
+1 | wordpress.com | 博客/品牌站 | 建 WEWELDER 品牌博客；发 1 篇 cornerstone 文章；作者简介放签名 | https://wewelder.com/ | WEWELDER® welding torches and consumables | 文章1 |  |  |  |  | dofollow |  |  | 按清单执行；不要批量
+2 | blogger.com | 博客/品牌站 | 建品牌博客；发 1 篇技术文章；页脚签名 | https://wewelder.com/ | WEWELDER® official site | 文章1 |  |  |  |  | dofollow |  |  | 按清单执行；不要批量
+3 | sites.google.com | 品牌档案页 | 建 1 页品牌档案（About/产品/联系/官网） | https://wewelder.com/ | WEWELDER® — MIG/TIG/Plasma torches | 档案页 |  |  |  |  | dofollow |  |  | 按清单执行；不要批量
+
+400条解析: 401 rows x 10 cols
+domain | status | first | last | type | follow | online | tries | rate | evidence
+sites.google.com | 已成功提交 | 2026-05-12 | 2026-08-19 | 目录/发布站 | dofollow | 20 | 40 | 0.5 | 亲自浏览器真实提交 — 目录/发布站, dofollow 链接复查在线 (20/40 次)
+wordpress.com | 已成功提交 | 2026-06-19 | 2026-10-23 | 目录/发布站 | dofollow | 33 | 47 | 0.7021276595744681 | 亲自浏览器真实提交 — 目录/发布站, dofollow 链接复查在线 (33/47 次)
+blogger.com | 已成功提交 | 2026-05-03 | 2026-10-29 | 目录/发布站 | dofollow | 91 | 155 | 0.5870967741935483 | 亲自浏览器真实提交 — 目录/发布站, dofollow 链接复查在线 (91/155 次)
+
+53付费推荐: 54 rows x 5 cols
+域名 | 状态 | 首次发现 | 最近提交 | 信任凭证
+aicenter.ai | 付费推荐 | 2026-02-22 | 2026-05-02 | 付费平台 — 经人工评估, 含定价 (跨 4 次审计验证)
+aidir.wiki | 付费推荐 | 2026-03-12 | 2026-04-20 | 付费平台 — 经人工评估, 含定价 (跨 9 次审计验证)
+aidirectory.wiki | 付费推荐 | 2026-03-15 | 2026-04-30 | 付费平台 — 经人工评估, 含定价 (经 3 次审计)
+
+1551黑名单: 1552 rows x 5 cols
+域名 | 状态 | 首次发现 | 最近提交 | 信任凭证
+0bin.net | 避坑黑名单 | 1970-01-01 | 2026-04-20 | 已停运 — 验证下线, 避免浪费 (经 3 次审计)
+0g.ai | 避坑黑名单 | 2026-04-09 | 2026-05-06 | 已停运 — 验证下线, 避免浪费
+0paste.com | 避坑黑名单 | 2026-05-11 | 2026-05-11 | 已停运 — 验证下线, 避免浪费

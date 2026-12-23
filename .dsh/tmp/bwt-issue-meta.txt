@@ -1,0 +1,97 @@
+﻿WINDOW: 网站扫描 - Bing Webmaster Tools - Google Chrome
+[Hyperlink] 跳到主内容
+[Button] 显示必应工具
+[Image] white bwt logo microsoft bing webmaster
+[Button] Copilot
+[Button] 通知
+[Button] 帮助
+[Button] 反馈
+[Button] 设置
+[Button] 个人资料
+[Button] 选择网站
+[Text] weiching-tech.com/
+[Group] 主菜单
+[TreeItem] 首页
+[TreeItem] 搜索性能
+[TreeItem] AI Performance 测试版
+[TreeItem] URL 检查
+[TreeItem] 站点管理器
+[TreeItem] 网站地图
+[TreeItem] IndexNow
+[TreeItem] URL 提交
+[TreeItem] 反向链接
+[TreeItem] 关键字研究
+[TreeItem] Recommendations
+[TreeItem] 网站扫描
+[TreeItem] 配置
+[TreeItem] 工具与增强功能
+[TreeItem] 安全与隐私
+[TreeItem] 用户管理
+[TreeItem] Microsoft Clarity
+[ListItem] 网站扫描
+[Button] 网站扫描
+[ListItem] 扫描详细信息
+[Text] 扫描详细信息
+[Hyperlink] 返回
+[Text] BTW测试
+[Text] 网站 : https://weiching-tech.com/
+[Text] 状态
+[Text] 已完成
+[Text] 19 小时前
+[Text] 已扫描的页面总数
+[Text] 92
+[Text] 错误
+[Text] 5
+[Text] 警告
+[Text] 94
+[Text] 问题详细信息
+[TabItem] 所有问题
+[TabItem] 错误
+[TabItem] 警告
+[TabItem] 通知
+[Pane] 所有问题
+[Button] 全部下载
+[DataItem] 问题, sortable 类型, sortable, sorted descending order 受影响的页面总数, sortable
+[DataItem] 问题, sortable
+[Button] 问题, sortable
+[DataItem] 类型, sortable, sorted descending order
+[Button] 类型, sortable, sorted descending order
+[DataItem] 受影响的页面总数, sortable
+[Button] 受影响的页面总数, sortable
+[DataItem] Http 400-499 错误 如何修复? 错误 3
+[DataItem] Http 400-499 错误 如何修复?
+[Button] 如何修复?
+[DataItem] 错误
+[DataItem] 3
+[DataItem] 缺少 Meta Description 标记 如何修复? 错误 2
+[DataItem] 缺少 Meta Description 标记 如何修复?
+[Button] 如何修复?
+[DataItem] 错误
+[DataItem] 2
+[DataItem] 缺少图像的 Alt 属性 如何修复? 警告 88
+[DataItem] 缺少图像的 Alt 属性 如何修复?
+[Button] 如何修复?
+[DataItem] 警告
+[DataItem] 88
+[DataItem] 标题太长 如何修复? 警告 4
+[DataItem] 标题太长 如何修复?
+[Button] 如何修复?
+[DataItem] 警告
+[DataItem] 4
+[DataItem] Html 大小太长 如何修复? 警告 2
+[DataItem] Html 大小太长 如何修复?
+[Button] 如何修复?
+[DataItem] 警告
+[DataItem] 2
+[DataItem] 缺少 h1 标记 如何修复? 通知 28
+[DataItem] 缺少 h1 标记 如何修复?
+[Button] 如何修复?
+[DataItem] 通知
+[DataItem] 28
+[DataItem] 多个 h1 标记 如何修复? 通知 12
+[DataItem] 多个 h1 标记 如何修复?
+[Button] 如何修复?
+[DataItem] 通知
+[DataItem] 12
+[Text] 7
+[Text] 多行

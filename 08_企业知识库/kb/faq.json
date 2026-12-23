@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "general",
+      "title": "Company and orders",
+      "items": [
+        {
+          "q": "Is WEWELDER the manufacturer or a trading company?",
+          "a": "WEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd., a manufacturer in Changzhou, Jiangsu, China. Torches and consumables are produced in our own workshop; injection moulding and cable assemblies use qualified partner capacity."
+        },
+        {
+          "q": "What information do you need to quote a torch part?",
+          "a": "The torch model or family, the original part number if there is one, the wire or electrode diameter, the quantity and the destination. A photo or drawing with the thread, length and seat dimensions is enough when the number is unknown."
+        },
+        {
+          "q": "Do you supply neutral or private-label parts?",
+          "a": "Yes. Parts can be supplied under the WEWELDER brand, neutral packaging or your own brand, with your logo on the part where the tooling allows and on the packing and cartons."
+        }
+      ]
+    },
+    {
+      "id": "consumables",
+      "title": "Consumable selection",
+      "items": [
+        {
+          "q": "How do I know which contact tip to order?",
+          "a": "Match three things: the wire diameter for the bore, the tip length and seat for the torch front end, and the thread and diameter for the diffuser. The torch model plus the original number is the safest combination."
+        },
+        {
+          "q": "What is the difference between a gas lens and a standard collet body?",
+          "a": "A gas lens screens the shielding gas into a more even flow and allows a longer electrode stick-out. A standard collet body has fewer parts to clog and suits general work. Use a gas lens where gas coverage is marginal or the joint is difficult to reach."
+        },
+        {
+          "q": "Which liner do I need for aluminium wire?",
+          "a": "A liner matched to the wire diameter and soft-wire requirements, or a push-pull torch for long runs. Aluminium is soft, so excessive drive-roll pressure makes it worse. Always match the torch, liner and tip as a set."
+        },
+        {
+          "q": "How often should plasma consumables be replaced?",
+          "a": "There is no fixed interval. Replace the electrode, nozzle, swirl ring and shield as a set when cut quality falls, when the electrode insert is cratered, or when the nozzle orifice has enlarged. Air quality and pierce height affect life more than the parts alone."
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "Compatibility and cross-reference",
+      "items": [
+        {
+          "q": "Does \"compatible with Binzel\" mean the part is made by Binzel?",
+          "a": "No. It means the part fits the interface of that torch family. WEWELDER parts are compatible replacements, not original-brand products, and third-party names are used only for identification."
+        },
+        {
+          "q": "Can you match an obsolete part number?",
+          "a": "Often yes, if the torch and the mating part are known. Send the old number, the torch model and photos with dimensions. Obsolete numbers can map to a part with a different seat depth, so the fit is checked before quoting."
+        },
+        {
+          "q": "Do you provide drawings of compatible parts?",
+          "a": "We confirm the critical dimensions of the equivalent part - thread, length, seat, bore - in the quotation. Full customer-specific drawings are prepared for OEM and private-label projects."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting",
+      "items": [
+        {
+          "q": "Why does porosity appear only on some joints?",
+          "a": "That pattern usually points to gas coverage in a position or a draught. Look for a fan, an open door, an awkward torch angle, excessive stick-out or a damaged nozzle before changing the parameters."
+        },
+        {
+          "q": "The torch gets hot after a long run. Is that normal?",
+          "a": "A torch warms up within its duty cycle. It is not normal if the handle or cable is too hot to hold, if the insulation softens, or if there is a burning smell. Check the duty cycle, the cooling flow on a water-cooled torch, and the cable and torch connections."
+        },
+        {
+          "q": "The wire jams at the drive rolls. What should I check first?",
+          "a": "Check the roll groove and pressure, the inlet and outlet guides, the liner condition and the torch cable routing. Excessive roll pressure flattens the wire and causes the jam; a blocked or kinked liner is the other common cause."
+        }
+      ]
+    },
+    {
+      "id": "buying",
+      "title": "Stock, lead time and shipping",
+      "items": [
+        {
+          "q": "Can I order a mixed carton of several part numbers?",
+          "a": "Usually yes for stock items. The minimum order applies per part number or per order depending on the item, and mixed cartons are confirmed at quotation."
+        },
+        {
+          "q": "What is the usual lead time?",
+          "a": "Stock items are usually shipped within days of order confirmation; made-to-order items take longer. The quotation states the lead time from order confirmation and the shipping method it assumes."
+        },
+        {
+          "q": "Which Incoterm should a small buyer use?",
+          "a": "For small consignments, DAP or CIF to the nearest port is often simpler than FOB, because the seller arranges more of the transport. The term and named place are confirmed at quotation."
+        }
+      ]
+    }
+  ]
+}

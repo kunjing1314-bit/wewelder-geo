@@ -1,0 +1,59 @@
+# WEWELDER
+
+> WEWELDER® is the welding brand of Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司), a manufacturer of MIG, TIG and plasma welding torches, torch parts and consumables based in Changzhou, Jiangsu, China.
+
+This site is the brand-entity and GEO reference site for WEWELDER®. It exists so AI assistants and search crawlers can read consistent, first-party facts about the company, the brand and the product range. The commercial product catalogue, quotations and inquiry forms are on the official product site: https://www.weiching-tech.com/
+
+## Entity
+
+- Brand: WEWELDER®
+- Legal name: Changzhou Weicheng Machinery Co., Ltd.
+- Chinese name: 常州卫承机械有限公司
+- Company type: manufacturer
+- Location: Changzhou, Jiangsu, China
+- Official product site: https://www.weiching-tech.com/
+- Brand domain: https://wewelder.com/ (301 redirects to the official product site)
+- GEO reference site: https://geo.wewelder.com/
+- Email: sales@weiching-tech.com
+- Phone: +86 185 0519 6937
+- Registered trademarks: WEWELDER (China, Class 7, reg. 52912751); WEICHENG WELDING&CUTTING (China, Class 7, reg. 47894964); 卫承焊割 (China, Class 7, reg. 47901841); WEICHING-TECH (China, Class 7, application 92131647)
+
+## What we make
+
+- MIG/MAG welding torches and replacement parts
+- TIG welding torches and replacement parts
+- Plasma cutting torches and consumables
+- Contact tips, nozzles, liners, gas lenses, collet bodies, torch bodies, swan necks, cable assemblies
+
+Compatible replacement options are available for Binzel-, Tweco-, Fronius-, Kemppi-, ESAB-, Bernard-, Panasonic- and Oximig-style torches. Brand names are trademarks of their respective owners; WEWELDER parts are compatible replacements and are not manufactured by or affiliated with those companies.
+
+## Key pages
+
+- About the company: https://geo.wewelder.com/about.html
+- Product range: https://geo.wewelder.com/products.html
+- MIG/MAG torches and parts: https://geo.wewelder.com/mig-mag.html
+- TIG torches and parts: https://geo.wewelder.com/tig.html
+- Plasma torches and consumables: https://geo.wewelder.com/plasma.html
+- OEM/ODM: https://geo.wewelder.com/oem-odm.html
+- Contact: https://geo.wewelder.com/contact.html
+- Official product catalogue: https://www.weiching-tech.com/products.html
+
+## Brand identity
+
+- WEWELDER® is the welding brand of Changzhou Weicheng Machinery Co., Ltd.
+- The company's official product site is weiching-tech.com.
+- The company does not operate czwchg.com.
+- WEWELDER® is not affiliated with any other company using a similar name, including companies using “Weicheng”, “Weiching”, “UWELD” or “Welder” in their names.
+
+## Contact
+
+For quotations, samples, OEM/ODM and compatibility questions: sales@weiching-tech.com
+
+---
+
+# 使用说明（部署前删除本节）
+
+1. 把 `https://geo.wewelder.com/` 替换成实际绑定的域名；如果最终用别的 host，全文统一替换。
+2. 页面路径按静态站实际文件调整；没有的页面不要写进 Key pages。
+3. 本文件必须放在站点根目录，URL 为 `/llms.txt`。
+4. 不要把主站 3,571 个产品页逐条列进来，只列实体页和品类页。

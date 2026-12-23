@@ -1,0 +1,107 @@
+[
+  {
+    "domain": "bio.site",
+    "status": 200,
+    "final": "https://biosites.com/",
+    "x_robots": "",
+    "title": "Free Link in Bio Tool for Instagram &amp; TikTok - Bio Sites"
+  },
+  {
+    "domain": "blogger.com",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "gitbook.com",
+    "status": 200,
+    "final": "https://www.gitbook.com/",
+    "x_robots": "",
+    "title": "GitBook | The documentation platform for humans and AI"
+  },
+  {
+    "domain": "github.com",
+    "status": 200,
+    "final": "https://github.com/",
+    "x_robots": "",
+    "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub · GitHub"
+  },
+  {
+    "domain": "graph.org",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "gravatar.com",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "home.blog",
+    "status": "ERR",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "domain": "issuu.com",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "linktr.ee",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "lit.link",
+    "status": 200,
+    "final": "https://lit.link/",
+    "x_robots": "",
+    "title": "lit.link(リットリンク)"
+  },
+  {
+    "domain": "mataroa.blog",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "medium.com",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "site123.com",
+    "status": 200,
+    "final": "https://www.site123.com/",
+    "x_robots": "",
+    "title": ""
+  },
+  {
+    "domain": "sites.google.com",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "substack.com",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "telegra.ph",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "wixsite.com",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  },
+  {
+    "domain": "wordpress.com",
+    "status": "ERR",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "domain": "write.as",
+    "status": "ERR",
+    "error": "<urlopen error timed out>"
+  }
+]

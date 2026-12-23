@@ -1,0 +1,33 @@
+{
+  "clicked": "DIV:验证您的所有权",
+  "url": "https://search.google.com/search-console/not-verified?original_url=/search-console?resource_id%3Dsc-domain:geo.wewelder.com&original_resource_id=sc-domain:geo.wewelder.com",
+  "title": "糟糕！您无权访问此资源",
+  "body": "help_outline\n帮助\nmanage_accounts\n用户设置\n\t\n搜索资源\n\nfeedback\n提交反馈\ninfo\nSearch Console 简介\n隐私权条款\n\n糟糕！您无权访问此资源\n当前登录身份：kunjing1314@gmail.com\n资源：geo.wewelder.com\n请使用一个可访问此资源的账号登录，或者向资源所有者申请访问权限。\n否则\n验证您的所有权\n通过 DNS 记录验证域名所有权\ngeo.wewelder.com\n1\n以下说明适用于：\n任何 DNS 提供商\nCloudflare.com\n2\n点按下面的开始验证按钮以启动验证流程：通过授权 Google 访问您在 Cloudflare.com 上的 DNS 账号，您只需执行几个简单的步骤即可\n3\n请先等待验证完成，然后再关闭该标签。\n\n无法通过域名提供商进行验证？\n若想使用其他验证方法，请尝试改为选择网址前缀资源\n移除资源\n稍后验证\n开始验证",
+  "inputs": [
+    {
+      "type": "text",
+      "name": "",
+      "value": "检查“”中的任何网址",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "value": "",
+      "placeholder": ""
+    }
+  ],
+  "codes": []
+}

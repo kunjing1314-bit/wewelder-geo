@@ -1,0 +1,9 @@
+URL,当前 title,当前 H1（商品名）,问题,实际产品（产品确认）,建议动作
+/products/WP-9-TIG-Torch.html,WP-9 TIG Torch 125A Air Cooled Flexible Head,WP-9/20 Clear Nozzle S4NQCN Kit,页面主题是焊枪，商品名却是喷嘴套装,,确认是焊枪则改商品名；确认是喷嘴套件则改 URL+SEO title
+/products/WP-17-TIG-Torch.html,WP-17 TIG Torch 150A Air Cooled Flexible Head,WP-17/18/26 Clear Nozzle S4NQCN Kit,页面主题是焊枪，商品名却是喷嘴套装,,同上
+/products/Profax-Style-MIG-Torch-PROFAX.html,Profax Style MIG Torch PROFAX 400A CO2,PROFAX 250A HeavyDuty MIG Torch Profax Style 15ft,400A 与 250A 功率不一致,,按真实功率统一
+/products/TBI-Style-MIG-Torch-TBI-3.html,TBI Style MIG Torch 200A 3M/4M/5M OEM,TBI 6G MIG/MAG Torch TBI Style,200A 与 6G 型号不一致,,按真实型号统一
+/products/Binzel-Style-MIG-Torch-RF-1.html,Binzel Style MIG Torch RF 180A 3M/4M/5M OEM,RF 15 MIG Torch Profax Style,URL/title 写 Binzel，商品名是 Profax,,按真实品牌/系列统一
+/products/Binzel-Style-MIG-Torch-RF-2.html,Binzel Style MIG Torch RF 230A 3-5M OEM,RF 25 MIG Torch Profax Style,同上，230A vs RF25,,按真实品牌/系列统一
+/products/Binzel-Style-MIG-Torch-RF-3.html,Binzel Style MIG Torch RF 300A 3M/4M/5M,RF 36 MIG Torch Profax Style,同上，300A vs RF36,,按真实品牌/系列统一
+/products/Customized-Complete-Cladding-Torch.html,Customized Complete TIG Cladding Torch,Cladding Torch Spare Parts,“整枪”与“备件”不一致,,按真实产品类型统一

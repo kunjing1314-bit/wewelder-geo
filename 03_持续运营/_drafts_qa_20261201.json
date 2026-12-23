@@ -1,0 +1,114 @@
+[
+  {
+    "file": "初稿_MIG焊机选型指南_20261201.md",
+    "words": 1352,
+    "title": "MIG Welding Machine Buyer's Guide: How to Choose | WEWELDER",
+    "titleLen": 59,
+    "metaLen": 145,
+    "h1": "How to Choose a MIG Welding Machine: A Practical Buyer's Guide",
+    "h2Count": 10,
+    "h2": [
+      "1. What a MIG welding machine actually does",
+      "2. Start with the metal: thickness decides the amps",
+      "3. Duty cycle: the number sellers hide",
+      "4. Input power: match the workshop, not the brochure",
+      "5. Wire feed and spool size",
+      "6. Gas or flux-cored?",
+      "7. Budget for the torch and consumables",
+      "8. Portability, duty and budget matrix",
+      "9. Eight-point checklist before you buy",
+      "10. FAQ"
+    ],
+    "faqCount": 6,
+    "links": [
+      {
+        "url": "/news/mig-torch-consumables-guide.html",
+        "status": 302,
+        "location": "/error.html"
+      },
+      {
+        "url": "/support.html",
+        "status": 200,
+        "location": ""
+      }
+    ]
+  },
+  {
+    "file": "初稿_TIG焊机选型指南_20261201.md",
+    "words": 1253,
+    "title": "TIG Welding Machine Buyer's Guide: AC/DC & Amps | WEWELDER",
+    "titleLen": 58,
+    "metaLen": 138,
+    "h1": "How to Choose a TIG Welding Machine: AC/DC, Amps and Duty Cycle",
+    "h2Count": 10,
+    "h2": [
+      "1. What TIG is good for",
+      "2. AC or DC: the first real decision",
+      "3. Amps by thickness",
+      "4. Duty cycle and cooling",
+      "5. HF start, lift start or scratch start",
+      "6. Torch and consumables",
+      "7. Gas and flow",
+      "8. Features worth paying for",
+      "9. Budget tiers and checklist",
+      "10. FAQ"
+    ],
+    "faqCount": 6,
+    "links": [
+      {
+        "url": "/news/mig-welding-machine-buyers-guide.html",
+        "status": 302,
+        "location": "/error.html"
+      },
+      {
+        "url": "/category/TIG-Torch.html",
+        "status": 200,
+        "location": ""
+      },
+      {
+        "url": "/category/Lift-TIG.html",
+        "status": 200,
+        "location": ""
+      },
+      {
+        "url": "/support.html",
+        "status": 200,
+        "location": ""
+      }
+    ]
+  },
+  {
+    "file": "初稿_MIG耗材指南_20261201.md",
+    "words": 1167,
+    "title": "MIG Torch Consumables: Tips, Nozzles & Liners | WEWELDER",
+    "titleLen": 56,
+    "metaLen": 144,
+    "h1": "MIG Torch Consumables Explained: Contact Tips, Nozzles, Liners and Diffusers",
+    "h2Count": 10,
+    "h2": [
+      "1. The five consumables in a MIG torch",
+      "2. Contact tips: size, material and replacement",
+      "3. Nozzles: taper vs cylindrical",
+      "4. Liners: steel, Teflon and aluminium",
+      "5. Diffusers and insulators",
+      "6. What “Binzel-style” and “Tweco-style” actually mean",
+      "7. Replacement interval: a practical starting point",
+      "8. Troubleshooting: the four common failures",
+      "9. How to order the right part",
+      "10. FAQ"
+    ],
+    "faqCount": 6,
+    "links": [
+      {
+        "url": "/category/MIG-Wear-Parts.html",
+        "status": 200,
+        "location": ""
+      },
+      {
+        "url": "/support.html",
+        "status": 200,
+        "location": ""
+      }
+    ]
+  }
+]

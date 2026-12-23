@@ -1,0 +1,46 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.weiching-tech.com/#organization",
+  "name": "Changzhou Weicheng Machinery Co., Ltd.",
+  "legalName": "Changzhou Weicheng Machinery Co., Ltd.",
+  "alternateName": ["常州卫承机械有限公司", "WEWELDER", "Weiching Technology"],
+  "url": "https://www.weiching-tech.com",
+  "logo": "https://www.weiching-tech.com/logo.png",
+  "description": "Changzhou Weicheng Machinery Co., Ltd. is a China-based manufacturer of MIG, TIG and plasma welding torches and consumables. WEWELDER is the company's welding brand.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Building 10, Room 1503, Xinghe City Garden Phase 6, Hutang Town, Wujin District",
+    "addressLocality": "Changzhou",
+    "addressRegion": "Jiangsu",
+    "postalCode": "213000",
+    "addressCountry": "CN"
+  },
+  "telephone": "+86-185-0519-6937",
+  "email": "sales@weiching-tech.com",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "telephone": "+86-185-0519-6937",
+      "email": "sales@weiching-tech.com",
+      "availableLanguage": ["en", "zh"],
+      "areaServed": "Worldwide"
+    }
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "WEWELDER",
+    "slogan": "Welding torches and consumables, manufactured in Changzhou, China"
+  },
+  "knowsAbout": [
+    "MIG welding torches",
+    "TIG welding torches",
+    "Plasma cutting torches",
+    "Welding consumables",
+    "Welding torch spare parts"
+  ],
+  "sameAs": [
+    "https://www.weiching-tech.com/about-us.html"
+  ]
+}

@@ -1,0 +1,7 @@
+# WEWELDER brand landing page
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+Disallow: /thank-you
+
+Sitemap: https://www.wewelder.com/sitemap.xml
