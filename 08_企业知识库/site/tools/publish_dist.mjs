@@ -46,7 +46,7 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const missing = [];
 for (const loc of locs) {
   const p = new URL(loc).pathname;
-  const file = p === "/" ? "index.html" : loc.endsWith("/") ? "index.html" : p.slice(1) + ".html";
+  const file = p === "/" ? "index.html" : p.endsWith("/") ? "index.html" : p.endsWith(".html") ? p.slice(1) : p.slice(1) + ".html";
   if (!existsSync(path.join(DIST, file))) missing.push([loc, file]);
 }
 
