@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,9 +19,17 @@ jobs:
           node tools/build.mjs
           node tools/check.mjs
           node tools/publish_dist.mjs
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
         with:
-          apiToken: ${{ secrets.CF_API_TOKEN }}
-          accountId: ${{ secrets.CF_ACCOUNT_ID }}
-          command: pages deploy 08_企业知识库/dist --project-name wewelder-geo --branch main --commit-dirty=true
+          name: dist
+          path: 08_企业知识库/dist
+          retention-days: 1
+      - name: Deploy via WEWELDER repo (has CF secrets)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api repos/kunjing1314-bit/WEWELDER/dispatches \
+            -f event_type='deploy-geo' \
+            -f "client_payload[repo]=${{ github.repository }}" \
+            -f "client_payload[run_id]=${{ github.run_id }}"
