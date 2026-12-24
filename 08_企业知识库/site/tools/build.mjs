@@ -43,7 +43,7 @@ const ORG = {
 };
 
 const NAV = [
-  ["products.html", "Products"],
+  ["products.html#wch-search", "Part numbers"],
   ["catalog.html", "Catalog"],
   ["capabilities.html", "Capabilities"],
   ["quality.html", "Quality"],
@@ -106,7 +106,7 @@ const foot = () => `
       </div>
       <div>
         <h4>Products</h4>
-        <p><a href="products.html">All categories</a><br><a href="mig-consumables.html">MIG consumables</a><br><a href="tig-torches.html">TIG torches</a><br><a href="plasma-consumables.html">Plasma consumables</a><br><a href="${mainLink("", "footer-catalogue")}">Official product catalogue</a></p>
+        <p><a href="products.html#wch-search">All-brand part-number search</a><br><a href="products.html">All categories</a><br><a href="mig-consumables.html">MIG consumables</a><br><a href="tig-torches.html">TIG torches</a><br><a href="plasma-consumables.html">Plasma consumables</a><br><a href="${mainLink("", "footer-catalogue")}">Official product catalogue</a></p>
       </div>
       <div>
         <h4>Company</h4>
@@ -172,7 +172,8 @@ pages.push({
     <h1>MIG, TIG and plasma welding torches and consumables</h1>
     <p class="lead">Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER&reg;. Official website: <a href="${mainLink("", "home-entity")}" style="color:#fff;text-decoration:underline">https://www.weiching-tech.com</a>.</p>
     <div class="actions">
-      <a class="btn light" href="contact.html">Send your part list</a>
+      <a class="btn light" href="products.html#wch-search">Search all part numbers &rarr;</a>
+      <a class="btn ghost" href="contact.html" style="color:#fff;border-color:rgba(255,255,255,.5)">Send your part list</a>
       <a class="btn ghost" href="products.html" style="color:#fff;border-color:rgba(255,255,255,.5)">Browse categories</a>
     </div>
   </div>
@@ -398,7 +399,7 @@ pages.push({
 /* -------------------------------- PRODUCTS -------------------------------- */
 pages.push({
   path: "products.html",
-  nav: "Products",
+  nav: "Part numbers",
   title: "Welding torches and consumables - product categories",
   description: "MIG, TIG, plasma, automation and cable categories from WEWELDER: contact tips, nozzles, liners, collets, gas lenses, ceramic cups and torch bodies.",
   h1: "Product categories",
@@ -485,7 +486,7 @@ const MIG_FAQ = [
 ];
 pages.push({
   path: "mig-consumables.html",
-  nav: "Products",
+  nav: "Part numbers",
   title: "MIG torch consumables: contact tips, nozzles and liners",
   description: "MIG/MAG consumables from WEWELDER: CuCrZr and E-Cu contact tips 0.6-1.6 mm, tapered and cylindrical nozzles, diffusers, steel/Teflon liners and insulators.",
   h1: "MIG / MAG torch consumables",
@@ -575,7 +576,7 @@ const TIG_FAQ = [
 ];
 pages.push({
   path: "tig-torches.html",
-  nav: "Products",
+  nav: "Part numbers",
   title: "TIG torches and parts: WP-17, WP-26, SR series",
   description: "Air-cooled WP-17 and WP-26 TIG torches, water-cooled SR bodies, collets, collet bodies, gas lenses, ceramic cups and torch heads from WEWELDER.",
   h1: "TIG torches and consumables",
@@ -641,7 +642,7 @@ const PLASMA_FAQ = [
 ];
 pages.push({
   path: "plasma-consumables.html",
-  nav: "Products",
+  nav: "Part numbers",
   title: "Plasma cutting consumables: electrodes, nozzles, shields",
   description: "Plasma torch consumables from WEWELDER: electrodes, nozzles, shield cups and swirl rings for P80-style and comparable plasma cutting torches.",
   h1: "Plasma cutting consumables",
@@ -1684,12 +1685,12 @@ if (PRODUCT_LEGACY_PAGE_INDEX !== -1) pages.splice(PRODUCT_LEGACY_PAGE_INDEX, 1)
 
 pages.push({
   path: "products.html",
-  nav: "Products",
-  title: "Welding torch parts and brand cross-reference index",
-  description: `Search ${productNumber(PRODUCT_ROWS.length)} MIG, TIG, plasma and PPE part references across ${PRODUCT_BRANDS.length} brands. Find WCH cross-reference IDs, Chinese labels, processes and source documents.`,
-  h1: "Products and brand cross-reference index",
-  lead: `Browse ${productNumber(PRODUCT_ROWS.length)} part references from ${PRODUCT_BRANDS.length} brands across MIG, TIG and plasma welding, then send us the part number you need to match.`,
-  crumb: '<a href="index.html">Home</a> / Products',
+  nav: "Part numbers",
+  title: "All-Brand Welding Part-Number Search | WEWELDER",
+  description: `Search ${productNumber(WCH_MAPPINGS.length)} MIG and TIG cross-references across ${WCH_BRANDS.length} brands by original part number or WCH reference, then browse ${productNumber(PRODUCT_ROWS.length)} parts by process, brand and source.`,
+  h1: "All-brand part-number search and welding reference index",
+  lead: `Search original brand part numbers in the WCH cross-reference index, then browse ${productNumber(PRODUCT_ROWS.length)} MIG, TIG and plasma part references from ${PRODUCT_BRANDS.length} brands. No account or email is needed to search.`,
+  crumb: '<a href="index.html">Home</a> / Part numbers',
   body: `
 <section class="block alt">
   <div class="wrap">
@@ -1702,39 +1703,12 @@ pages.push({
   </div>
 </section>
 
-<section class="block">
-  <div class="wrap">
-    <div class="section-head"><h2>Product categories</h2><p>Start with the WEWELDER product family, or use the brand index below to find an original part reference.</p></div>
-    <div class="grid g3">
-      ${CATS.map(([href, title, text]) => `<a class="card" href="${href}"><h3>${escapeContent(title)}</h3><p>${escapeContent(text)}</p><span class="more">View category &rarr;</span></a>`).join("\n      ")}
-    </div>
-  </div>
-</section>
-
-<!-- FEATURED_PRODUCTS -->
-
-<section class="block alt" id="process-index">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Browse by welding process</h2>
-      <p>Counts show source entries for each welding process. A part number can appear under more than one brand.</p>
-    </div>
-    <div class="grid g3">
-      ${PRODUCT_PROCESS_ORDER.map((process) => {
-        const count = PRODUCT_PROCESS_COUNTS.get(process) || 0;
-        const brandCount = PRODUCT_BRANDS.filter((group) => group.processes.includes(process)).length;
-        return `<article class="card"><h3>${escapeContent(process)}</h3><p><strong>${productNumber(count)}</strong> part references from <strong>${productNumber(brandCount)}</strong> brands</p><a class="more" href="#brand-search">Search ${escapeContent(process)} parts &rarr;</a></article>`;
-      }).join("\n      ")}
-    </div>
-    ${PRODUCT_EXTRA_PROCESSES.length ? `<p class="note" style="margin-top:24px">The ${productNumber(PRODUCT_ROWS.length)}-entry source also includes ${PRODUCT_EXTRA_PROCESSES.map((process) => `${productNumber(PRODUCT_PROCESS_COUNTS.get(process))} ${escapeContent(process)} accessory references`).join(" and ")}. These remain searchable in the brand index but are not counted as welding processes.</p>` : ""}
-  </div>
-</section>
-
 <section class="block" id="wch-search">
   <div class="wrap">
     <div class="section-head">
-      <h2>Find a WEWELDER WCH reference</h2>
-      <p>Search ${productNumber(WCH_MAPPINGS.length)} deterministic MIG and TIG cross-references by source/reference number, WCH reference, brand or product name. Number basis is shown for every result; catalogue SKU fallbacks are not verified OEM part numbers.</p>
+      <p class="kicker">All-brand part-number index</p>
+      <h2>Search original brand part numbers and WCH references</h2>
+      <p>Search ${productNumber(WCH_MAPPINGS.length)} deterministic MIG and TIG cross-references across ${productNumber(WCH_BRANDS.length)} reference brands by source/reference number, WCH reference, brand or product name. Number basis is shown for every result; catalogue SKU fallbacks are not verified OEM part numbers. Looking for another brand? Start typing its name or part number below.</p>
     </div>
     <div class="warn"><strong>Identification, not automatic fit approval.</strong> A WCH reference is a stable WEWELDER index number for sourcing and discussion. It does not claim stock, a released production SKU or verified form-fit-function compatibility. Engineering verification is required before ordering.</div>
     <form class="rfq catalog-toolbar" id="wch-filters" role="search" style="max-width:none" novalidate>
@@ -1767,6 +1741,34 @@ pages.push({
       <button class="btn ghost" id="wch-next" type="button" disabled>Next</button>
     </div>
     <noscript><p class="note">JavaScript is disabled. Use the CSV or JSON download above to search all WCH references.</p></noscript>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="section-head"><h2>Product categories</h2><p>Start with the WEWELDER product family, or use the brand index below to find an original part reference.</p></div>
+    <div class="grid g3">
+      ${CATS.map(([href, title, text]) => `<a class="card" href="${href}"><h3>${escapeContent(title)}</h3><p>${escapeContent(text)}</p><span class="more">View category &rarr;</span></a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED_PRODUCTS -->
+
+<section class="block alt" id="process-index">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Browse by welding process</h2>
+      <p>Counts show source entries for each welding process. A part number can appear under more than one brand.</p>
+    </div>
+    <div class="grid g3">
+      ${PRODUCT_PROCESS_ORDER.map((process) => {
+        const count = PRODUCT_PROCESS_COUNTS.get(process) || 0;
+        const brandCount = PRODUCT_BRANDS.filter((group) => group.processes.includes(process)).length;
+        return `<article class="card"><h3>${escapeContent(process)}</h3><p><strong>${productNumber(count)}</strong> part references from <strong>${productNumber(brandCount)}</strong> brands</p><a class="more" href="#brand-search">Search ${escapeContent(process)} parts &rarr;</a></article>`;
+      }).join("\n      ")}
+    </div>
+    ${PRODUCT_EXTRA_PROCESSES.length ? `<p class="note" style="margin-top:24px">The ${productNumber(PRODUCT_ROWS.length)}-entry source also includes ${PRODUCT_EXTRA_PROCESSES.map((process) => `${productNumber(PRODUCT_PROCESS_COUNTS.get(process))} ${escapeContent(process)} accessory references`).join(" and ")}. These remain searchable in the brand index but are not counted as welding processes.</p>` : ""}
   </div>
 </section>
 
@@ -1858,7 +1860,7 @@ ${renderProductBrandSection("other-brands", "Other brands", "Brands with fewer t
       "@type": "CollectionPage",
       "@id": SITE + "/products.html#collection",
       url: SITE + "/products.html",
-      name: "Welding torch parts and brand cross-reference index",
+      name: "All-brand part-number search and welding reference index",
       description: `A searchable index of ${productNumber(PRODUCT_ROWS.length)} source references across ${PRODUCT_BRANDS.length} brands, including ${productNumber(WCH_MAPPINGS.length)} WCH MIG and TIG identification mappings.`,
       inLanguage: "en",
       isPartOf: { "@id": SITE + "/#website" },
@@ -2473,10 +2475,10 @@ Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma 
 
 - ${SITE}/about.html — company facts
 - ${SITE}/brand.html — official channels
-- ${SITE}/products.html — product families
+- ${SITE}/products.html — product families and all-brand number search (${WCH_MAPPINGS.length} MIG/TIG refs, ${WCH_BRANDS.length} brands)
 ${llmsProductLinks}
-- ${SITE}/data/wch-cross-reference.json — WCH MIG/TIG identification mappings with brands, source numbers, number basis and sources; catalog SKU fallbacks are not verified OEM part numbers
-- ${SITE}/data/wch-cross-reference.csv — spreadsheet export of the same mappings, including number basis
+- ${SITE}/data/wch-cross-reference.json — WCH MIG/TIG mappings with brands, source numbers, basis and sources; catalog SKU fallbacks are not verified OEM part numbers
+- ${SITE}/data/wch-cross-reference.csv — CSV export of the same mappings and number basis
 - ${SITE}/quality.html — quality process
 - ${SITE}/faq.html — buyer answers
 - ${SITE}/contact.html — RFQ contact

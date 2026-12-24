@@ -184,7 +184,13 @@
   }
 
   function applyFilters(resetPage) {
-    if (resetPage !== false) page = 1;
+    // A process/brand change or submitted search is an explicit query update.
+    // Cancel any stale debounce so it cannot reset the results to page 1 after
+    // the user has started paging through the newly filtered matches.
+    if (resetPage !== false) {
+      window.clearTimeout(debounce);
+      page = 1;
+    }
     var query = normalise(input.value);
     var terms = query.split(/\s+/).filter(Boolean);
     filtered = mappings.filter(function (record) {

@@ -100,6 +100,7 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
           <div class="product-actions">
             <a class="product-button product-button-primary" href="contact.html">Request a quote <span aria-hidden="true">&rarr;</span></a>
             <a class="product-button product-button-light" href="${esc(product.sourceUrl)}" target="_blank" rel="noopener noreferrer">View official product <span aria-hidden="true">&nearr;</span></a>
+            <a class="product-button product-button-dark" href="products.html#wch-search">Search all part numbers <span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="product-reference">Model / reference <strong>${esc(product.mpn)}</strong><span>WEWELDER / weiching-tech</span></p>
         </div>

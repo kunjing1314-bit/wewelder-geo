@@ -190,6 +190,26 @@ try {
   const productFilters = readFileSync("assets/product-filters.js", "utf8");
   if (!products.includes('src="assets/product-filters.js"') || !productFilters.includes("query.split(/\\s+/)")) error("PRODUCT_SEARCH", "external filter script or whitespace regex missing");
   if (!products.includes('href="data/wch-cross-reference.csv"') || !products.includes('src="assets/wch-search.js"')) error("WCH_PAGE", "downloads or script missing");
+  const wchPosition = products.indexOf('id="wch-search"');
+  const firstSupportingSection = Math.min(
+    products.indexOf('id="featured-products"'),
+    products.indexOf('id="process-index"'),
+    products.indexOf('id="brand-search"'),
+  );
+  if (wchPosition === -1 || products.indexOf('id="wch-search"', wchPosition + 1) !== -1 || firstSupportingSection === -1 || wchPosition > firstSupportingSection) {
+    error("WCH_DISCOVERY", "products.html", "the all-brand part-number search must appear once, before featured products and category/brand indexes");
+  }
+  if (!products.includes("Search original brand part numbers and WCH references")) error("WCH_SEARCH_HEADING", "products.html", "all-brand search heading missing");
+  for (const [name, doc] of html) {
+    if (!doc.includes('<a href="products.html#wch-search"') && !doc.includes('<a href="products#wch-search"')) error("PART_NUMBER_NAV", name, "Part numbers link missing from navigation");
+  }
+  const homeHtml = html.get("index.html") || "";
+  if (!/class="btn light" href="products(?:\.html)?#wch-search">Search all part numbers/.test(homeHtml)) error("PART_NUMBER_HOME_CTA", "index.html", "hero search CTA missing");
+  for (const [name, doc] of html) {
+    if (name.startsWith("product-") && !/class="product-button product-button-dark" href="products(?:\.html)?#wch-search">Search all part numbers/.test(doc)) {
+      error("PART_NUMBER_PRODUCT_CTA", name, "hero link to the all-brand index missing");
+    }
+  }
   for (const [name, doc] of html) {
     const executableMarkup = doc.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "");
     if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(executableMarkup)) error("CSP_INLINE_SCRIPT", name, "inline executable script is blocked by script-src 'self'");
