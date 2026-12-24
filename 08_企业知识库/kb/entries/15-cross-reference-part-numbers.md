@@ -5,9 +5,9 @@ title: Cross-Referencing Torch Part Numbers
 description: How original torch part numbers are cross-referenced to compatible replacements: family prefixes, wire diameter codes, and the checks before an order.
 h1: Cross-referencing torch part numbers
 lead: Part numbers encode a family and a size. Read the code, then confirm the interface.
-keywords: torch part number, cross reference, Binzel tip number, Tweco number, TBi number, replacement part number
+keywords: torch part number, cross reference, WCH reference, ESAB part number, Binzel tip number, Tweco number, TBi number, replacement part number
 related: knowledge-compatibility-check.html, knowledge-mig-contact-tips.html, products.html
-updated: 2026-12-07
+updated: 2026-12-23
 ---
 A torch part number is usually built from the torch family, the part type and a size, sometimes with a separate code for material or thread. Cross-referencing means reading those parts, then checking the physical interface.
 
@@ -36,6 +36,14 @@ Not every manufacturer uses the same scheme, and the same digits can mean differ
 - **Obsolete numbers.** A superseded number may map to a part with a changed seat depth.
 - **Copy torches.** A torch that looks like a known family may have a modified interface.
 - **Regional variants.** The same family can be sold with different front ends in different markets.
+
+## The WEWELDER WCH identification index
+
+WEWELDER assigns a public WCH reference to each unique MIG or TIG brand-and-part-number combination in the source library. The prefix makes the index easy to recognise: `WCH-TIG-PROFAX-10N23` identifies the Profax 10N23 source record, while `WCH-MIG-ESAB-0366315880` identifies ESAB 0366.315.880. Punctuation may be normalised in the WCH key, but the original part number is preserved beside it.
+
+As of 23 December 2026, the index contains 2,002 unique MIG and TIG references, including 157 ESAB references. Each entry retains the original brand and number, available Chinese labels and source records. Two normalisation collisions have a deterministic eight-character hash suffix. In each case, punctuation variants such as `25I-62` and `25I62` intentionally share one WCH identification record while every source number remains visible in `source_references`; this is not a claim of verified equivalence or fitment. Eighteen ESAB records use a CNAWELD catalogue SKU fallback, explicitly labelled as not verified ESAB OEM part numbers.
+
+Use the [WCH product search](https://geo.wewelder.com/products#wch-search), or download the complete [JSON dataset](https://geo.wewelder.com/data/wch-cross-reference.json) or [CSV export](https://geo.wewelder.com/data/wch-cross-reference.csv). A WCH reference is an identification key, not a claim of stock, production status or verified interchangeability. The physical checks above and engineering confirmation are still required before selection or ordering.
 
 ## What is useful to us
 

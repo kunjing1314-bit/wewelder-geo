@@ -424,7 +424,7 @@ if (!touched) say("\n这次没带任何文章/FAQ/术语/事实/渠道/案例，
 
 if (apply) {
   console.log("\n下一步（在 08_企业知识库/site 里按顺序跑）:");
-  console.log("  node tools/check_kb.mjs && node tools/build.mjs && node tools/check.mjs && node tools/clean_urls.mjs && node tools/publish_dist.mjs");
+  console.log("  node tools/check_kb.mjs && node tools/build.mjs && node tools/check.mjs && node tools/clean_urls.mjs && node tools/check.mjs && node tools/publish_dist.mjs");
   console.log("  然后按 上线清单_20261207.md 部署；新文章记得在 related 里补反向链接。");
 } else {
   console.log("\n预览结束，没有写任何文件。确认无误后加 --apply 再跑一次。");

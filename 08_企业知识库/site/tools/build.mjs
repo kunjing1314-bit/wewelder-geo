@@ -2,6 +2,7 @@
 // Run: node tools/build.mjs   (from site/)
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { buildProductPages } from "./product-pages.mjs";
 
 const SITE = "https://geo.wewelder.com"; // GEO static knowledge base on its own subdomain; wewelder.com apex keeps its 301 to the main site.
 const MAIN = "https://www.weiching-tech.com";
@@ -68,10 +69,12 @@ const head = (p) => `<!doctype html>
 <meta property="og:title" content="${escapeContent(p.title)}">
 <meta property="og:description" content="${escapeContent(p.description)}">
 <meta property="og:url" content="${p.path === "index.html" ? SITE + "/" : SITE + "/" + p.path}">
-<meta property="og:image" content="${SITE}/assets/og-image.png">
+<meta property="og:image" content="${p.ogImage ? SITE + "/" + p.ogImage : SITE + "/assets/og-image.png"}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
+${p.extraCss ? `<link rel="stylesheet" href="${p.extraCss}">` : ""}
+<link rel="alternate" type="application/rss+xml" title="WEWELDER GEO product and knowledge updates" href="${SITE}/feed.xml">
 ${p.path === "index.html" ? pages.filter((x) => x.path !== "index.html" && x.path !== "404.html").map((x) => `<link rel="prefetch" href="${x.path}">`).join("\n") : ""}
 <script type="application/ld+json">${JSON.stringify(ORG)}</script>
 ${(p.schema || []).map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join("\n")}
@@ -80,12 +83,13 @@ ${(p.schema || []).map((s) => `<script type="application/ld+json">${JSON.stringi
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html">WEWELDER<span class="reg">&reg;</span><small>Weiching</small></a>
+    <a class="logo" href="index.html">WEWELDER<span class="reg">&reg;</span><small>weiching-tech</small></a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false">Menu</button>
     <nav class="nav" id="nav">
       ${NAV.map(([h, t]) => `<a href="${h}"${p.nav === t ? ' aria-current="page"' : ""}>${t}</a>`).join("\n      ")}
       <a class="btn" href="contact.html">Request a quote</a>
     </nav>
+    <a class="main-site-btn" href="${mainLink("", "header-main-site")}" target="_blank" rel="noopener" aria-label="Visit the WEWELDER main website">Main website <span aria-hidden="true">&nearr;</span></a>
   </div>
 </header>
 <main id="main">`;
@@ -96,7 +100,7 @@ const foot = () => `
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="logo" href="index.html" style="color:#fff">WEWELDER<span class="reg">&reg;</span></a>
+        <a class="logo" href="index.html" style="color:#fff">WEWELDER<span class="reg">&reg;</span><small>weiching-tech</small></a>
         <p class="entity" style="margin-top:14px">Changzhou Weicheng Machinery Co., Ltd. - maker of WEWELDER&reg; MIG, TIG and plasma welding torches and consumables in Changzhou, China.</p>
         <p>Registered office: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China</p>
       </div>
@@ -185,6 +189,8 @@ pages.push({
     </div>
   </div>
 </section>
+
+<!-- FEATURED_PRODUCTS -->
 
 <section class="block alt">
   <div class="wrap">
@@ -690,123 +696,561 @@ pages.push({
   ],
 });
 
-/* ----------------------------- CAPABILITIES -------------------------------- */
 pages.push({
   path: "capabilities.html",
   nav: "Capabilities",
-  title: "OEM and ODM welding parts - tooling, sampling, QC",
-  description: "How WEWELDER runs OEM/ODM projects: drawing review, tooling, first article, pilot run, mass production and inspection records for welding torch parts.",
-  h1: "OEM / ODM capabilities",
-  lead: "From drawing or sample to repeatable production, with the tooling, inspection and documentation that distributors and equipment makers need.",
+  title: "OEM/ODM welding torch parts and private-label consumables",
+  description: "Explore WEWELDER OEM/ODM support: custom torch parts, private-label consumables, robotic spares, cross-reference service, MOQ guidance, FAI and 8D.",
+  h1: "OEM / ODM capabilities for welding torches and consumables",
+  lead: "Changzhou Weicheng Machinery Co., Ltd. helps equipment manufacturers, distributors, automation integrators and MRO teams turn a drawing, sample or original part number into a controlled, repeatable supply programme.",
   crumb: '<a href="index.html">Home</a> / Capabilities',
   body: `
 <section class="block">
   <div class="wrap">
-    <h2>The project path</h2>
+    <div class="section-head">
+      <h2>One manufacturing partner, five buying scenarios</h2>
+      <p>WEWELDER&reg; supplies MIG/MAG, TIG, plasma and robotic welding parts from Changzhou, China. Each programme starts with the application and interface, then locks the approved specification, packing format and inspection records before repeat production.</p>
+    </div>
     <div class="grid g3">
-      <div class="card"><h3>1 &middot; Drawing review</h3><p>We check material, tolerances, thread and mating parts against your drawing or sample, and flag anything that will be hard to hold in production.</p></div>
-      <div class="card"><h3>2 &middot; Tooling and first article</h3><p>Tooling is quoted separately where needed. The first article is inspected and sent with a dimension report before any batch run.</p></div>
-      <div class="card"><h3>3 &middot; Pilot run</h3><p>A small pilot batch validates the process, the packing and the labelling before mass production is released.</p></div>
-      <div class="card"><h3>4 &middot; Mass production</h3><p>Batch records, material certificates and in-process inspection are kept per lot.</p></div>
-      <div class="card"><h3>5 &middot; Final inspection</h3><p>Critical dimensions are checked 100%; sampling is used for the rest, with photos and a report on request.</p></div>
-      <div class="card"><h3>6 &middot; Packing and shipping</h3><p>Neutral, private-label or WEWELDER packing, with export cartons, labels and documents prepared for the destination market.</p></div>
+      <a class="card" href="#equipment-manufacturers"><h3>Welding equipment manufacturers</h3><p>Custom torch bodies, front ends and consumables supplied under your own label.</p><span class="more">OEM support &rarr;</span></a>
+      <a class="card" href="#industrial-distributors"><h3>Industrial distributors</h3><p>Catalogue consolidation, cross-referencing, private label and flexible fulfilment.</p><span class="more">Distributor support &rarr;</span></a>
+      <a class="card" href="#automation-integrators"><h3>Automation and robotics integrators</h3><p>Repeatable front-end geometry, cleaning-station spares and wire-feed components.</p><span class="more">Automation support &rarr;</span></a>
+      <a class="card" href="#mro-service"><h3>MRO and service providers</h3><p>Planned spares, urgent replacement support, batch records and troubleshooting.</p><span class="more">MRO support &rarr;</span></a>
+      <a class="card" href="#custom-manufacturing"><h3>Custom manufacturing</h3><p>Drawing review, tooling, material selection, first article inspection and moulded parts.</p><span class="more">ODM support &rarr;</span></a>
+      <a class="card" href="#project-path"><h3>A controlled six-step project path</h3><p>Drawing review, tooling, first article, pilot, mass production and shipping.</p><span class="more">See the process &rarr;</span></a>
     </div>
   </div>
 </section>
 
-<section class="block alt">
-  <div class="wrap split">
-    <div>
-      <h2>What you can hand over</h2>
-      <ul>
-        <li>A 2D drawing with material and tolerances</li>
-        <li>A 3D model (STEP)</li>
-        <li>A physical sample and a target price</li>
-        <li>An original part number plus the torch model</li>
-      </ul>
-      <h2>What we return</h2>
-      <ul>
-        <li>Feasibility notes and any drawing changes we recommend</li>
-        <li>Tooling cost and lead time, quoted separately</li>
-        <li>Unit price by quantity band</li>
-        <li>First-article inspection report</li>
-        <li>Packing and labelling proposal</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Commercial basics</h3>
-      <p><strong>MOQ:</strong> confirmed per item - stock sizes and custom runs differ.</p>
-      <p><strong>Lead time:</strong> confirmed at quotation; custom parts include tooling time.</p>
-      <p><strong>Trade terms:</strong> FOB Shanghai or Ningbo; EXW on request.</p>
-      <p><strong>Payment:</strong> confirmed at quotation.</p>
-      <p style="margin-bottom:0"><strong>Samples:</strong> available on request; cost and freight confirmed per case.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block">
+<section class="block alt" id="equipment-manufacturers">
   <div class="wrap">
-    <h2>Private label, done properly</h2>
-    <p>Private label is not just a sticker on a box. It means the label carries your brand and legal entity, the packaging matches your market's language requirements, and the batch is traceable back to our production record. We produce the artwork check, the label proof and the carton specification before the first carton is packed.</p>
-    <div class="note">If you sell into the EU, tell us at quotation stage - we will confirm which documentation we can provide and which is your responsibility as the importer.</div>
+    <div class="section-head">
+      <h2>1. Welding equipment manufacturers (OEM)</h2>
+      <p>For torch and equipment brands that need production parts to fit an existing platform, carry their own identity and remain consistent across repeat orders.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>What you typically need</h3>
+        <ul style="margin-bottom:0">
+          <li>Torch bodies and front ends made to a controlled drawing, with thread, seat, bore and mating-part fit clearly defined.</li>
+          <li>A single source for repeat consumables as well as assemblies, without redesigning the torch around a catalogue substitute.</li>
+          <li>Your own part numbers, marking and packaging, with no confusion between a compatible replacement and an original-brand part.</li>
+          <li>Approved samples and inspection evidence before a production release.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What WEWELDER provides</h3>
+        <ul style="margin-bottom:0">
+          <li><strong>Custom torch bodies and front ends to drawing</strong>, including machined bodies, swan-neck and front-end components reviewed against the mating interface.</li>
+          <li><strong>Private-label consumables</strong> such as contact tips, gas nozzles, diffusers and liners, with the material and size agreed per item.</li>
+          <li><strong>Brand-compatible parts under your label</strong>, cross-referenced to the torch family and original number while remaining clearly identified as WEWELDER-supplied compatible parts.</li>
+          <li><strong>Custom packaging and labelling</strong>: part marking where feasible, inner bags, boxes, kits, carton labels and customer item codes.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div>
+        <h3>Typical lead time and MOQ guidance</h3>
+        <p>Standard-size consumables normally have a lower MOQ than custom-machined bodies, special materials or printed packaging. MOQ is quoted per part number and packing unit. A new custom project includes drawing review, any required tooling, first article approval and a pilot before recurring production; an approved repeat item does not normally repeat the tooling stage. Working-day production time and transit are confirmed separately in the quotation.</p>
+      </div>
+      <div class="card">
+        <h3>What to send us</h3>
+        <p>Send the 2D drawing and STEP model where available, a physical or mating-part sample, torch model, original reference, material and tolerance requirements, order and annual quantities, target market, and your marking or packaging artwork.</p>
+        <a class="btn" href="contact.html">Start an OEM review</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="cta"><div class="wrap"><h2>Start with a drawing or a sample</h2><p>Send the file, the target quantity and the destination market. We reply with feasibility, tooling and price.</p><div class="actions"><a class="btn light" href="contact.html">Start an OEM project</a></div></div></section>`,
-  schema: [{ "@context": "https://schema.org", "@type": "WebPage", url: SITE + "/capabilities.html", name: "OEM and ODM capabilities" }],
+<section class="block" id="industrial-distributors">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>2. Industrial distributors</h2>
+      <p>For distributors building a broad welding accessory range without managing a separate supplier, label system and shipment for every product family.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>What you typically need</h3>
+        <ul style="margin-bottom:0">
+          <li>One purchase order covering fast-moving consumables and slower accessory lines, with consistent SKUs and pack quantities.</li>
+          <li>Private-label or neutral packing that can sit beside existing stocked brands.</li>
+          <li>A reliable answer when a customer supplies only an original part number or a torch model.</li>
+          <li>Scheduled replenishment, consolidated shipping or a delivery route that fits your warehouse and customers.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What WEWELDER provides</h3>
+        <ul style="margin-bottom:0">
+          <li><strong>Full accessory catalogue consolidation</strong> across MIG/MAG, TIG, plasma, robotic torch parts and related accessories, so the agreed range can be managed on one PO.</li>
+          <li><strong>Private-label and neutral packing</strong>, including customer item codes, inner-pack labels and export cartons approved before packing.</li>
+          <li><strong>Cross-reference service</strong>: send the original part number, torch model and relevant size; we return the proposed WEWELDER equivalent and flag any dimension or fit information still needed.</li>
+          <li><strong>Drop-ship and warehousing support by agreement</strong>, with release schedules, consignee details, labels, storage window and shipping responsibilities scoped before the order.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div>
+        <h3>Typical lead time and MOQ guidance</h3>
+        <p>Stock sizes can often be planned in smaller quantities; custom runs and printed packaging usually carry higher, item-specific MOQs. Ask whether mixed part numbers can be consolidated commercially without assuming they share one MOQ. A consolidated order may follow the longest production item unless split releases are agreed. We quote stock availability, production working days, packing and the assumed freight method separately.</p>
+      </div>
+      <div class="card">
+        <h3>What to send us</h3>
+        <p>Send a spreadsheet of original part numbers, product descriptions, torch models, sizes and estimated quantities. Add your existing SKU, pack unit, artwork or neutral-pack requirement, destination, required delivery schedule and whether you need consolidated, split or drop-ship delivery.</p>
+        <a class="btn" href="contact.html">Send a distributor part list</a>
+      </div>
+    </div>
+    <p class="note">Third-party names and numbers are used only for identification and cross-reference. A similar-looking number is not proof of fit; the torch family and physical interface are checked before a replacement is approved. No affiliation or endorsement is implied.</p>
+  </div>
+</section>
+
+<section class="block alt" id="automation-integrators">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>3. Automation and robotics integrators</h2>
+      <p>For automated cells where tip position, front-end rigidity, wire feed and changeover consistency affect the robot programme and production uptime.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>What you typically need</h3>
+        <ul style="margin-bottom:0">
+          <li>A torch front end that repeats its seated position and maintains concentricity after consumable changes or collision recovery.</li>
+          <li>Consumables and cleaning-station parts matched as one working system, not ordered as unrelated components.</li>
+          <li>Quick replacement during planned stoppages and a controlled spare-parts list for every cell variant.</li>
+          <li>Stable wire guidance for the actual wire type, diameter, liner route and duty cycle.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What WEWELDER provides</h3>
+        <ul style="margin-bottom:0">
+          <li><strong>Robotic torch bodies and PSF-compatible front ends</strong>, checked against the named torch family, original references and front-end geometry.</li>
+          <li><strong>Cleaning-station spares</strong> such as reamers, blades and clamping parts where supplied, matched to the station and nozzle arrangement.</li>
+          <li><strong>Quick-change consumable configurations</strong>, with the front-end stack and replacement sequence defined so the intended tip position can be validated in the cell.</li>
+          <li><strong>Wire-feed components for automated lines</strong>, including torch-side liners, conduits and related fittings, plus push-pull torch options for suitable soft-wire applications.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div>
+        <h3>Typical lead time and MOQ guidance</h3>
+        <p>Standard consumables and established front-end references generally have lower MOQs than application-specific bodies, modified fittings or custom quick-change hardware. New integrations should allow time for fit confirmation, first article inspection where applicable and an on-cell pilot before volume release. Repeat-order timing is quoted against the approved configuration; urgent freight does not replace technical validation.</p>
+      </div>
+      <div class="card">
+        <h3>What to send us</h3>
+        <p>Send the robot and torch models, PSF or other original references, front-end photos and dimensions, cleaning-station model, wire type and diameter, current and duty cycle, target tip position or TCP concern, quantities per cell and the number of cells.</p>
+        <a class="btn" href="contact.html">Specify an automated cell</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="mro-service">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>4. MRO and service providers</h2>
+      <p>For maintenance teams and repair providers managing mixed torch fleets, unpredictable failures and the cost of keeping both too little and too much stock.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>What you typically need</h3>
+        <ul style="margin-bottom:0">
+          <li>The right spare for several torch families, including older or modified equipment with incomplete part records.</li>
+          <li>A practical reorder plan based on wear rate and production criticality rather than catalogue size.</li>
+          <li>Fast clarification when a failed part stops a torch, cell or repair job.</li>
+          <li>Traceable batches and application-aware help when the same fault keeps returning.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What WEWELDER provides</h3>
+        <ul style="margin-bottom:0">
+          <li><strong>Stock spare-parts planning</strong> using the installed torch list, consumption by part, lead-time usage and a safety buffer for line-stop items.</li>
+          <li><strong>Emergency replacement support</strong>: we check the part reference, current availability and fastest confirmed production or shipping option; no universal dispatch time is promised before that check.</li>
+          <li><strong>Batch traceability</strong> through part, lot and packing records, with applicable material and inspection records available as agreed for the order.</li>
+          <li><strong>Technical support and troubleshooting guides</strong> for fit, contact-tip wear, porosity, overheating and wire-feed symptoms, using photos and operating conditions to narrow the cause.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div>
+        <h3>Typical lead time and MOQ guidance</h3>
+        <p>High-wear stock sizes are usually easier to order in smaller quantities than slow-moving, obsolete-interface or made-to-order parts. Emergency timing depends on stock, any required production and the courier or freight route, and is confirmed case by case. For recurring demand, a planned reorder point or scheduled release reduces reliance on urgent shipments.</p>
+      </div>
+      <div class="card">
+        <h3>What to send us</h3>
+        <p>For planning, send the torch fleet list, original part numbers, sizes, monthly usage, current stock and criticality. For a fault or urgent replacement, add the lot or packing label, clear photos, required quantity and destination, plus current, wire, gas and duty-cycle details where relevant.</p>
+        <a class="btn" href="contact.html">Request spares or failure support</a>
+      </div>
+    </div>
+    <p><a href="knowledge-stock-spares-planning.html">Read the spares-planning guide</a> &middot; <a href="knowledge-wire-feed-troubleshooting.html">Troubleshoot wire feed</a> &middot; <a href="knowledge-torch-overheating.html">Investigate torch overheating</a></p>
+  </div>
+</section>
+
+<section class="block alt" id="custom-manufacturing">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>5. Custom manufacturing (ODM)</h2>
+      <p>For customers developing a new torch-related component or converting a sample into a manufacturable, inspectable specification.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>What you typically need</h3>
+        <ul style="margin-bottom:0">
+          <li>An engineering review that distinguishes functional dimensions from details that can be adjusted for stable production.</li>
+          <li>A tooling route, realistic approval stages and evidence that the first part matches the agreed drawing.</li>
+          <li>Material choices based on conductivity, wear, temperature, insulation and cost rather than a generic material label.</li>
+          <li>A supplier able to combine machined and moulded torch-related components in one controlled programme.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What WEWELDER provides</h3>
+        <ul style="margin-bottom:0">
+          <li><strong>Drawing review and feasibility analysis</strong> covering material, tolerances, threads, seats, bores, mating parts and features that may be difficult to hold repeatedly.</li>
+          <li><strong>Tooling design and first article inspection</strong>, with tooling scope and cost quoted where needed and an FAI report before batch release.</li>
+          <li><strong>Material selection guidance</strong>, for example E-Cu or CuCrZr for contact tips and suitable metal, finish or heat-resistant moulding options for the application.</li>
+          <li><strong>Injection-moulded parts to specification</strong>, including insulators, handles and related components, produced through qualified partner capacity and checked against the agreed specification.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:20px">
+      <div>
+        <h3>Typical lead time and MOQ guidance</h3>
+        <p>Custom tooling, special raw material and moulding or packaging set-up normally increase both MOQ and initial project time. The quotation separates tooling, first article, pilot and recurring production rather than hiding them in one delivery promise. Tooling ownership, maintenance and change control are agreed in writing where applicable. Mass-production time starts only after the required technical and sample approvals.</p>
+      </div>
+      <div class="card">
+        <h3>What to send us</h3>
+        <p>Send the drawing and STEP model or a measurable sample, mating-part information, material or performance targets, operating environment, annual and first-lot quantities, target price and destination market. For moulded parts, include dimensions, appearance requirements and any temperature or dielectric requirement.</p>
+        <a class="btn" href="contact.html">Request an ODM feasibility review</a>
+      </div>
+    </div>
+    <p class="note">Injection moulding uses qualified partner capacity; standalone commercial mould-making is not offered. Material recommendations are confirmed against the actual application and specification, not treated as a performance guarantee without validation.</p>
+  </div>
+</section>
+
+<section class="block" id="project-path">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The six-step OEM / ODM project path</h2>
+      <p>The project advances through explicit approval gates. The drawing, approved sample, packaging revision and inspection requirements become the reference for repeat orders.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>1 &middot; Drawing review</h3><p>We review the drawing, STEP model, sample or original reference; confirm the interface, material and critical tolerances; and return feasibility questions or recommended changes with the quotation inputs.</p><p><strong>Gate:</strong> technical scope and specification agreed.</p></div>
+      <div class="card"><h3>2 &middot; Tooling</h3><p>Where required, machining fixtures, forming tools or injection tooling are designed and quoted for the chosen process. Tooling cost, ownership, maintenance and timing are stated separately where applicable.</p><p><strong>Gate:</strong> tooling and inspection plan approved.</p></div>
+      <div class="card"><h3>3 &middot; First article</h3><p>The first article is compared with the agreed drawing. Dimensions, thread and bore checks, photos and an FAI report are supplied as applicable before a production batch is authorised.</p><p><strong>Gate:</strong> customer sample or FAI approval.</p></div>
+      <div class="card"><h3>4 &middot; Pilot</h3><p>A small production batch verifies process repeatability, fit or application performance, marking, pack quantity, labels and export packing before full-scale release.</p><p><strong>Gate:</strong> product and packing pilot accepted.</p></div>
+      <div class="card"><h3>5 &middot; Mass production</h3><p>The locked specification is used for incoming checks, in-process inspection and final inspection. Critical dimensions are checked 100%; other characteristics follow the agreed sampling plan, with records maintained by lot.</p><p><strong>Gate:</strong> batch released against inspection requirements.</p></div>
+      <div class="card"><h3>6 &middot; Shipping</h3><p>Neutral, private-label or WEWELDER packing is checked against the approved artwork and packing list. Export cartons, labels, shipping documents, named-place trade terms and transit method are confirmed before dispatch.</p><p><strong>Gate:</strong> packing and dispatch documents confirmed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="commercial-basics">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Commercial basics</h2>
+      <p>Use these rules to plan an RFQ. They are guidance, not a universal price or delivery promise; the written quotation controls the order.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Topic</th><th>How WEWELDER handles it</th><th>What to agree before ordering</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MOQ</strong></td><td>Confirmed per item. Stock sizes, custom production and printed packaging have different minimums.</td><td>MOQ per part number, pack multiple, whether mixed items are allowed and any tooling or set-up quantity.</td></tr>
+        <tr><td><strong>Lead time</strong></td><td>Stock availability, production working days, custom tooling, approval stages and transit are considered separately.</td><td>Starting point of the lead time, approval deadlines, production completion, shipping method and transit assumption.</td></tr>
+        <tr><td><strong>Trade terms</strong></td><td>FOB Shanghai or Ningbo; EXW is available on request. Other arrangements must be scoped in the quotation.</td><td>The Incoterm, named place, freight payer, insurance and import-clearance responsibilities.</td></tr>
+        <tr><td><strong>Payment</strong></td><td>Payment method, currency and schedule are confirmed in the quotation or proforma invoice.</td><td>Deposit and balance milestones where applicable, plus any separate tooling payment stage.</td></tr>
+        <tr><td><strong>Samples</strong></td><td>Available on request. Sample cost, tooling if needed and freight are confirmed per case.</td><td>Sample reference, quantity, test criteria, approval authority and how the approved sample controls production.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">For a comparable quotation, state quantities by part number, packaging, delivery term and destination. A lead time without an approval starting point or freight assumption is not a complete delivery comparison.</p>
+  </div>
+</section>
+
+<section class="block" id="private-label-process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Private label, from artwork to repeat order</h2>
+      <p>Private label is a controlled product specification, not just a sticker on a box. Product identity, approved artwork, packing units and batch records stay linked.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>1 &middot; Lock the product</h3><p>Confirm the WEWELDER item or custom drawing, customer SKU, dimensions, material, approved sample and cross-reference. Record which original brand references are for identification only.</p></div>
+      <div class="card"><h3>2 &middot; Define the pack</h3><p>Agree neutral, customer-brand or WEWELDER packing; units per bag or box; kit contents; barcode and label data; carton marks; language and destination-market information.</p></div>
+      <div class="card"><h3>3 &middot; Supply artwork and rights</h3><p>The customer supplies final logo and artwork files, legal or importer markings and the required label content, and confirms it has the right to use the supplied brand assets.</p></div>
+      <div class="card"><h3>4 &middot; Approve the proof</h3><p>We prepare the applicable label, marking and carton proof for review. Part number, quantity, lot field, artwork revision and packing specification are approved before the packing run.</p></div>
+      <div class="card"><h3>5 &middot; Produce and inspect</h3><p>The pilot verifies marking legibility, fit and pack contents where applicable. Production and final checks cover the product and the agreed appearance, label and packing requirements.</p></div>
+      <div class="card"><h3>6 &middot; Control repeats and changes</h3><p>Repeat orders reference the approved item, sample and artwork revision. Drawing, material, label or pack changes are submitted for review rather than silently substituted.</p></div>
+    </div>
+    <p>If you sell into the EU or another regulated market, tell us at quotation stage. We confirm which product reports or documents are available; the customer remains responsible for its own importer, brand and market-compliance obligations.</p>
+  </div>
+</section>
+
+<section class="block alt" id="quality-integration">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Quality assurance built into the programme</h2>
+      <p>Inspection starts at specification review and continues through repeat supply. The exact report set is agreed by part and order; WEWELDER does not claim certifications it does not hold.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Control</th><th>How it is integrated</th><th>Typical evidence</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Incoming and specification control</strong></td><td>Material grade and relevant incoming dimensions are checked against the agreed specification; mating interfaces and critical characteristics are identified before production.</td><td>Material certificate where applicable, incoming record, approved drawing or sample reference.</td></tr>
+        <tr><td><strong>First article inspection (FAI)</strong></td><td>The first article is measured against the drawing, including applicable thread, bore and critical dimensions, before batch release.</td><td>FAI or dimensional report, photos and customer approval record.</td></tr>
+        <tr><td><strong>In-process and final inspection</strong></td><td>Critical dimensions are checked during production and 100% at final inspection; appearance and packing use the agreed sampling approach.</td><td>Patrol or in-process record, final report and packing photos on request.</td></tr>
+        <tr><td><strong>Batch records and traceability</strong></td><td>Part number, lot, quantity, production and inspection information are connected to the packing reference so an affected batch can be identified.</td><td>Batch or lot reference, packing label, inspection and applicable material records.</td></tr>
+        <tr><td><strong>8D corrective action</strong></td><td>A complaint triggers containment and lot identification, root-cause review, corrective action and verification. A pilot batch is used where needed to verify the process change.</td><td>8D report covering containment, cause, action and verification evidence.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid g2" style="margin-top:20px">
+      <div class="card"><h3>Quality documents for an RFQ</h3><p>List required FAI dimensions, material certificates, inspection reports, RoHS, REACH or EMC documents and any customer template before ordering. Reports are available on request for relevant product families; applicability is confirmed before you commit.</p><a class="btn ghost" href="quality.html">See quality control</a></div>
+      <div class="card"><h3>What to send for an 8D or technical review</h3><p>Send the customer and WEWELDER part numbers, order and lot or packing label, affected and received quantities, defect photos or samples, and application conditions such as current, wire, gas and duty cycle. This supports containment and separates product, set-up and consumable-selection causes.</p><a class="btn ghost" href="contact.html">Send a quality concern</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Start with a part list, drawing or sample</h2>
+    <p>Tell us your customer type, torch model or original reference, target quantities, packaging and destination market. We will respond with the next technical questions and a quotation covering feasibility, MOQ, tooling where needed, samples and lead time.</p>
+    <div class="actions"><a class="btn light" href="contact.html">Start an OEM / ODM project</a><a class="btn ghost" href="mailto:sales@weiching-tech.com" style="color:#fff;border-color:rgba(255,255,255,.6)">Email sales@weiching-tech.com</a></div>
+  </div>
+</section>`,
+  schema: [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": SITE + "/capabilities.html#webpage",
+      url: SITE + "/capabilities.html",
+      name: "OEM and ODM capabilities for welding torches and consumables",
+      description: "OEM/ODM welding torch and consumable programmes for equipment manufacturers, distributors, automation integrators, MRO providers and custom manufacturing customers.",
+      inLanguage: "en",
+      isPartOf: { "@id": SITE + "/#website" },
+      about: { "@id": ORG_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        name: "WEWELDER OEM/ODM support by customer type",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Welding equipment manufacturers", url: SITE + "/capabilities.html#equipment-manufacturers" },
+          { "@type": "ListItem", position: 2, name: "Industrial distributors", url: SITE + "/capabilities.html#industrial-distributors" },
+          { "@type": "ListItem", position: 3, name: "Automation and robotics integrators", url: SITE + "/capabilities.html#automation-integrators" },
+          { "@type": "ListItem", position: 4, name: "MRO and service providers", url: SITE + "/capabilities.html#mro-service" },
+          { "@type": "ListItem", position: 5, name: "Custom manufacturing", url: SITE + "/capabilities.html#custom-manufacturing" }
+        ]
+      }
+    },
+    breadcrumbSchema([["Home", "index.html"], ["Capabilities", "capabilities.html"]])
+  ]
 });
+
 
 /* -------------------------------- QUALITY --------------------------------- */
 pages.push({
   path: "quality.html",
   nav: "Quality",
-  title: "Quality control for welding torches and consumables",
-  description: "Incoming, first-article, in-process and final inspection at WEWELDER, with CMM and optical checks, material certificates and 8D corrective action.",
-  h1: "Quality control",
-  lead: "Inspection at four points, records per batch, and a corrective-action process when something goes wrong.",
+  title: "Welding torch quality control | WEWELDER",
+  description: "Explore WEWELDER quality controls: four-stage inspection, CMM and optical measurement, test documents, traceability and 8D corrective-action support.",
+  h1: "Quality control for welding torches and consumables",
+  lead: "Documented controls from incoming material to shipment, with inspection records, batch traceability and clear evidence for each product family.",
   crumb: '<a href="index.html">Home</a> / Quality',
   body: `
-<section class="block">
+<section class="block" id="management-system">
   <div class="wrap">
-    <h2>Four inspection points</h2>
+    <div class="section-head">
+      <h2>Quality management system</h2>
+      <p>WEWELDER uses process-based quality controls to turn drawings, specifications and customer requirements into repeatable production and inspection records.</p>
+    </div>
+    <div class="note"><strong>Certification wording matters.</strong> This site does not claim ISO 9001 or ISO 14001 certification. If your tender requires a management-system certificate, send the required standard and scope so its status can be confirmed before ordering.</div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Requirement review and inspection planning</h3>
+        <p>Customer drawings, specifications and inspection requirements should be identified before acceptance so the applicable inspection criteria and release records can be agreed for the order. Nonconforming-product disposition and corrective-action requirements are confirmed for the project.</p>
+      </div>
+      <div class="card">
+        <h3>Environmental and compliance requests</h3>
+        <p>Environmental and regulatory requirements are reviewed by product, material, destination market and application. Available product-specific reports are listed below; no environmental-management certification or blanket product coverage is implied.</p>
+      </div>
+      <div class="card">
+        <h3>Quality policy and objectives</h3>
+        <ul>
+          <li>Meet the agreed drawing, specification and purchase requirements.</li>
+          <li>Prevent defects at source rather than relying only on final sorting.</li>
+          <li>Keep inspection results and material evidence linked to the supplied lot.</li>
+          <li>Investigate problems, verify corrective action and share documented feedback.</li>
+        </ul>
+        <p>Objectives are reviewed against product and customer requirements; any project-specific targets are agreed rather than assumed.</p>
+      </div>
+      <div class="card">
+        <h3>Document and record control</h3>
+        <p>Drawing revisions, inspection standards, process instructions and customer requirements should be identified for the agreed order. Inspection reports, material certificates and disposition records can be linked to the supplied lot where required; record scope and retention are confirmed for the project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="inspection-process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Four-stage inspection process</h2>
+      <p>Each gate has a defined purpose: stop unsuitable inputs, approve the setup, detect process drift and prevent nonconforming parts from shipping.</p>
+    </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Stage</th><th>What is checked</th><th>Record</th></tr></thead>
+      <thead><tr><th>Stage</th><th>Inspection scope</th><th>Records and disposition</th></tr></thead>
       <tbody>
-        <tr><td>Incoming material</td><td>Material grade, certificate, dimensions of bar and moulding compound</td><td>Material certificate, incoming sheet</td></tr>
-        <tr><td>First article</td><td>Full dimensional report against drawing, thread gauges, bore</td><td>FAI report, photos</td></tr>
-        <tr><td>In-process</td><td>Critical dimensions at set intervals, tool wear checks</td><td>Patrol record</td></tr>
-        <tr><td>Final inspection</td><td>100% on critical dimensions, sampling on appearance and packing</td><td>Final report, packing photo</td></tr>
+        <tr>
+          <td><strong>1. Incoming material inspection</strong></td>
+          <td>Supplier and purchase-order identity, material grade and certificates, bar, tube, copper alloy, polymer or purchased-component condition, dimensions and visual condition. Threaded or critical bought-in parts are checked where specified.</td>
+          <td>Incoming inspection sheet and linked material certificate. Accepted material is identified; suspect material is quarantined pending review, return or documented concession.</td>
+        </tr>
+        <tr>
+          <td><strong>2. First article inspection (FAI)</strong></td>
+          <td>Full dimensional verification against the current drawing, including critical bores, threads, lengths, profiles, geometry and surface requirements. Material and process details are reviewed for new parts, revisions and relevant setup changes.</td>
+          <td>Full dimensional FAI report, drawing or ballooned reference where required, and measurement evidence. Production proceeds after the defined approval; failures return to setup and correction.</td>
+        </tr>
+        <tr>
+          <td><strong>3. In-process patrol inspection</strong></td>
+          <td>Critical dimensions and functional features at defined intervals, plus process settings, fixture condition, tool wear and operator checks. Frequency can be tightened after a change or nonconformance.</td>
+          <td>Patrol inspection record with time, lot and measured results. Drift triggers adjustment or containment of parts made since the last accepted check.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Final inspection and release</strong></td>
+          <td>100% inspection of drawing-defined critical dimensions; sampling for appearance, general features, marking, quantity, packaging and label accuracy using the agreed inspection plan.</td>
+          <td>Final inspection report and packing evidence where required. Only released lots move to shipment; nonconforming product is segregated and dispositioned.</td>
+        </tr>
       </tbody>
     </table></div>
-    <h2>Measuring equipment</h2>
-    <p>Coordinate measuring machine (CMM), optical comparator, hardness tester, thread and bore gauges, roughness tester. Critical dimensions are measured on the CMM and recorded per batch.</p>
-    <h2>Test reports</h2>
-    <p>RoHS, REACH and EMC test reports are available on request for the relevant product families. We do not claim certifications we do not hold; if your tender requires a specific certificate, tell us and we will confirm what can be provided before you bid.</p>
+    <p class="form-note">Critical characteristics, sample sizes and acceptance criteria are defined by the drawing, control plan or customer agreement. If your project requires a specific sampling standard or inspection level, state it in the RFQ.</p>
   </div>
 </section>
 
-<section class="block alt">
-  <div class="wrap split">
-    <div>
-      <h2>When a problem appears</h2>
-      <ol>
-        <li>Containment: identify the affected lots and stop shipment.</li>
-        <li>Root cause: 5-why and process review, not just a replacement.</li>
-        <li>Corrective action: change the process or the tool, then verify on a pilot batch.</li>
-        <li>8D report: sent to the customer with the containment, cause and verification evidence.</li>
-      </ol>
-      <p>Every complaint is logged with the part number, lot, quantity and disposition so the same failure cannot be silently repeated.</p>
+<section class="block" id="testing-compliance">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Testing and regulatory compliance evidence</h2>
+      <p>Compliance is assessed by product, material, destination market and application. A report for one product family must not be treated as blanket coverage for every WEWELDER item.</p>
     </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Requirement</th><th>How we handle it</th><th>Evidence available</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RoHS</strong></td><td>Restriction of Hazardous Substances requirements are reviewed for applicable electrical products and material selections against the requested market scope and exemptions.</td><td>Relevant test reports or declarations are available on request. Confirm the exact part number, directive scope and report validity before ordering.</td></tr>
+        <tr><td><strong>REACH</strong></td><td>Registration, Evaluation, Authorisation and Restriction of Chemicals requests are reviewed with material and supplier information, including the applicable Candidate List scope for SVHC communication.</td><td>Available supplier declarations, material information or test evidence can be provided for review; coverage is product- and revision-specific.</td></tr>
+        <tr><td><strong>PFAS / PAFS queries and conflict minerals</strong></td><td>Tell us the exact reporting definition and template required. For conflict minerals, the requested scope may include CMRT or EMRT supplier due-diligence information; PFAS requests require the applicable substance list and threshold.</td><td>Available supplier statements and reporting information can be coordinated on request. We do not issue an unsupported blanket declaration.</td></tr>
+        <tr><td><strong>EMC testing</strong></td><td>Electromagnetic compatibility applies only to relevant product families and configurations. Passive consumables and complete electrical assemblies must not be treated as having the same test scope.</td><td>EMC test reports are available on request for relevant product families. We will identify the tested model and configuration for your review.</td></tr>
+        <tr><td><strong>CE marking awareness</strong></td><td>Where CE marking applies, the product, applicable EU legislation, technical documentation and conformity-assessment route must be defined. CE is not a generic quality certificate.</td><td>Ask for the applicable declaration and supporting documents for the exact product. Applicability and documentation are confirmed before supply.</td></tr>
+        <tr><td><strong>IEC / EN standards awareness</strong></td><td>Applicable requirements from standards such as the IEC/EN 60974 series for arc-welding equipment are considered when relevant to the product and market. The exact part and edition are agreed at project review.</td><td>Available test evidence can be discussed per product. Additional third-party testing may be arranged by agreement; arrangement is not a claim that certification is already held.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><strong>For tenders and audits:</strong> send the part number, destination country, required standard or directive, preferred laboratory and deadline. We will confirm which current reports or declarations are available, which apply only to another configuration, and what would require new testing.</div>
+  </div>
+</section>
+
+<section class="block alt" id="measuring-equipment">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Measuring and testing equipment</h2>
+      <p>CMM and optical inspection are registered in-house capabilities. Measurement method, reporting scope and any equipment-calibration evidence must be confirmed for the exact part and drawing.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Equipment or control</th><th>Typical use</th><th>Control applied</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Coordinate measuring machine (CMM)</strong></td><td>Complex geometry, position, concentricity, profile and full dimensional reports for machined torch and consumable parts.</td><td>Drawing-based measurement program or method, identified results and recorded critical dimensions.</td></tr>
+        <tr><td><strong>Optical comparator</strong></td><td>Projected profiles, small features, contours, radii and visual dimensional comparison where optical measurement is suitable.</td><td>Appropriate magnification and measurement method for the feature being checked.</td></tr>
+        <tr><td><strong>Drawing-defined critical dimensions</strong></td><td>Critical bores, threads, lengths, profiles and geometry specified for the supplied part.</td><td>100% inspection of drawing-defined critical dimensions; the drawing and acceptance criteria define the measurement requirements.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="block" id="process-control">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Process control and batch traceability</h2>
+      <p>Controls follow the risk of the feature: prevent variation where possible, measure drift during production and preserve the evidence needed to isolate an affected lot.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>PPAP and automotive documentation requests</h3>
+        <p>If your project requires Production Part Approval Process documentation, state the PPAP level, customer-specific requirements and required submission records in the RFQ. WEWELDER will confirm whether the requested scope can be supported before order acceptance.</p>
+        <p><strong>Scope note:</strong> This is an enquiry pathway, not a claim of existing PPAP capability or IATF 16949 certification.</p>
+      </div>
+      <div class="card">
+        <h3>SPC and capability-study requests</h3>
+        <p>If statistical process control or a capability study is required, provide the characteristics, sample plan, measurement method and acceptance criteria. Feasibility and the evidence to be supplied must be agreed in writing; this section does not claim that SPC is currently applied to every process.</p>
+      </div>
+      <div class="card">
+        <h3>Tool wear monitoring</h3>
+        <p>Tool condition is reviewed through patrol dimensions, surface condition, burrs and process feedback. Offsets, insert changes or tool replacement are recorded as applicable. A worn tool is treated as a process signal: affected parts since the last accepted check are identified rather than assumed good.</p>
+      </div>
+      <div class="card">
+        <h3>Batch traceability</h3>
+        <p>Lot identification links supplied goods to relevant production and inspection records. Depending on the product, the record can connect the material certificate, incoming lot, production date or work order, inspection results and packing label. Traceability depth and retention requirements are agreed for custom or regulated projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="corrective-action">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Corrective action: containment through verified prevention</h2>
+      <p>Customer complaints are logged with the part number, lot or label, quantity, defect description and application conditions. The feedback loop connects containment, root-cause analysis, action and verification instead of stopping at replacement parts.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>1. Contain</h3><p>Identify affected stock, work in process and shipped lots. Stop suspect shipment, sort or quarantine as needed, and agree urgent customer protection.</p></div>
+      <div class="card"><h3>2. Find the root cause</h3><p>Review evidence and use 5-Why analysis with process, material, equipment, measurement and human-factor checks. Distinguish the occurrence cause from the reason the defect escaped detection.</p></div>
+      <div class="card"><h3>3. Correct and verify</h3><p>Implement action against the confirmed cause, then verify effectiveness with a pilot batch, measurements, test evidence or subsequent production results. A completed action is not assumed effective without evidence.</p></div>
+      <div class="card"><h3>4. Prevent recurrence and close the loop</h3><p>Update the control plan, work instruction, inspection method, maintenance or training where needed. Document the result and communicate the agreed feedback to the customer.</p></div>
+    </div>
+    <h3>8D problem-solving workflow</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Discipline</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><strong>D1 - Establish the team</strong></td><td>Responsible owner and the process, quality, technical and supplier resources needed for the problem.</td></tr>
+        <tr><td><strong>D2 - Describe the problem</strong></td><td>What is wrong, where and when it occurred, which parts and lots are involved, how many are affected, and the requirement that was not met.</td></tr>
+        <tr><td><strong>D3 - Contain</strong></td><td>Immediate actions, affected-lot boundaries, sorting or shipment controls and evidence that containment works.</td></tr>
+        <tr><td><strong>D4 - Identify root and escape causes</strong></td><td>5-Why and supporting evidence identify why the defect occurred and why existing controls did not detect it.</td></tr>
+        <tr><td><strong>D5 - Select permanent corrective actions</strong></td><td>Actions address the verified causes, with risks and side effects reviewed before implementation.</td></tr>
+        <tr><td><strong>D6 - Implement and validate</strong></td><td>Implementation records plus inspection, test or production evidence demonstrate that the actions work.</td></tr>
+        <tr><td><strong>D7 - Prevent recurrence</strong></td><td>Relevant drawings, PFMEA, control plans, instructions, maintenance, training and similar products or processes are reviewed.</td></tr>
+        <tr><td><strong>D8 - Close and recognise</strong></td><td>The team confirms closure criteria, documents lessons learned and communicates completion with the customer as agreed.</td></tr>
+      </tbody>
+    </table></div>
     <div class="card">
-      <h3>What we ask of you</h3>
-      <p>Send the part number, the lot or packing label, photos of the defect and the application conditions (current, wire, gas, duty cycle). That is usually enough to identify whether the cause is the part, the setup or the consumable choice.</p>
+      <h3>What to send with a complaint</h3>
+      <p>Provide the purchase order and part number, lot or packing-label photo, affected quantity, clear defect photos or measurements, and when the issue was found. For welding performance issues, also include current, wire diameter and type, shielding gas, torch model, duty cycle and machine settings. This helps separate product, setup and consumable-selection causes and speeds up meaningful feedback.</p>
     </div>
   </div>
 </section>
 
-<section class="cta"><div class="wrap"><h2>Need a quality document for a tender?</h2><p>Tell us which report or declaration you need and the destination market. We will confirm what is available before you commit.</p><div class="actions"><a class="btn light" href="contact.html">Ask about documents</a></div></div></section>`,
-  schema: [{ "@context": "https://schema.org", "@type": "WebPage", url: SITE + "/quality.html", name: "Quality control" }],
+<section class="block" id="certifications-standards">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Certifications and standards awareness</h2>
+      <p>Marks and certificates apply only to the legal entity, manufacturing site, product model and scope printed on the document. We separate current evidence from something that may be arranged for a project.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Item</th><th>Our position</th><th>What buyers should confirm</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UL awareness</strong></td><td>For electrical components or assemblies, we can review whether a requested UL requirement applies and whether suitable recognised or listed components are available. No sitewide UL certification claim is made.</td><td>The exact UL category, required mark, component or end-product scope, and whether current documentary evidence is available. New evaluation or testing would need separate agreement.</td></tr>
+        <tr><td><strong>CSA awareness</strong></td><td>Canadian market requirements are reviewed at quotation for the applicable product. CSA certification is not implied merely because a product can be supplied to Canada.</td><td>The required CSA or other accepted Canadian certification, exact model scope and current certificate or report. Alternatives must be accepted by the customer or authority having jurisdiction.</td></tr>
+        <tr><td><strong>Additional certification or laboratory work</strong></td><td>Where technically feasible, product-specific third-party testing or certification can be discussed and arranged with an appropriate laboratory or scheme provider.</td><td>Samples, feasibility, scope, cost and timing must be confirmed before the order or tender commitment. Arranging an assessment is not the same as holding the resulting certificate.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><strong>Our evidence promise:</strong> request the current document before making a compliance commitment. We will state what is held, which model or lot it covers, and what is not covered. We do not present standards awareness, a supplier declaration or a test quotation as a certification we hold.</div>
+  </div>
+</section>
+
+<section class="cta"><div class="wrap"><h2>Need a quality document for a tender or audit?</h2><p>Send the part number, destination market and required report, declaration or standard. We will confirm the available evidence and any gaps before you commit.</p><div class="actions"><a class="btn light" href="contact.html">Request quality documents</a><a class="btn ghost" href="capabilities.html" style="color:#fff;border-color:rgba(255,255,255,.6)">Review OEM / ODM capabilities</a></div></div></section>`,
+  schema: [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": SITE + "/quality.html#webpage",
+      url: SITE + "/quality.html",
+      name: "Quality control for welding torches and consumables",
+      description: "Four-stage inspection, CMM and optical measurement, testing and compliance evidence, project controls, batch traceability and 8D corrective action at WEWELDER.",
+      inLanguage: "en",
+      isPartOf: { "@id": SITE + "/#website" },
+      about: { "@id": SITE + "/#organization" },
+    },
+    breadcrumbSchema([["Home", ""], ["Quality", "quality.html"]]),
+  ],
 });
+
 
 /* ----------------------- FORM-MAINTAINED CONTENT -------------------------- */
 const CUSTOM = existsSync("data/content.json")
@@ -1135,6 +1579,343 @@ pages.push({
 /* ------------------------------ KNOWLEDGE BASE ----------------------------- */
 const HERE_DIR = fileURLToPath(new URL(".", import.meta.url));
 const KB_PATH = fileURLToPath(new URL("../../kb/", import.meta.url));
+
+/* -------------------------------- PRODUCTS -------------------------------- */
+// Insert after KB_PATH is declared. This block supersedes any earlier products.html page.
+const PRODUCT_BASE_ROWS = JSON.parse(
+  readFileSync(KB_PATH + "sources/brand_products.json", "utf8").replace(/^\uFEFF/, ""),
+);
+const PRODUCT_ESAB_PATH = KB_PATH + "sources/esab_products.json";
+const PRODUCT_ESAB_ROWS = existsSync(PRODUCT_ESAB_PATH)
+  ? JSON.parse(readFileSync(PRODUCT_ESAB_PATH, "utf8").replace(/^\uFEFF/, ""))
+  : [];
+if (!Array.isArray(PRODUCT_BASE_ROWS) || !Array.isArray(PRODUCT_ESAB_ROWS)) {
+  throw new TypeError("Product source files must contain two-dimensional arrays");
+}
+// The dedicated ESAB file also carries the four original W050 rows for a standalone audit.
+// Do not count those identical source records twice on the public Products page.
+const PRODUCT_BASE_SIGNATURES = new Set(PRODUCT_BASE_ROWS.map((row) => JSON.stringify(row)));
+const PRODUCT_ROWS = [
+  ...PRODUCT_BASE_ROWS,
+  ...PRODUCT_ESAB_ROWS.filter((row) => !PRODUCT_BASE_SIGNATURES.has(JSON.stringify(row))),
+];
+
+const WCH_DATA_PATH = "data/wch-cross-reference.json";
+const WCH_DATA = existsSync(WCH_DATA_PATH)
+  ? JSON.parse(readFileSync(WCH_DATA_PATH, "utf8").replace(/^\uFEFF/, ""))
+  : { mappings: [], counts: {} };
+const WCH_MAPPINGS = Array.isArray(WCH_DATA.mappings) ? WCH_DATA.mappings : [];
+const WCH_BRANDS = [...new Set(WCH_MAPPINGS.map((item) => String(item.reference_brand || "")).filter(Boolean))]
+  .sort((a, b) => a.localeCompare(b, "en"));
+
+const PRODUCT_PROCESS_ORDER = ["MIG", "TIG", "Plasma"];
+const PRODUCT_BRAND_MAP = new Map();
+const PRODUCT_PROCESS_COUNTS = new Map();
+
+for (const row of PRODUCT_ROWS) {
+  if (!Array.isArray(row)) continue;
+  const [partNumber = "", brand = "", process = "", , , , , , , chineseLabel = ""] = row.map((value) => String(value ?? "").trim());
+  if (!partNumber || !brand) continue;
+  if (!PRODUCT_BRAND_MAP.has(brand)) PRODUCT_BRAND_MAP.set(brand, []);
+  PRODUCT_BRAND_MAP.get(brand).push({ partNumber, process, chineseLabel });
+  PRODUCT_PROCESS_COUNTS.set(process, (PRODUCT_PROCESS_COUNTS.get(process) || 0) + 1);
+}
+
+const PRODUCT_BRANDS = [...PRODUCT_BRAND_MAP.entries()]
+  .map(([brand, items]) => {
+    const uniqueParts = new Map();
+    for (const item of items) {
+      const previous = uniqueParts.get(item.partNumber);
+      if (!previous || (!previous.chineseLabel && item.chineseLabel)) uniqueParts.set(item.partNumber, item);
+    }
+    const parts = [...uniqueParts.values()].sort((a, b) => a.partNumber.localeCompare(b.partNumber, "en", { numeric: true }));
+    const processes = [...new Set(items.map((item) => item.process).filter(Boolean))].sort((a, b) => {
+      const aIndex = PRODUCT_PROCESS_ORDER.indexOf(a);
+      const bIndex = PRODUCT_PROCESS_ORDER.indexOf(b);
+      return (aIndex < 0 ? PRODUCT_PROCESS_ORDER.length : aIndex) - (bIndex < 0 ? PRODUCT_PROCESS_ORDER.length : bIndex) || a.localeCompare(b);
+    });
+    return {
+      brand,
+      count: items.length,
+      processes,
+      sampleParts: parts.slice(0, 6),
+      chineseLabelCount: items.filter((item) => item.chineseLabel).length,
+      searchText: [brand, ...parts.flatMap((item) => [item.partNumber, item.chineseLabel])]
+        .join(" ")
+        .toLocaleLowerCase("en-US")
+        .normalize("NFKC"),
+    };
+  })
+  .sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand));
+
+const PRODUCT_MAJOR_BRANDS = PRODUCT_BRANDS.filter((group) => group.count >= 50);
+const PRODUCT_OTHER_BRANDS = PRODUCT_BRANDS.filter((group) => group.count < 50);
+const PRODUCT_EXTRA_PROCESSES = [...PRODUCT_PROCESS_COUNTS.keys()].filter((process) => process && !PRODUCT_PROCESS_ORDER.includes(process)).sort();
+const PRODUCT_FILTER_PROCESSES = [...PRODUCT_PROCESS_ORDER, ...PRODUCT_EXTRA_PROCESSES];
+const productNumber = (value) => Number(value).toLocaleString("en-US");
+
+const renderProductBrandCard = (group) => `      <article class="card" id="brand-${escapeContent(group.brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))}" data-brand-card data-processes="${escapeContent(group.processes.join(" "))}" data-search="${escapeContent(group.searchText)}">
+        <h3>${escapeContent(group.brand)}</h3>
+        <p><strong>${productNumber(group.count)}</strong> cross-reference ${group.count === 1 ? "entry" : "entries"}</p>
+        <div aria-label="Processes covered">${group.processes.map((process) => `<span class="tag">${escapeContent(process)}</span>`).join("")}</div>
+        <h4>Sample source/reference numbers</h4>
+        <ul>
+          ${group.sampleParts.map((item) => `<li><code>${escapeContent(item.partNumber)}</code>${item.chineseLabel ? ` <span lang="zh-CN">${escapeContent(item.chineseLabel)}</span>` : ""}</li>`).join("\n          ")}
+        </ul>
+        <p class="form-note">Chinese labels available for ${productNumber(group.chineseLabelCount)} of ${productNumber(group.count)} entries. Samples are for identification, not a compatibility claim.</p>
+      </article>`;
+
+const renderProductBrandSection = (id, title, description, groups, alt = false) => groups.length ? `
+<section class="block${alt ? " alt" : ""}" id="${id}" data-brand-group>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>${escapeContent(title)}</h2>
+      <p>${escapeContent(description)}</p>
+    </div>
+    <div class="grid g3">
+      ${groups.map(renderProductBrandCard).join("\n")}
+    </div>
+  </div>
+</section>` : "";
+
+// Avoid duplicate products.html entries when this block is pasted after the original page.
+const PRODUCT_LEGACY_PAGE_INDEX = pages.findIndex((item) => item.path === "products.html");
+if (PRODUCT_LEGACY_PAGE_INDEX !== -1) pages.splice(PRODUCT_LEGACY_PAGE_INDEX, 1);
+
+pages.push({
+  path: "products.html",
+  nav: "Products",
+  title: "Welding torch parts and brand cross-reference index",
+  description: `Search ${productNumber(PRODUCT_ROWS.length)} MIG, TIG, plasma and PPE part references across ${PRODUCT_BRANDS.length} brands. Find WCH cross-reference IDs, Chinese labels, processes and source documents.`,
+  h1: "Products and brand cross-reference index",
+  lead: `Browse ${productNumber(PRODUCT_ROWS.length)} part references from ${PRODUCT_BRANDS.length} brands across MIG, TIG and plasma welding, then send us the part number you need to match.`,
+  crumb: '<a href="index.html">Home</a> / Products',
+  body: `
+<section class="block alt">
+  <div class="wrap">
+    <div class="grid g4">
+      <div class="stat"><b>${productNumber(PRODUCT_ROWS.length)}</b><span>parts in the cross-reference index</span></div>
+      <div class="stat"><b>${productNumber(WCH_MAPPINGS.length)}</b><span>WCH references for MIG and TIG</span></div>
+      <div class="stat"><b>${productNumber(PRODUCT_BRANDS.length)}</b><span>brands represented</span></div>
+      <div class="stat"><b>${PRODUCT_PROCESS_ORDER.length}</b><span>welding processes: MIG, TIG and plasma</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="section-head"><h2>Product categories</h2><p>Start with the WEWELDER product family, or use the brand index below to find an original part reference.</p></div>
+    <div class="grid g3">
+      ${CATS.map(([href, title, text]) => `<a class="card" href="${href}"><h3>${escapeContent(title)}</h3><p>${escapeContent(text)}</p><span class="more">View category &rarr;</span></a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED_PRODUCTS -->
+
+<section class="block alt" id="process-index">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Browse by welding process</h2>
+      <p>Counts show source entries for each welding process. A part number can appear under more than one brand.</p>
+    </div>
+    <div class="grid g3">
+      ${PRODUCT_PROCESS_ORDER.map((process) => {
+        const count = PRODUCT_PROCESS_COUNTS.get(process) || 0;
+        const brandCount = PRODUCT_BRANDS.filter((group) => group.processes.includes(process)).length;
+        return `<article class="card"><h3>${escapeContent(process)}</h3><p><strong>${productNumber(count)}</strong> part references from <strong>${productNumber(brandCount)}</strong> brands</p><a class="more" href="#brand-search">Search ${escapeContent(process)} parts &rarr;</a></article>`;
+      }).join("\n      ")}
+    </div>
+    ${PRODUCT_EXTRA_PROCESSES.length ? `<p class="note" style="margin-top:24px">The ${productNumber(PRODUCT_ROWS.length)}-entry source also includes ${PRODUCT_EXTRA_PROCESSES.map((process) => `${productNumber(PRODUCT_PROCESS_COUNTS.get(process))} ${escapeContent(process)} accessory references`).join(" and ")}. These remain searchable in the brand index but are not counted as welding processes.</p>` : ""}
+  </div>
+</section>
+
+<section class="block" id="wch-search">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Find a WEWELDER WCH reference</h2>
+      <p>Search ${productNumber(WCH_MAPPINGS.length)} deterministic MIG and TIG cross-references by source/reference number, WCH reference, brand or product name. Number basis is shown for every result; catalogue SKU fallbacks are not verified OEM part numbers.</p>
+    </div>
+    <div class="warn"><strong>Identification, not automatic fit approval.</strong> A WCH reference is a stable WEWELDER index number for sourcing and discussion. It does not claim stock, a released production SKU or verified form-fit-function compatibility. Engineering verification is required before ordering.</div>
+    <form class="rfq catalog-toolbar" id="wch-filters" role="search" style="max-width:none" novalidate>
+      <div class="row">
+        <div>
+          <label for="wch-search-input">WCH or original part number</label>
+          <input id="wch-search-input" type="search" placeholder="For example: 10N23, 0366.315.880 or WCH-TIG" autocomplete="off" spellcheck="false">
+        </div>
+        <div>
+          <label for="wch-process-filter">Process</label>
+          <select id="wch-process-filter"><option value="">MIG and TIG</option><option value="MIG">MIG</option><option value="TIG">TIG</option></select>
+        </div>
+      </div>
+      <div>
+        <label for="wch-brand-filter">Reference brand</label>
+        <select id="wch-brand-filter"><option value="">All reference brands</option>${WCH_BRANDS.map((brand) => `<option value="${escapeContent(brand)}">${escapeContent(brand)}</option>`).join("")}</select>
+      </div>
+    </form>
+    <p class="data-downloads">Machine-readable data: <a href="data/wch-cross-reference.csv">Download CSV</a> · <a href="data/wch-cross-reference.json">JSON for GPT and developers</a></p>
+    <p id="wch-results-status" role="status" aria-live="polite">Enter a part number or choose a filter to search the WCH index.</p>
+    <div class="table-wrap" id="wch-results-wrap">
+      <table>
+        <thead><tr><th>WCH reference</th><th>Reference brand</th><th>Source / reference number</th><th>Process</th><th>Product and verification</th></tr></thead>
+        <tbody id="wch-results-body"><tr><td colspan="5">The full index stays in the linked JSON and CSV files. Search results appear here without sending your query to a third party.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="catalog-pagination" id="wch-pagination">
+      <button class="btn ghost" id="wch-prev" type="button" disabled>Previous</button>
+      <span id="wch-page-status" aria-live="polite">Page 1</span>
+      <button class="btn ghost" id="wch-next" type="button" disabled>Next</button>
+    </div>
+    <noscript><p class="note">JavaScript is disabled. Use the CSV or JSON download above to search all WCH references.</p></noscript>
+  </div>
+</section>
+
+<section class="block" id="brand-search">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Browse brands in the source library</h2>
+      <p>Filter brand cards by any indexed part number. For a row-level WCH match and downloadable result, use the WCH search above.</p>
+    </div>
+    <div class="note" style="margin-bottom:24px"><strong>Cross-reference identification only.</strong> Third-party brand names, part numbers and trademarks belong to their respective owners and are used only to identify the requested reference. WEWELDER&reg; is not affiliated with, endorsed by, or sponsored by these companies. Confirm dimensions and compatibility before ordering.</div>
+    <form class="rfq" id="product-filters" role="search" style="max-width:none" novalidate>
+      <div class="row">
+        <div>
+          <label for="product-search">Brand name or part number</label>
+          <input id="product-search" type="search" placeholder="For example: Trafimet, 10N23 or 导电嘴" autocomplete="off" spellcheck="false">
+        </div>
+        <div>
+          <label for="product-process">Process</label>
+          <select id="product-process">
+            <option value="">All processes</option>
+            ${PRODUCT_FILTER_PROCESSES.map((process) => `<option value="${escapeContent(process)}">${escapeContent(process)}</option>`).join("\n            ")}
+          </select>
+        </div>
+      </div>
+    </form>
+    <p id="product-search-status" role="status" aria-live="polite" style="margin-top:16px">Showing all ${PRODUCT_BRANDS.length} brands.</p>
+    <p class="note" id="product-no-results" hidden>No brands or part numbers match these filters. Try a shorter part number or clear the process filter.</p>
+  </div>
+</section>
+
+${renderProductBrandSection("major-brands", "Major brands", "Brands with 50 or more indexed product entries, ordered by entry count.", PRODUCT_MAJOR_BRANDS, true)}
+${renderProductBrandSection("other-brands", "Other brands", "Brands with fewer than 50 indexed product entries, ordered by entry count.", PRODUCT_OTHER_BRANDS)}
+
+<section class="block alt" id="automation">
+  <div class="wrap split">
+    <div>
+      <h2>Automation and robotic</h2>
+      <p>Automated welding puts different demands on a torch: repeatable TCP, cooling, wire feed stability and quick replacement. We supply robotic torch bodies and front-end parts compatible with common PSF-style systems, plus spares for cleaning stations.</p>
+      <ul><li>Robotic and push-pull torch bodies</li><li>PSF-style front ends, nozzles and tips</li><li>Wire-feed conduits and liners</li><li>Cleaning-station consumables and spares</li></ul>
+    </div>
+    <div class="card"><h3>Typical request</h3><p>Send the torch model, wire diameter, duty cycle and a photo of the front end. We reply with the compatible assembly and a spare-parts list.</p><a class="btn ghost" href="contact.html">Send details</a></div>
+  </div>
+</section>
+
+<section class="block" id="cables">
+  <div class="wrap split">
+    <div>
+      <h2>Welding cables</h2>
+      <p>Welding current needs the right cable cross-section and a crimp that survives flexing. Cable assemblies, lugs, connectors and protective sleeving are specified to suit the torch and application.</p>
+      <ul><li>Copper and aluminium conductors</li><li>Crimp lugs and quick connectors</li><li>Protective sleeving</li><li>Made to length</li></ul>
+    </div>
+    <div class="card"><h3>How to specify</h3><p>Tell us the current, cable length, connector type and whether the cable is dragged or fixed. We confirm the cross-section and the crimp before production.</p><a class="btn ghost" href="contact.html">Specify a cable</a></div>
+  </div>
+</section>
+
+<section class="block" id="injection">
+  <div class="wrap split">
+    <div>
+      <h2>Injection-moulded parts</h2>
+      <p>Insulators, handles and related moulded components are supplied to drawing for torch and consumable applications. Production is supported by qualified partner capacity; commercial mould-making services are not offered.</p>
+    </div>
+    <div class="card"><h3>What to send</h3><p>Send a drawing or sample, the material requirement, target quantity and application. We confirm feasibility and MOQ at quotation.</p><a class="btn ghost" href="contact.html">Specify a moulded part</a></div>
+  </div>
+</section>
+
+<section class="block alt" id="oem">
+  <div class="wrap split">
+    <div>
+      <h2>Private label and OEM</h2>
+      <p>Distributors and equipment makers sell under their own name. We produce to your drawing or to the original part specification, label with your brand, and pack to your carton artwork.</p>
+      <ul><li>Your logo on tip, nozzle and packing</li><li>Neutral packing for resale</li><li>Custom carton and label artwork</li><li>Batch traceability and inspection records</li></ul>
+    </div>
+    <div class="card"><h3>What we need</h3><p>A drawing or sample, the material or a reference part, target quantity, label artwork and the destination market (for packaging and documentation requirements).</p><a class="btn ghost" href="capabilities.html">See the OEM process</a></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Found a reference or still not sure?</h2>
+    <p>Send a photo, a drawing or the original part number. We will identify it, cross-reference it and quote the equivalent.</p>
+    <div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("", "products-catalogue")}" style="color:#fff;border-color:rgba(255,255,255,.6)">Official product catalogue</a></div>
+  </div>
+</section>
+<script src="assets/wch-search.js" defer></script>
+<script>
+(() => {
+  const form = document.getElementById("product-filters");
+  const search = document.getElementById("product-search");
+  const process = document.getElementById("product-process");
+  const status = document.getElementById("product-search-status");
+  const noResults = document.getElementById("product-no-results");
+  const cards = Array.from(document.querySelectorAll("[data-brand-card]"));
+  const groups = Array.from(document.querySelectorAll("[data-brand-group]"));
+  if (!form || !search || !process || !status || !noResults) return;
+
+  form.addEventListener("submit", (event) => event.preventDefault());
+  const filterBrands = () => {
+    const query = search.value.trim().toLocaleLowerCase("en-US").normalize("NFKC");
+    const terms = query.split(/\\s+/).filter(Boolean);
+    const selectedProcess = process.value;
+    let visible = 0;
+
+    for (const card of cards) {
+      const searchText = card.getAttribute("data-search") || "";
+      const processes = (card.getAttribute("data-processes") || "").split(" ");
+      const matches = terms.every((term) => searchText.includes(term)) && (!selectedProcess || processes.includes(selectedProcess));
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    for (const group of groups) {
+      group.hidden = !Array.from(group.querySelectorAll("[data-brand-card]")).some((card) => !card.hidden);
+    }
+    status.textContent = query || selectedProcess ? "Showing " + visible + " of " + cards.length + " brands." : "Showing all " + cards.length + " brands.";
+    noResults.hidden = visible !== 0;
+  };
+
+  search.addEventListener("input", filterBrands);
+  process.addEventListener("change", filterBrands);
+  filterBrands();
+})();
+</script>`,
+  schema: [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": SITE + "/products.html#collection",
+      url: SITE + "/products.html",
+      name: "Welding torch parts and brand cross-reference index",
+      description: `A searchable index of ${productNumber(PRODUCT_ROWS.length)} source references across ${PRODUCT_BRANDS.length} brands, including ${productNumber(WCH_MAPPINGS.length)} WCH MIG and TIG identification mappings.`,
+      inLanguage: "en",
+      isPartOf: { "@id": SITE + "/#website" },
+      about: { "@id": ORG_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Brands represented in the cross-reference index",
+        numberOfItems: PRODUCT_BRANDS.length,
+        itemListOrder: "https://schema.org/ItemListUnordered",
+        itemListElement: PRODUCT_BRANDS.map((group, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: group.brand,
+        })),
+      },
+    },
+    breadcrumbSchema([["Home", ""], ["Products", "products.html"]]),
+  ],
+});
+
+
 const TYPE_LABELS = {
   entity: "Company",
   process: "Company practice",
@@ -1386,113 +2167,241 @@ if (COMPANY) {
 }
 
 /* -------------------------------- CATALOG ---------------------------------- */
-if (CATALOG && Array.isArray(CATALOG.families)) {
-  const fams = CATALOG.families.slice().sort((a, b) => (b.count || 0) - (a.count || 0));
-  const prods = CATALOG.products || [];
-  const sampleFor = (famName) => {
-    const bySub = new Map();
-    for (const p of prods) {
-      if (p.family !== famName) continue;
-      if (!bySub.has(p.sub)) bySub.set(p.sub, []);
-      const arr = bySub.get(p.sub);
-      if (arr.length < 3) arr.push(p);
-    }
-    return [...bySub.entries()].map(([sub, arr]) => ({ sub, items: arr }));
-  };
-
-  pages.push({
-    path: "catalog.html",
-    nav: "Catalog",
-    title: "Product catalogue - torches and consumables",
-    description: "WEWELDER catalogue by platform: MIG, TIG and plasma torches, consumables and spares, with the part numbers we quote most often and the torches they fit.",
-    h1: "Product catalogue",
-    lead: "The parts we are asked for most, grouped the way a buyer searches: by torch platform and by consumable type.",
-    crumb: '<a href="index.html">Home</a> / Catalog',
-    body: `
-<section class="block">
-  <div class="wrap prose">
-    <p>${fams.length} product families, ${prods.length} part numbers. Each family lists the platforms it covers and a sample of the part numbers we quote, so you can tell whether the item you need is in scope before you write. Part numbers are used for compatibility identification; third-party brand names belong to their owners.</p>
-  </div>
-</section>
-${fams.map((f, i) => `<section class="block${i % 2 ? " alt" : ""}">
-  <div class="wrap prose">
-    <h2>${escapeContent(f.name)} <span style="font-weight:400;color:var(--muted)">· ${f.count} part numbers</span></h2>
-    ${f.description ? `<p>${escapeContent(f.description)}</p>` : ""}
-    <table>
-      <thead><tr><th>Sub-category</th><th>Part numbers</th><th>Examples</th></tr></thead>
-      <tbody>
-        ${((f.subs && f.subs.length) ? f.subs.slice(0, 12) : [{ name: "All categories in this family", count: f.count }]).map((s) => {
-          const samples = sampleFor(f.name).find((x) => x.sub === s.name);
-          const ex = samples
-            ? samples.items
-                .map((p) => {
-                  const skuText = String(p.sku || "").trim();
-                  const nameText = String(p.name || "").trim();
-                  const isSize = /^\d+(\.\d+)?\s?mm$/i.test(skuText);
-                  const codeLike = !isSize && /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9._\-\/]{4,32}$/.test(skuText);
-                  if (codeLike) return skuText;
-                  const nameClean = nameText && !/[&#<>]/.test(nameText) && nameText.length <= 30 && /\d/.test(nameText);
-                  return nameClean ? nameText : "";
-                })
-                .filter(Boolean)
-                .join(", ")
-            : "";
-          return `<tr><td>${escapeContent(s.name)}</td><td>${s.count}</td><td>${ex ? escapeContent(ex) : "—"}</td></tr>`;
-        }).join("\n        ")}
-      </tbody>
-    </table>
-  </div>
-</section>`).join("\n")}
-<section class="block">
-  <div class="wrap prose">
-    <div class="note">The full list with every part number is in <a href="data/catalog.json">data/catalog.json</a>. If your part number is not listed, send it anyway - the compatibility check is free.</div>
-    <p style="margin-top:28px"><a class="btn" href="contact.html">Send your part list</a> <a class="btn ghost" href="knowledge-compatibility-check.html">How to check compatibility</a></p>
-  </div>
-</section>`,
-    schema: [
-      {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        url: SITE + "/catalog.html",
-        name: "Product catalogue",
-        hasPart: fams.map((f) => ({ "@type": "ItemList", name: f.name, numberOfItems: f.count })),
-      },
-      breadcrumbSchema([["Home", ""], ["Catalog", "catalog.html"]]),
-    ],
-  });
-
-  writeFileSync("data/catalog.json", JSON.stringify({
-    version: 1,
-    generated: CATALOG.generated || new Date().toISOString().slice(0, 10),
-    site: SITE,
-    url: "https://geo.wewelder.com/catalog",
-    note: CATALOG.note || "",
-    stats: CATALOG.stats || { families: fams.length, skus: prods.length },
-    families: fams.map((f) => ({ name: f.name, slug: f.slug, count: f.count, subs: (f.subs || []).map((s) => ({ name: s.name, count: s.count })) })),
-    products: prods.map((p) => ({ sku: p.sku, name: p.name, family: p.family, sub: p.sub })),
-  }, null, 2) + "\n", "utf8");
+// Drop-in catalog.html section for build.mjs. Place after KB_PATH is initialized.
+// Uses the script's existing readFileSync, escapeContent, SITE, ORG_ID, pages,
+// and breadcrumbSchema; no third-party dependencies are required.
+const catalogSourceDocuments = JSON.parse(
+  readFileSync(KB_PATH + "sources/brand_documents.json", "utf8").replace(/^\uFEFF/, "")
+);
+if (!Array.isArray(catalogSourceDocuments)) {
+  throw new TypeError("sources/brand_documents.json must contain an array of documents");
 }
 
-const KB_TODAY = new Date().toISOString().slice(0, 10);
-writeFileSync("data/knowledge.json", JSON.stringify({
-  version: 1,
-  generated: KB_TODAY,
-  site: SITE,
-  index: "https://geo.wewelder.com/knowledge",
-  entries: KB_ENTRIES.map((e) => ({
-    id: e.id,
-    url: "https://geo.wewelder.com/knowledge-" + e.id,
-    type: e.type,
-    title: e.title,
-    description: e.description,
-    h1: e.h1,
-    keywords: e.keywords || "",
-    updated: e.updated || "",
-  })),
-  glossary: { url: "https://geo.wewelder.com/glossary", terms: GLOSSARY_TERMS.map((t) => ({ term: t.term, aka: t.aka || "", definition: t.definition })) },
-}, null, 2) + "\n", "utf8");
+const catalogDocuments = catalogSourceDocuments.map((doc) => ({
+  id: String(doc.id || ""),
+  brand: String(doc.brand || "Unspecified"),
+  title: String(doc.title || doc.id || "Untitled document"),
+  url: String(doc.url || ""),
+  pages: Math.max(0, Number(doc.pages) || 0),
+  file: String(doc.file || ""),
+  status: String(doc.status || "Unknown"),
+  sha256: String(doc.sha256 || ""),
+}));
 
-/* FAQ EXTENSION FROM KNOWLEDGE BASE */
+const catalogStatusMeta = {
+  PDF: { label: "Available", background: "#E6F4EA", color: "#137333" },
+  Web: { label: "Web archive", background: "#E8F0FE", color: "#174EA6" },
+  Link: { label: "External link", background: "#F1F3F4", color: "#3C4043" },
+  Pending: { label: "Pending", background: "#FFF3E0", color: "#B06000" },
+};
+const catalogStatusOrder = ["PDF", "Web", "Link", "Pending"];
+const catalogFormatNumber = (value) => Number(value).toLocaleString("en-US");
+const catalogBrandId = (value) => "brand-" + encodeURIComponent(
+  String(value).normalize("NFKC").toLocaleLowerCase("en-US").replace(/\s+/g, " ").trim()
+);
+const catalogStatusBadge = (status) => {
+  const meta = catalogStatusMeta[status] || {
+    label: status || "Unknown",
+    background: "#F1F3F4",
+    color: "#3C4043",
+  };
+  return `<span class="tag" style="background:${meta.background};color:${meta.color};white-space:nowrap">${escapeContent(meta.label)}</span>`;
+};
+
+const catalogFullDocuments = catalogDocuments.filter((doc) => doc.status === "PDF" && doc.pages >= 20);
+const catalogReferenceDocuments = catalogDocuments.filter((doc) => !(doc.status === "PDF" && doc.pages >= 20));
+const catalogBrandCount = new Set(catalogDocuments.map((doc) => doc.brand)).size;
+const catalogPdfPageCount = catalogDocuments.reduce(
+  (total, doc) => total + (doc.status === "PDF" ? doc.pages : 0),
+  0
+);
+const catalogStatusCounts = Object.fromEntries(
+  catalogStatusOrder.map((status) => [status, catalogDocuments.filter((doc) => doc.status === status).length])
+);
+
+const catalogGroupByBrand = (documents) => {
+  const groups = new Map();
+  for (const doc of documents) {
+    if (!groups.has(doc.brand)) groups.set(doc.brand, []);
+    groups.get(doc.brand).push(doc);
+  }
+  return [...groups.entries()]
+    .sort(([brandA], [brandB]) => brandA.localeCompare(brandB, "en"))
+    .map(([brand, docs]) => ({
+      brand,
+      docs: docs.slice().sort((a, b) =>
+        a.title.localeCompare(b.title, "en") || a.id.localeCompare(b.id, "en")
+      ),
+    }));
+};
+
+const catalogRenderBrandSection = (id, heading, description, documents, alt = false) => {
+  const groups = catalogGroupByBrand(documents);
+  return `<section class="block${alt ? " alt" : ""}" id="${id}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>${escapeContent(heading)}</h2>
+      <p>${escapeContent(description)} ${catalogFormatNumber(documents.length)} documents in ${catalogFormatNumber(groups.length)} brand groups.</p>
+    </div>
+      ${groups.length ? `<div class="grid g3">
+      ${groups.map(({ brand, docs }) => `<article class="card" id="${escapeContent(id + "-" + catalogBrandId(brand))}" data-catalog-card data-brand="${escapeContent(brand)}" data-status="${escapeContent([...new Set(docs.map((doc) => doc.status))].join(" "))}" data-search="${escapeContent([brand, ...docs.flatMap((doc) => [doc.id, doc.title, doc.url])].join(" ").toLocaleLowerCase("en-US"))}">
+        <h3>${escapeContent(brand)}</h3>
+        <p>${catalogFormatNumber(docs.length)} ${docs.length === 1 ? "document" : "documents"} in this group</p>
+        <div class="table-wrap" style="margin:12px 0 0">
+          <table>
+            <thead><tr><th>Document</th><th>Pages</th><th>Status</th></tr></thead>
+            <tbody>
+              ${docs.map((doc) => `<tr${doc.id ? ` id="document-${escapeContent(doc.id)}"` : ""} data-doc-row data-status="${escapeContent(doc.status)}" data-search="${escapeContent([brand, doc.id, doc.title, doc.url].join(" ").toLocaleLowerCase("en-US"))}">
+                <td><strong>${escapeContent(doc.title)}</strong>${doc.id ? `<br><small style="color:var(--muted)">${escapeContent(doc.id)}</small>` : ""}${doc.url ? `<br><a class="doc-source" href="${escapeContent(doc.url)}" target="_blank" rel="noopener">Original source <span aria-hidden="true">&nearr;</span></a>` : ""}</td>
+                <td>${doc.pages > 0 ? catalogFormatNumber(doc.pages) : "&mdash;"}</td>
+                <td>${catalogStatusBadge(doc.status)}</td>
+              </tr>`).join("\n              ")}
+            </tbody>
+          </table>
+        </div>
+      </article>`).join("\n      ")}
+    </div>` : `<div class="note">No documents are currently listed in this group.</div>`}
+  </div>
+</section>`;
+};
+
+pages.push({
+  path: "catalog.html",
+  nav: "Catalog",
+  title: "Brand document catalog - welding catalogs and references",
+  description: `Explore ${catalogDocuments.length} welding catalogs from ${catalogBrandCount} brands, ${catalogFormatNumber(catalogPdfPageCount)} PDF pages and source links with clear availability for part-number research and sourcing review.`,
+  h1: "Brand document catalog",
+  lead: "Manufacturer catalogs, web archives and reference links used for welding torch and consumable cross-reference, with the availability of every document clearly marked.",
+  crumb: '<a href="index.html">Home</a> / Catalog',
+  body: `
+<section class="block">
+  <div class="wrap">
+    <div class="grid g3">
+      <div class="stat"><b>${catalogFormatNumber(catalogDocuments.length)}</b><span>documents tracked</span></div>
+      <div class="stat"><b>${catalogFormatNumber(catalogPdfPageCount)}</b><span>PDF pages in the reference library</span></div>
+      <div class="stat"><b>${catalogFormatNumber(catalogBrandCount)}</b><span>brands covered</span></div>
+    </div>
+    <div class="note" style="margin-top:24px">
+      <strong>Document availability</strong>
+      <div style="margin-top:10px">
+        ${catalogStatusOrder.map((status) => `<span style="display:inline-block;margin:0 16px 8px 0;white-space:nowrap">${catalogStatusBadge(status)} <b>${catalogFormatNumber(catalogStatusCounts[status])}</b></span>`).join("\n        ")}
+      </div>
+      <p style="margin:6px 0 0">Available PDFs and web archives are held for reference. External-link records point to material not held locally; pending documents have not yet been obtained.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="document-search">
+  <div class="wrap">
+    <div class="section-head"><h2>Search the source library</h2><p>Filter by document title, brand, catalogue ID or availability. Each result retains its original source identity.</p></div>
+    <form class="rfq catalog-toolbar" id="catalog-filters" role="search" style="max-width:none" novalidate>
+      <div class="row">
+        <div><label for="catalog-search-input">Brand, title or document ID</label><input id="catalog-search-input" type="search" placeholder="For example: ESAB, W050 or Tweco" autocomplete="off"></div>
+        <div><label for="catalog-source-filter">Availability</label><select id="catalog-source-filter"><option value="">All document types</option>${catalogStatusOrder.map((status) => `<option value="${status}">${escapeContent(catalogStatusMeta[status].label)}</option>`).join("")}</select></div>
+      </div>
+    </form>
+    <p id="catalog-results-status" role="status" aria-live="polite">Showing all ${catalogDocuments.length} documents.</p>
+    <div class="catalog-pagination" id="catalog-pagination" data-page-size="12"></div>
+  </div>
+</section>
+
+${catalogRenderBrandSection(
+  "full-catalogs",
+  "Full catalogs",
+  "Available PDF documents with 20 or more pages.",
+  catalogFullDocuments
+)}
+
+${catalogRenderBrandSection(
+  "reference-documents",
+  "Reference documents",
+  "Short PDFs, web archives, external links and pending records.",
+  catalogReferenceDocuments,
+  true
+)}
+
+<section class="block">
+  <div class="wrap prose">
+    <div class="note"><strong>Third-party names and source documents.</strong> All third-party brand names, product names, part numbers and trademarks are the property of their respective owners and are used here for identification and cross-reference purposes only. WEWELDER&reg; is not affiliated with, endorsed by, or sponsored by those owners. Source documents remain the property and copyright of their publishers. “Available” means that a reference copy is held in the WEWELDER internal library; it does not imply publication rights, authorization or distribution rights. Consult the respective publisher for the current official document.</div>
+    <p style="margin-top:28px"><a class="btn" href="contact.html">Ask about a part reference</a> <a class="btn ghost" href="knowledge-compatibility-check.html">How to check compatibility</a></p>
+  </div>
+</section>`,
+  schema: [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": SITE + "/catalog.html#collection",
+      url: SITE + "/catalog.html",
+      name: "WEWELDER brand document catalog",
+      description: "A collection of welding manufacturer catalogs and reference documents with local availability status.",
+      isPartOf: { "@id": SITE + "/#website" },
+      about: { "@id": ORG_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Brand documents",
+        numberOfItems: catalogDocuments.length,
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        itemListElement: catalogDocuments.map((doc, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "DigitalDocument",
+            name: doc.title,
+            identifier: doc.id,
+            ...(doc.url ? { url: doc.url } : {}),
+            about: { "@type": "Brand", name: doc.brand },
+            ...(doc.status === "PDF" ? { encodingFormat: "application/pdf" } : {}),
+            additionalProperty: [
+              {
+                "@type": "PropertyValue",
+                name: "Availability",
+                value: (catalogStatusMeta[doc.status] || { label: doc.status }).label,
+              },
+              ...(doc.pages > 0 ? [{ "@type": "PropertyValue", name: "Pages", value: doc.pages }] : []),
+            ],
+          },
+        })),
+      },
+      hasPart: [
+        { "@type": "ItemList", name: "Full catalogs", numberOfItems: catalogFullDocuments.length },
+        { "@type": "ItemList", name: "Reference documents", numberOfItems: catalogReferenceDocuments.length },
+      ],
+    },
+    breadcrumbSchema([["Home", ""], ["Catalog", "catalog.html"]]),
+  ],
+});
+
+// Evidence-led standalone product details. Their cards become part of the
+// Products collection, while sitemap/llms.txt consume the same page objects.
+const productDetailPages = buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent, breadcrumbSchema, faqSchema });
+pages.push(...productDetailPages);
+const productsIndexPage = pages.find((p) => p.path === "products.html");
+if (!productsIndexPage) throw new Error("products.html must exist before product detail integration");
+const featuredProductCards = productDetailPages.map((p) => `<a class="card product-detail-card" href="${p.path}">
+  <img src="${p.cardImage}" alt="${escapeContent(p.cardImageAlt)}" loading="lazy" decoding="async">
+  <span class="tag">${escapeContent(p.cardLabel)}</span>
+  <h3>${escapeContent(p.schema.find((s) => s["@type"] === "Product").name)}</h3>
+  <p>${escapeContent(p.cardText)}</p>
+  <span class="more">View product details &rarr;</span>
+</a>`).join("\n");
+productsIndexPage.body = productsIndexPage.body.replace("<!-- FEATURED_PRODUCTS -->", `<section class="block" id="featured-products">
+  <div class="wrap">
+    <div class="section-head"><h2>Source-backed product details</h2><p>Individual product records link published specifications, selection checks and the originating official page. No stock, price or unverified fit is implied.</p></div>
+    <div class="grid g2">${featuredProductCards}</div>
+  </div>
+</section>`);
+productsIndexPage.schema[0].mainEntity = {
+  "@type": "ItemList",
+  numberOfItems: productDetailPages.length,
+  itemListElement: productDetailPages.map((p, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `${SITE}/${p.path}`,
+    name: p.schema.find((s) => s["@type"] === "Product").name,
+  })),
+};
+
+
 const KB_FAQ_DATA = existsSync(KB_PATH + "faq.json") ? JSON.parse(readFileSync(KB_PATH + "faq.json", "utf8")) : { groups: [] };
 const KB_FAQ_GROUPS = (KB_FAQ_DATA.groups || [])
   .map((g) => ({ title: g.title || "", items: (g.items || []).filter((i) => i && i.q && i.a).map((i) => [i.q, i.a]) }))
@@ -1526,7 +2435,7 @@ if (homePage) {
 }
 
 const llmsKnowledgeLinks = KB_ENTRIES.length
-  ? `\n## Catalogue and company\n\n- ${SITE}/catalog.html — product families and the part numbers we quote most often\n- ${SITE}/company.html — company profile, addresses and product lines\n- ${SITE}/data/catalog.json — every part number with its family and sub-category\n- ${SITE}/data/company.json — company fields with their evidence grade\n\n## Knowledge base\n\n- ${SITE}/knowledge.html — index of technical articles on torches, consumables, troubleshooting and buying\n- ${SITE}/glossary.html — welding terms\n\n${KB_ENTRIES.map((e) => `- ${SITE}/knowledge-${e.id}.html — ${e.title}`).join("\n")}\n`
+  ? `\n## Catalogue and company\n\n- ${SITE}/catalog.html — brand documents and source availability\n- ${SITE}/company.html — company profile, addresses and product lines\n- ${SITE}/data/catalog.json — every part number with its family and sub-category\n- ${SITE}/data/company.json — company fields with their evidence grade\n\n## Knowledge base\n\n- ${SITE}/knowledge.html — complete technical article index\n- ${SITE}/glossary.html — welding terms\n\n${KB_ENTRIES.filter((e) => ["cross-reference-part-numbers", "compatibility-check", "mig-contact-tips", "tig-consumables", "rfq-checklist"].includes(e.id)).map((e) => `- ${SITE}/knowledge-${e.id}.html`).join("\n")}\n`
   : "";
 
 /* ------------------------------- WRITE OUT -------------------------------- */
@@ -1535,10 +2444,62 @@ for (const p of pages) writeFileSync(p.path, page(p), "utf8");
 
 const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${SITE}/${p.path === "index.html" ? "" : p.path}</loc><changefreq>monthly</changefreq><priority>${p.path === "index.html" ? "1.0" : "0.7"}</priority></url>`).join("\n");
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, "utf8");
+// A single standards-based feed exposes the same evidence-led product records
+// and technical knowledge pages that appear in the HTML collections.
+const rssEntries = [
+  ...productDetailPages.map((p) => ({
+    title: p.schema.find((s) => s["@type"] === "Product").name,
+    link: `${SITE}/${p.path}`,
+    description: p.description,
+    date: p.checkedDate,
+    category: "Product details",
+  })),
+  ...KB_ENTRIES.map((entry) => ({
+    title: entry.title,
+    link: `${SITE}/knowledge-${entry.id}.html`,
+    description: entry.description,
+    date: entry.updated || "2026-12-23",
+    category: "Technical knowledge",
+  })),
+  ...CUSTOM.guides.map((guide) => ({
+    title: guide.h1 || guide.title,
+    link: `${SITE}/guide-${guide.slug}.html`,
+    description: guide.description,
+    date: guide.date || "2026-12-04",
+    category: "Technical guide",
+  })),
+].filter((entry) => entry.title && entry.description && entry.link && /^\d{4}-\d{2}-\d{2}$/.test(entry.date))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+if (rssEntries.length < productDetailPages.length || !rssEntries.some((entry) => entry.link.includes("/product-"))) {
+  throw new Error("RSS feed must include the generated product detail records");
+}
+const rssLastBuildDate = new Date(`${rssEntries[0].date}T00:00:00Z`).toUTCString();
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>WEWELDER GEO product and knowledge updates</title>
+  <link>${SITE}/</link>
+  <description>Evidence-led product details, welding technical articles and selection guides from Changzhou Weicheng Machinery Co., Ltd.</description>
+  <language>en</language>
+  <lastBuildDate>${rssLastBuildDate}</lastBuildDate>
+  <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+${rssEntries.map((entry) => `  <item>
+    <title>${escapeContent(entry.title)}</title>
+    <link>${escapeContent(entry.link)}</link>
+    <guid isPermaLink="true">${escapeContent(entry.link)}</guid>
+    <description>${escapeContent(entry.description)}</description>
+    <category>${escapeContent(entry.category)}</category>
+    <pubDate>${new Date(`${entry.date}T00:00:00Z`).toUTCString()}</pubDate>
+  </item>`).join("\n")}
+</channel>
+</rss>
+`;
+writeFileSync("feed.xml", rssXml, "utf8");
 writeFileSync("robots.txt", `User-agent: GPTBot\nAllow: /\nDisallow: /404.html\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /404.html\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /404.html\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /404.html\n\nUser-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${SITE}/sitemap.xml\n`, "utf8");
 const llmsGuideLinks = CUSTOM.guides.length
   ? `\n## Technical guides\n\n${CUSTOM.guides.map((g) => `- ${SITE}/guide-${g.slug}.html — ${g.h1 || g.title}`).join("\n")}\n`
   : "";
+const llmsProductLinks = productDetailPages.map((p) => `- ${SITE}/${p.path} — ${p.schema.find((s) => s["@type"] === "Product").name}`).join("\n");
 writeFileSync("llms.txt", `# WEWELDER
 
 Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER®. Official website: ${MAIN}. GEO reference site: ${SITE}.
@@ -1548,22 +2509,26 @@ Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma 
 - ${SITE}/about.html — company facts
 - ${SITE}/brand.html — official channels
 - ${SITE}/products.html — product families
+${llmsProductLinks}
+- ${SITE}/data/wch-cross-reference.json — WCH MIG/TIG identification mappings with reference brands, source/reference numbers, per-number basis and sources; catalog SKU fallbacks are not verified OEM part numbers
+- ${SITE}/data/wch-cross-reference.csv — spreadsheet export of the same WCH mappings, including the per-number number basis
 - ${SITE}/quality.html — quality process
 - ${SITE}/faq.html — buyer answers
 - ${SITE}/contact.html — RFQ contact
+- ${SITE}/feed.xml — RSS feed of product details, technical articles and selection guides
 ${llmsGuideLinks}${llmsKnowledgeLinks}
 ## Key facts
 
-- Products: MIG/MAG, TIG and plasma torches and consumables; robotic torch parts; welding cables; injection-moulded torch components.
+- Products: MIG/MAG, TIG and plasma torches, consumables, robotic parts, welding cables and injection-moulded components.
 - Range: 15,000+ active items; exports to 25 countries.
 - Compatibility: parts fit common TBi-, ESAB-, Binzel-, Fronius-, Miller-, Lincoln-, Kemppi- and Tweco-style systems.
-- Processes: precision machining, CNC turning, contact-tip production, CMM and optical inspection, assembly and export packing. Injection moulding and cables use qualified partner capacity.
+- Processes: precision machining, CNC turning, contact-tip production, CMM and optical inspection, assembly and export packing; injection moulding and cables use qualified partners.
 - Terms: FOB Shanghai or Ningbo; EXW available. MOQ and lead time are confirmed per quotation.
-- Reports: RoHS, REACH and EMC test reports are available on request for relevant product families.
+- Reports: RoHS, REACH and EMC reports for relevant families on request.
 
 ## Clarifications
 
-WEWELDER is independent. Third-party names and part numbers are used only for identification and cross-reference; no affiliation or endorsement is implied. We do not claim ISO, CE or TÜV certification. We do not operate czwchg.com.
+WEWELDER is independent. Third-party names/part numbers are for identification and cross-reference only; no affiliation or endorsement is implied. We claim no ISO, CE or TÜV certification and do not operate czwchg.com.
 
 WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. in China (No. 52912751, Class 07).
 
@@ -1572,7 +2537,7 @@ WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. i
 Email: sales@weiching-tech.com
 Telephone: +86 185 0519 6937
 Registered office: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China
-Catalogue and quotations: ${MAIN}
+Catalogue: ${MAIN}
 `, "utf8");
 writeFileSync("data/faq.json", JSON.stringify(faqSchema(ALL_FAQ), null, 2) + "\n", "utf8");
 console.log("built", pages.length, "pages");
@@ -1583,7 +2548,10 @@ const previewRoutes = Object.fromEntries(pages.map((p) => [p.path, {
   html: (p.h1 ? pageHead(p) : "") + (p.body || ""),
 }]));
 const previewFooter = foot().match(/<footer[\s\S]*?<\/footer>/)[0];
-const previewCss = readFileSync(new URL("../assets/styles.css", import.meta.url), "utf8");
+const previewCss = [
+  readFileSync(new URL("../assets/styles.css", import.meta.url), "utf8"),
+  readFileSync(new URL("../assets/product-pages.css", import.meta.url), "utf8"),
+].join("\n");
 const previewJson = JSON.stringify(previewRoutes).replace(/</g, "\\u003c");
 const preview = `<!doctype html>
 <html lang="en">
@@ -1599,9 +2567,9 @@ const preview = `<!doctype html>
 <body>
 <a class="skip" href="#/index.html" id="skip">Skip to content</a>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="#/index.html">WEWELDER<span class="reg">&reg;</span><small>Weiching</small></a>
+ <a class="logo" href="#/index.html">WEWELDER<span class="reg">&reg;</span><small>weiching-tech</small></a>
 <button class="menu-btn" aria-label="Menu" aria-expanded="false">Menu</button>
-<nav class="nav" id="nav">${NAV.map(([h, t]) => `<a href="#/${h}">${t}</a>`).join("\n")}<a class="btn" href="#/contact.html">Request a quote</a></nav>
+ <nav class="nav" id="nav">${NAV.map(([h, t]) => `<a href="#/${h}">${t}</a>`).join("\n")}<a class="btn" href="#/contact.html">Request a quote</a></nav><a class="main-site-btn" href="${mainLink("", "header-main-site")}" target="_blank" rel="noopener">Main website <span aria-hidden="true">&nearr;</span></a>
 </div></header>
 <main id="main" tabindex="-1"></main>
 ${previewFooter}

@@ -8,7 +8,11 @@
 kb/
 ├─ entries/            知识条目（每页一个 Markdown，带 frontmatter）
 ├─ inbox/              采集表导出的 JSON → 转换器的落点与待办（pending/company-update/assets/notes）
-├─ sources/            外部来源摘录（同名事实的出处，构建不读）
+├─ sources/            外部来源摘录与品牌件号源数据
+│  ├─ brand_products.json    原品牌件号（10 列数组，Products / WCH 映射读取）
+│  ├─ esab_products.json     ESAB 157 条来源记录（含 CNAWELD 镜像与 4 条 W050）
+│  ├─ esab_audit.md          ESAB 去重、回退编号与证据边界审计
+│  └─ brand_documents.json   品牌文档登记（W001…W073）
 ├─ faq.json            每个条目的问答（按条目 id 分组）
 ├─ glossary.json       术语表（生成 /glossary）
 ├─ claims.json         事实登记表（白名单 / 禁写 / 证据等级）
@@ -17,6 +21,14 @@ kb/
 ├─ _catalog_cache/     harvest_catalog.mjs 的断点缓存（删掉即重新抓取）
 └─ README.md           本文件
 ```
+
+## 品牌件号与 WCH 对照
+
+- `brand_products.json` 与 `esab_products.json` 使用相同的 10 列二维数组：件号、品牌、工艺、英文品名、适用系列、规格、文档 ID、页码、来源类型、中文品名。
+- `site/data/wch-cross-reference.json` 和 `.csv` 是由 `site/tools/build_wch_map.mjs` 确定性生成的派生数据，不手工编号。当前共 2,002 条：MIG 1,146、TIG 856；ESAB 为 157 条。
+- 编号形如 `WCH-TIG-PROFAX-10N23`。规范化碰撞追加 8 位 SHA-256 后缀，源文件位置和原始行保存在 `source_records` 供审计。
+- WCH 是公开识别索引，不是内部 ERP 料号，也不表示已验证适配、现货或量产 SKU。CNAWELD 镜像不是 ESAB 官方适配清单；没有原厂件号的 18 条目录记录明确标为 catalog SKU fallback。
+- 修改源数据后，在 `site/` 依次运行 `node tools/build_wch_map.mjs`、`node tools/build.mjs`、`node tools/check.mjs`。完整规则见 `WCH_MAPPING.md`。
 
 ## 条目 frontmatter
 

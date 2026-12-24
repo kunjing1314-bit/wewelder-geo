@@ -1,6 +1,6 @@
 /**
  * publish_dist.mjs - assemble the deployable folder in ../dist from the
- * built site. Run after: build.mjs -> check.mjs -> clean_urls.mjs.
+ * built site. Run after: build.mjs -> check.mjs -> clean_urls.mjs -> check.mjs.
  *
  * Only publishable files are copied: html pages, assets, data,
  * _headers, robots.txt, sitemap.xml and llms.txt. Tools, sources,
@@ -19,7 +19,7 @@ const DIST = path.resolve(SITE, "../dist");
 if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
-const FILES = ["_headers", "robots.txt", "sitemap.xml", "llms.txt"];
+const FILES = ["_headers", "robots.txt", "sitemap.xml", "llms.txt", "feed.xml"];
 const DIRS = ["assets", "data"];
 const SKIP_DIRS = new Set(["functions", ".wrangler", "tools", "node_modules", "kb"]);
 

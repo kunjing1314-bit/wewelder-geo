@@ -16,12 +16,14 @@
 │  ├─ company.json            ← 公司档案（法定名/地址/社媒/B2B/案例/动态，带证据等级）
 │  ├─ catalog.json            ← 产品目录（8 家族 / 3,106 个件号，从 CNAWELD 采集）
 │  ├─ _catalog_cache/         ← 采集断点缓存（删掉即重抓）
-│  ├─ sources/                ← 外部来源摘录（cnaweld.com 等，带日期与不采用清单）
+│  ├─ sources/                ← 品牌件号、ESAB 数据、品牌文档与外部来源审计
+│  ├─ WCH_MAPPING.md          ← WCH 确定性编号规则、来源与兼容免责声明
 │  ├─ inbox/                  ← 采集表导出的 JSON，以及转换器生成的 pending/company-update/assets/notes
 │  └─ README.md               ← 写作规范：frontmatter 字段、硬约束、新增流程
 ├─ form/intake.html           ← 内容采集表（离线单文件，填完导出 JSON）
 ├─ site/                      ← 站点工作副本（构建、校验在这里跑）
 │  ├─ tools/build.mjs         ← 构建器：读 ../kb，生成 47 个页面 + sitemap/llms/data
+│  ├─ tools/build_wch_map.mjs ← 原品牌件号 → WCH MIG/TIG 对照 JSON/CSV
 │  ├─ tools/check.mjs         ← 产物校验：title/description/H1/canonical/内链/schema/禁写词
 │  ├─ tools/check_kb.mjs      ← 源文件校验：frontmatter/长度/related 链接/JSON 合法性
 │  ├─ tools/intake.mjs        ← 采集表转换器：JSON → entries/faq/glossary/claims/company/inbox 待办
@@ -45,6 +47,7 @@
 cd 08_企业知识库\site
 node tools/check_kb.mjs; if ($LASTEXITCODE -ne 0) { exit 1 }
 node tools/make_form_defaults.mjs     # kb 变了才需要：把 company/catalog/faq 现状回填进表单
+node tools/build_wch_map.mjs          # brand_products/esab_products 变了时重算 WCH
 node tools/build.mjs
 node tools/check.mjs
 node tools/clean_urls.mjs
@@ -80,7 +83,7 @@ node tools/intake.mjs ../kb/inbox/intake-20261207.json --apply  # 落盘
 
 `kb/inbox/example-intake.json` 是填法示例，可在表单里「载入示例」直接看效果。
 
-当前基线（2026-12-07 三轮构建）：`KB OK: 26 entries, 46 glossary terms, 16 FAQ items, 25 registered claims` → `built 47 pages` → `PASS 47 pages, 59 internal links` → `dist OK: 47 html pages, 46 sitemap urls`。
+当前基线（2026-12-23）：`KB OK: 26 entries, 46 glossary terms, 16 FAQ items, 25 registered claims` → `WCH 2,002 mappings` → `built 47 pages` → `PASS 47 pages, 64 internal links` → `dist OK: 47 html pages, 46 sitemap urls`。
 
 ## 页面清单（47 个 HTML，46 条进 sitemap，404 不进）
 
@@ -93,7 +96,14 @@ node tools/intake.mjs ../kb/inbox/intake-20261207.json --apply  # 落盘
 | 产品目录 | 1 | `/catalog` —— 8 个家族 × 子类表格（件号数 + 代表件号），CollectionPage schema |
 | 公司档案 | 1 | `/company` —— 只渲染 `allowed` 的公司字段、6 条产品线、8 个应用行业、`confirmed` 的社媒/B2B 链接，AboutPage schema |
 
-机器可读入口：`/llms.txt`（含 Catalogue and company 与知识库段落）、`/sitemap.xml`、`/data/knowledge.json`（26 条结构化索引 + 术语表）、`/data/catalog.json`（3,106 个件号 + 家族/子类统计）、`/data/company.json`（带证据等级的公司字段）、`/data/faq.json`、`/data/organization.json`。
+机器可读入口：`/llms.txt`、`/sitemap.xml`、`/data/knowledge.json`、`/data/catalog.json`、`/data/wch-cross-reference.json`、`/data/wch-cross-reference.csv`、`/data/company.json`、`/data/faq.json`、`/data/organization.json`。
+
+## 品牌件号与 WCH 对照（2026-12-23）
+
+- `kb/sources/esab_products.json`：ESAB 157 条，含 153 条 CNAWELD 目录去重记录与原 4 条 W050 记录；18 条无原厂件号的目录记录明确标为 catalog SKU fallback，不伪装成 ESAB 官方编号。
+- `site/data/wch-cross-reference.json` / `.csv`：MIG 1,146 + TIG 856 = 2,002 个 WCH 对照；保留原品牌、原件号、中文品名、文档来源与原始行。
+- Products 页支持按 WCH、原编号、品牌、中文品名、MIG/TIG 搜索与分页，也可下载完整 JSON/CSV；无 JavaScript 时数据下载仍可用。
+- WCH 是公开识别索引，不是内部 ERP 料号；不表示已验证适配、现货或量产 SKU。选型与下单前必须工程确认。
 
 ## 26 篇文章的分组
 
@@ -112,7 +122,7 @@ node tools/intake.mjs ../kb/inbox/intake-20261207.json --apply  # 落盘
 ## 内容硬约束（写新文章必须遵守）
 
 1. **只写事实库支持的内容**。法定名、地址、电话、邮箱、商标号一律照 `geo-wewelder_20261204/geo-welder/knowledge/01_公司事实库.md`；拿不准的去 `kb/claims.json` 查 grade。
-2. **禁写**：ISO/CE/TÜV/certified、客户名、价格、成立年份、员工数、厂房面积、内部料号、供应商、账期。报告只写 "RoHS, REACH and EMC test reports available on request"。
+2. **禁写**：ISO/CE/TÜV/certified、客户名、价格、成立年份、员工数、厂房面积、内部 ERP 料号、供应商、账期。报告只写 "RoHS, REACH and EMC test reports available on request"。经批准的公开 WCH 对照索引不属于内部 ERP 料号，但必须保留识别用途与工程确认声明。
 3. **第三方品牌**（TBi / ESAB / Binzel / Fronius / Miller / Lincoln / Kemppi / Tweco）只能作"识别用途 + 兼容声明"：写 `compatible with` / `replacement for` / `fits`，不得写"授权""原厂"。
 4. **frontmatter 全字段必填**，`description` 必须 140-155 字符，`title` ≤ 60 字符，`id` 用 kebab-case 且与文件名去序号后一致。
 5. 新增一篇的流程：写 `kb/entries/NN-<id>.md` → 在相关老文章的 `related` 里补一条反向链接 → 跑构建链 → 看 `check.mjs` 是否 PASS。

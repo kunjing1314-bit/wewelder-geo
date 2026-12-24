@@ -16,7 +16,11 @@ jobs:
       - name: Build & Check
         run: |
           cd 08_企业知识库/site
+          node tools/check_kb.mjs
+          node tools/build_wch_map.mjs
           node tools/build.mjs
+          node tools/check.mjs
+          node tools/clean_urls.mjs
           node tools/check.mjs
           node tools/publish_dist.mjs
       - name: Upload dist artifact
