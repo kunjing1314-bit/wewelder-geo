@@ -5,8 +5,8 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const SCHEMA_VERSION = '1.1.0';
-const GENERATOR_VERSION = '1.1.0';
+const SCHEMA_VERSION = '1.2.0';
+const GENERATOR_VERSION = '1.2.0';
 const PROJECT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
 const INPUTS = [
@@ -33,7 +33,7 @@ const SOURCE_FIELDS = [
 ];
 
 const DISCLAIMER =
-  'WCH references are internal identification cross-references only. They do not assert compatibility, fitment, interchangeability, engineering verification, inventory availability, production SKUs, or mass-production status. Engineering verification is required before any selection or use.';
+  'WCH GINs have the exact format "WCH {original part number}" using the source original reference verbatim after the prefix. They do not assert compatibility, fitment, interchangeability, engineering verification, inventory availability, production SKUs, or mass-production status. Different brands sharing an identical original reference intentionally share the same GIN string by design and must not be treated as equivalent parts. Engineering verification is required before any selection or use.';
 
 const compareText = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 
@@ -41,19 +41,16 @@ function uniqueSorted(values) {
   return [...new Set(values)].sort(compareText);
 }
 
-function sha256(value) {
-  return createHash('sha256').update(value).digest('hex');
-}
-
-function shortHash(value) {
-  return sha256(value).slice(0, 8).toUpperCase();
-}
-
 function normalizePartNumber(value) {
   return String(value)
     .normalize('NFKC')
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '');
+}
+
+function partNumberBasis(rawRecord) {
+  const metadata = Array.isArray(rawRecord) ? String(rawRecord[5] ?? '') : '';
+  return metadata.match(/(?:^|;\s*)part_number_basis=([^;]+)/)?.[1] ?? 'source_part_number';
 }
 
 function normalizeBrandIdentity(value) {
@@ -64,7 +61,9 @@ function normalizeBrandIdentity(value) {
     .toUpperCase();
 }
 
-function normalizeBrandForReference(value) {
+// Retained only to compute the legacy WCH-MIG-... lookup key for search aliases.
+// GINs themselves are never built with brand slugs or stripped punctuation.
+function legacyBrandSlug(value) {
   const normalized = String(value)
     .normalize('NFKC')
     .toUpperCase()
@@ -73,7 +72,7 @@ function normalizeBrandForReference(value) {
     .replace(/^-+|-+$/g, '');
 
   if (!normalized) {
-    throw new Error(`Brand cannot be normalized to a readable WCH component: ${JSON.stringify(value)}`);
+    throw new Error(`Brand cannot be normalized to a legacy lookup slug: ${JSON.stringify(value)}`);
   }
   return normalized;
 }
@@ -123,14 +122,16 @@ async function readInputs() {
 
 function collectMappings(inputs) {
   const groups = new Map();
+  const deferredFallbacks = [];
   const inputByProcess = { MIG: 0, TIG: 0 };
   const sourceFiles = {};
   let sourceRows = 0;
   let inputRows = 0;
   let ignoredRows = 0;
+  let deferredFallbackRows = 0;
 
   for (const input of inputs) {
-    const fileStats = { present: input.present, sourceRows: 0, inputRows: 0 };
+    const fileStats = { present: input.present, sourceRows: 0, inputRows: 0, ignoredRows: 0, deferredFallbackRows: 0 };
     sourceFiles[input.path] = fileStats;
 
     for (let index = 0; index < input.rows.length; index += 1) {
@@ -148,16 +149,38 @@ function collectMappings(inputs) {
       const process = String(rawRecord[2] ?? '').trim().toUpperCase();
       if (process !== 'MIG' && process !== 'TIG') {
         ignoredRows += 1;
+        fileStats.ignoredRows += 1;
+        continue;
+      }
+
+      const basis = partNumberBasis(rawRecord);
+      if (basis.startsWith('fallback_')) {
+        deferredFallbackRows += 1;
+        fileStats.deferredFallbackRows += 1;
+        deferredFallbacks.push({
+          source_file: input.path,
+          source_index: sourceIndex,
+          process,
+          reference_brand: String(rawRecord[1] ?? '').trim(),
+          original_part_number: String(rawRecord[0] ?? ''),
+          part_number_basis: basis,
+          catalog_sku_only: true,
+          wch_reference: null,
+          gin: null,
+          reason: 'catalog_sku_fallback_not_a_verified_original_reference',
+          raw_record: rawRecord,
+        });
         continue;
       }
 
       const originalPartNumber = requiredDisplayText(rawRecord[0], 'part_number', input.path, sourceIndex);
       const originalBrand = requiredDisplayText(rawRecord[1], 'brand', input.path, sourceIndex);
       const brandIdentity = normalizeBrandIdentity(originalBrand);
+      const exactOriginalPartNumber = originalPartNumber.normalize('NFKC').trim();
       const normalizedPartNumber = normalizePartNumber(originalPartNumber);
-      if (!normalizedPartNumber) {
+      if (!exactOriginalPartNumber || /[\r\n]/u.test(exactOriginalPartNumber)) {
         throw new Error(
-          `Part number has no ASCII letters/digits after normalization at ${input.path} source_index=${sourceIndex}: ${JSON.stringify(originalPartNumber)}`,
+          `Part number is blank or contains a line break at ${input.path} source_index=${sourceIndex}: ${JSON.stringify(originalPartNumber)}`,
         );
       }
 
@@ -165,11 +188,12 @@ function collectMappings(inputs) {
       fileStats.inputRows += 1;
       inputByProcess[process] += 1;
 
-      const groupKey = JSON.stringify([process, brandIdentity, normalizedPartNumber]);
+      const groupKey = JSON.stringify([process, brandIdentity, exactOriginalPartNumber]);
       if (!groups.has(groupKey)) {
         groups.set(groupKey, {
           process,
           brandIdentity,
+          exactOriginalPartNumber,
           normalizedPartNumber,
           brandVariants: new Set(),
           originalPartNumbers: new Set(),
@@ -181,7 +205,7 @@ function collectMappings(inputs) {
 
       const group = groups.get(groupKey);
       group.brandVariants.add(originalBrand);
-      group.originalPartNumbers.add(originalPartNumber);
+      group.originalPartNumbers.add(exactOriginalPartNumber);
       if (rawRecord[3] !== null && rawRecord[3] !== undefined && String(rawRecord[3]) !== '') {
         group.productNames.add(String(rawRecord[3]));
       }
@@ -202,36 +226,24 @@ function collectMappings(inputs) {
   const mappings = [...groups.values()]
     .sort((left, right) =>
       compareText(
-        JSON.stringify([left.process, left.brandIdentity, left.normalizedPartNumber]),
-        JSON.stringify([right.process, right.brandIdentity, right.normalizedPartNumber]),
+        JSON.stringify([left.process, left.brandIdentity, left.exactOriginalPartNumber]),
+        JSON.stringify([right.process, right.brandIdentity, right.exactOriginalPartNumber]),
       ),
     )
     .map((group) => {
       const originalPartNumbers = [...group.originalPartNumbers].sort(compareText);
       const referenceBrand = [...group.brandVariants].sort(compareText)[0];
-      const normalizationCollision = originalPartNumbers.length > 1;
-      const baseReference = `WCH-${group.process}-${normalizeBrandForReference(referenceBrand)}-${group.normalizedPartNumber}`;
-      const collisionHash = normalizationCollision
-        ? shortHash(
-            JSON.stringify([
-              group.process,
-              group.brandIdentity,
-              group.normalizedPartNumber,
-              originalPartNumbers,
-            ]),
-          )
-        : '';
-      const wchReference = normalizationCollision ? `${baseReference}-${collisionHash}` : baseReference;
+      const wchReference = `WCH ${group.exactOriginalPartNumber}`;
+      const legacyWchReference = `WCH-${group.process}-${legacyBrandSlug(referenceBrand)}-${group.normalizedPartNumber}`;
       const sourceRecords = [...group.sourceRecords].sort(
         (left, right) =>
           compareText(left.source_file, right.source_file) || left.source_index - right.source_index,
       );
       const sourceReferences = originalPartNumbers.map((value) => {
-        const records = sourceRecords.filter((record) => record.original_part_number === value);
-        const bases = uniqueSorted(records.map((record) => {
-          const metadata = Array.isArray(record.raw_record) ? String(record.raw_record[5] ?? '') : '';
-          return metadata.match(/(?:^|;\s*)part_number_basis=([^;]+)/)?.[1] ?? 'source_part_number';
-        }));
+        const records = sourceRecords.filter(
+          (record) => String(record.original_part_number).normalize('NFKC').trim() === value,
+        );
+        const bases = uniqueSorted(records.map((record) => partNumberBasis(record.raw_record)));
         return {
           value,
           part_number_basis: bases.length === 1 ? bases[0] : 'mixed_source_number_basis',
@@ -242,6 +254,8 @@ function collectMappings(inputs) {
 
       const mapping = {
         wch_reference: wchReference,
+        gin: wchReference,
+        legacy_wch_reference: legacyWchReference,
         process: group.process,
         reference_brand: referenceBrand,
         normalized_part_number: group.normalizedPartNumber,
@@ -256,40 +270,57 @@ function collectMappings(inputs) {
         source_record_count: sourceRecords.length,
         mapping_type: 'identification_cross_reference',
         verification_status: 'engineering_verification_required',
-        normalization_collision: normalizationCollision,
-        collision_hash: collisionHash,
+        normalization_collision: false,
+        collision_hash: '',
       };
-
-      if (normalizationCollision) {
-        anomalies.push({
-          type: 'normalization_collision',
-          process: mapping.process,
-          reference_brand: mapping.reference_brand,
-          normalized_part_number: mapping.normalized_part_number,
-          original_part_numbers: mapping.original_part_numbers,
-          wch_reference: mapping.wch_reference,
-          collision_hash: collisionHash,
-          resolution: 'merged_with_deterministic_sha256_suffix',
-        });
-      }
 
       return mapping;
     });
 
-  const references = new Set();
+  const mappingsByWch = new Map();
   for (const mapping of mappings) {
-    if (!mapping.wch_reference.startsWith('WCH-')) {
-      throw new Error(`Invalid WCH prefix: ${mapping.wch_reference}`);
+    if (!mapping.wch_reference.startsWith('WCH ') || mapping.wch_reference !== `WCH ${mapping.original_part_numbers[0]}`) {
+      throw new Error(`Invalid WCH GIN format: ${mapping.wch_reference}`);
     }
-    if (references.has(mapping.wch_reference)) {
-      throw new Error(`Duplicate WCH reference detected; refusing to overwrite: ${mapping.wch_reference}`);
+    if (!mappingsByWch.has(mapping.wch_reference)) mappingsByWch.set(mapping.wch_reference, []);
+    mappingsByWch.get(mapping.wch_reference).push(mapping);
+  }
+
+  const tupleKeys = new Set();
+  for (const mapping of mappings) {
+    const tupleKey = JSON.stringify([
+      mapping.process,
+      normalizeBrandIdentity(mapping.reference_brand),
+      mapping.original_part_numbers[0],
+    ]);
+    if (tupleKeys.has(tupleKey)) {
+      throw new Error(`Duplicate (process, brand, exact original part number) tuple detected: ${tupleKey}`);
     }
-    references.add(mapping.wch_reference);
+    tupleKeys.add(tupleKey);
+  }
+
+  let sharedCrossBrandMappingCount = 0;
+  let sharedCrossBrandWchReferences = 0;
+  for (const [wchReference, shared] of mappingsByWch) {
+    if (shared.length > 1) {
+      const brands = new Set(shared.map((mapping) => normalizeBrandIdentity(mapping.reference_brand)));
+      if (brands.size !== shared.length) {
+        throw new Error(`WCH GIN shared within the same brand: ${wchReference}`);
+      }
+      sharedCrossBrandWchReferences += 1;
+      sharedCrossBrandMappingCount += shared.length;
+    }
+    for (const mapping of shared) mapping.shared_cross_brand_reference = shared.length > 1;
   }
 
   const coveredRows = mappings.reduce((total, mapping) => total + mapping.source_record_count, 0);
   if (coveredRows !== inputRows) {
     throw new Error(`Coverage check failed: ${coveredRows} mapped source rows versus ${inputRows} input rows`);
+  }
+  if (inputRows + ignoredRows + deferredFallbackRows !== sourceRows) {
+    throw new Error(
+      `Row accounting failed: inputRows=${inputRows} + ignoredRows=${ignoredRows} + deferredFallbackRows=${deferredFallbackRows} != sourceRows=${sourceRows}`,
+    );
   }
 
   const outputByProcess = { MIG: 0, TIG: 0 };
@@ -299,26 +330,27 @@ function collectMappings(inputs) {
     sourceRows,
     inputRows,
     ignoredRows,
+    deferredFallbackRows,
     uniqueMappings: mappings.length,
     mergedRows: inputRows - mappings.length,
     MIG: outputByProcess.MIG,
     TIG: outputByProcess.TIG,
     ESAB: mappings.filter((mapping) => normalizeBrandIdentity(mapping.reference_brand) === 'ESAB').length,
+    distinctWchReferences: mappingsByWch.size,
+    sharedCrossBrandWchReferences,
+    sharedCrossBrandMappingCount,
     inputMIG: inputByProcess.MIG,
     inputTIG: inputByProcess.TIG,
     inputESAB: mappings
       .filter((mapping) => normalizeBrandIdentity(mapping.reference_brand) === 'ESAB')
       .reduce((total, mapping) => total + mapping.source_record_count, 0),
     catalogSkuOnlyMappings: mappings.filter((mapping) => mapping.catalog_sku_only).length,
-    normalizationCollisions: anomalies.length,
-    normalizationCollisionRows: anomalies.reduce((total, anomaly) => {
-      const mapping = mappings.find((candidate) => candidate.wch_reference === anomaly.wch_reference);
-      return total + (mapping?.source_record_count ?? 0);
-    }, 0),
+    normalizationCollisions: 0,
+    normalizationCollisionRows: 0,
     sourceFiles,
   };
 
-  return { mappings, anomalies, counts };
+  return { mappings, anomalies, counts, deferredFallbacks };
 }
 
 function inputFingerprint(inputs) {
@@ -359,6 +391,7 @@ function csvCell(value) {
 function makeCsv(mappings) {
   const columns = [
     'wch_reference',
+    'legacy_wch_reference',
     'process',
     'reference_brand',
     'normalized_part_number',
@@ -375,6 +408,7 @@ function makeCsv(mappings) {
     'verification_status',
     'normalization_collision',
     'collision_hash',
+    'shared_cross_brand_reference',
   ];
   const lines = [columns.map(csvCell).join(',')];
   for (const mapping of mappings) {
@@ -385,10 +419,11 @@ function makeCsv(mappings) {
 
 async function main() {
   const inputs = await readInputs();
-  const { mappings, anomalies, counts } = collectMappings(inputs);
+  const { mappings, anomalies, counts, deferredFallbacks } = collectMappings(inputs);
   const fingerprint = inputFingerprint(inputs);
   const output = {
     schemaVersion: SCHEMA_VERSION,
+    ginFormat: 'WCH {original part number}',
     generatedAt: await generatedAtFor(fingerprint),
     inputFingerprint: fingerprint,
     counts,
@@ -396,6 +431,7 @@ async function main() {
     sourceFields: SOURCE_FIELDS,
     anomalies,
     mappings,
+    deferred_fallback_rows: deferredFallbacks,
   };
 
   const json = `${JSON.stringify(output, null, 2)}\n`;

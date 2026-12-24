@@ -150,6 +150,21 @@ for (const [f, h] of html) {
   if (panelPos === -1 || tablePos === -1 || panelPos > tablePos) {
     error("PRODUCT_CARDS_PLACEMENT", "products.html", "product cards panel must appear before the reference table");
   }
+
+  // AI-spider hygiene: no triplicated search strings in row attributes, compact
+  // HTML size, clean canonical schema URLs, and MIG/TIG before Plasma/PPE.
+  const tbodyHtml = (phtml.match(/<tbody id="reference-tbody">([\s\S]*?)<\/tbody>/) || [])[1] || "";
+  if (/data-(?:search|compact)=/.test(tbodyHtml)) error("REFERENCE_ATTR_BLOAT", "products.html", "tr rows must not duplicate visible text in data-search/data-compact");
+  if (Buffer.byteLength(phtml, "utf8") > 1000000) error("REFERENCE_HTML_SIZE", "products.html", `${Buffer.byteLength(phtml, "utf8")} bytes exceeds 1 MB crawler ceiling`);
+  const rowProcs = [...tbodyHtml.matchAll(/data-process="([^"]+)"/g)].map((m) => m[1]);
+  const procRank = { MIG: 0, TIG: 1, Plasma: 2, PPE: 3 };
+  for (let i = 1; i < rowProcs.length; i++) {
+    if ((procRank[rowProcs[i]] ?? 9) < (procRank[rowProcs[i - 1]] ?? 9)) { error("REFERENCE_PROCESS_ORDER", "products.html", `${rowProcs[i - 1]} -> ${rowProcs[i]} at row ${i}`); break; }
+  }
+  const structured = [...phtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const ds = structured.find((s) => s["@type"] === "Dataset");
+  if (!ds || ds.url !== pageUrl("products.html")) error("REFERENCE_DATASET_URL", ds && ds.url);
+  if (pageUrl("products.html") === `${SITE}/products` && referenceData.url !== `${SITE}/products`) error("REFERENCE_JSON_URL", referenceData.url);
 }
 
 // Every standalone product page cross-links to the other three product pages.
@@ -213,6 +228,9 @@ else {
 
 const robots = readFileSync("robots.txt", "utf8");
 if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) error("ROBOTS", "sitemap URL");
+for (const bot of ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
+  if (!robots.includes(`User-agent: ${bot}\nAllow: /`)) error("ROBOTS_BOT", bot, "explicit AI crawler allow block missing");
+}
 
 const ll = readFileSync("llms.txt", "utf8");
 if (ll.length > 4000) warn.push(`llms.txt ${ll.length} chars`);
@@ -240,25 +258,46 @@ try {
   const mappings = wch.mappings;
   if (!Array.isArray(mappings) || !mappings.length) throw new Error("mappings must be a non-empty array");
   const ids = new Set();
+  const tupleIds = new Set();
+  const brandsByWch = new Map();
   const processCounts = { MIG: 0, TIG: 0 };
   for (const [index, row] of mappings.entries()) {
-    if (!/^WCH-(MIG|TIG)-[A-Z0-9]+-.+$/.test(row.wch_reference || "")) error("WCH_ID", String(index), row.wch_reference);
-    if (ids.has(row.wch_reference)) error("WCH_DUPLICATE", String(index), row.wch_reference);
+    if (typeof row.wch_reference !== "string" || !row.wch_reference.startsWith("WCH ") || row.wch_reference.length <= 4 || row.wch_reference.slice(4) !== row.wch_reference.slice(4).trim()) {
+      error("WCH_ID", String(index), row.wch_reference);
+    }
+    if (!Array.isArray(row.original_part_numbers) || row.original_part_numbers.length !== 1 || row.wch_reference !== `WCH ${row.original_part_numbers[0]}` || row.normalization_collision || row.collision_hash !== "") {
+      error("WCH_ORIGINAL_FORMAT", String(index), "GIN must be 'WCH ' + exact single original reference without merging or hash suffixes");
+    }
+    const tupleKey = JSON.stringify([row.process, String(row.reference_brand || "").normalize("NFKC").trim().replace(/\s+/g, " ").toUpperCase(), row.original_part_numbers?.[0] || ""]);
+    if (tupleIds.has(tupleKey)) error("WCH_DUPLICATE", String(index), tupleKey);
+    tupleIds.add(tupleKey);
     ids.add(row.wch_reference);
+    const brandKey = String(row.reference_brand || "").normalize("NFKC").trim().replace(/\s+/g, " ").toUpperCase();
+    if (!brandsByWch.has(row.wch_reference)) brandsByWch.set(row.wch_reference, new Set());
+    brandsByWch.get(row.wch_reference).add(brandKey);
     if (!(row.process in processCounts)) error("WCH_PROCESS", String(index), row.process);
     else processCounts[row.process]++;
     if (!row.reference_brand || !Array.isArray(row.original_part_numbers) || !row.original_part_numbers.length || row.original_part_numbers.some((part) => !String(part).trim())) {
       error("WCH_SOURCE", String(index), "blank brand or original part numbers");
     }
+    if (row.catalog_sku_only === true) error("WCH_FALLBACK_ASSIGNED", String(index), "catalog SKU fallback mapping must not carry a GIN");
     if (!Array.isArray(row.source_records) || !row.source_records.length) error("WCH_EVIDENCE", String(index), row.wch_reference);
     if (!Array.isArray(row.source_references) || !row.source_references.length) error("WCH_BASIS", String(index), row.wch_reference);
     else for (const source of row.source_references) {
       if (!source.value || !/^[a-z0-9_]+$/i.test(source.part_number_basis || "") || !Number.isInteger(source.source_record_count) || source.source_record_count < 1) error("WCH_BASIS", String(index), source.part_number_basis);
+      if ((source.part_number_basis || "").startsWith("fallback_")) error("WCH_FALLBACK_ASSIGNED", String(index), `fallback source ${source.value} must not carry a GIN`);
       if (source.catalog_sku_only !== (source.part_number_basis.startsWith("fallback_") || source.part_number_basis === "mixed_source_number_basis" && source.catalog_sku_only)) error("WCH_FALLBACK_FLAG", String(index), source.value);
     }
   }
-  const esabSource = JSON.parse(readFileSync("../kb/sources/esab_products.json", "utf8"));
-  const esabExpected = new Set(esabSource.map((row) => String(row[0]))).size;
+  for (const [wchRef, brands] of brandsByWch) {
+    const brandCount = mappings.filter((m) => m.wch_reference === wchRef).length;
+    if (brands.size !== brandCount) error("WCH_CROSS_BRAND_ONLY", wchRef, "a GIN may only be shared across distinct brands");
+  }
+  if (!Array.isArray(wch.deferred_fallback_rows) || wch.deferred_fallback_rows.length !== 18 || wch.deferred_fallback_rows.some((r) => r.wch_reference !== null)) {
+    error("WCH_DEFERRED_FALLBACKS", "metadata", "expected exactly 18 unassigned deferred catalog-SKU fallback records");
+  }
+  const esabSource = JSON.parse(readFileSync("../kb/sources/esab_products.json", "utf8").replace(/^\uFEFF/, ""));
+  const esabExpected = new Set(esabSource.filter((row) => !/(?:^|;\s*)part_number_basis=fallback_/.test(String(row[5] ?? ""))).map((row) => String(row[0]).normalize("NFKC").trim())).size;
   const esabActual = mappings.filter((row) => row.reference_brand === "ESAB").length;
   if (esabActual !== esabExpected) error("WCH_ESAB", "coverage", `${esabActual} != ${esabExpected}`);
   if (wch.counts?.uniqueMappings !== mappings.length || wch.counts?.MIG !== processCounts.MIG || wch.counts?.TIG !== processCounts.TIG) {
@@ -270,7 +309,7 @@ try {
   }
   if (/"(?:image|images|photo|photos|visual|visuals|thumbnail|thumbnailUrl)"\s*:/i.test(JSON.stringify(productData))) error("PRODUCT_MEDIA_FIELD", "data/product-pages.json", "media or image field still present");
   for (const [name, doc] of html) {
-    if (!doc.includes('<a href="products.html#wch-search"') && !doc.includes('<a href="products#wch-search"')) error("PART_NUMBER_NAV", name, "Part numbers link missing from navigation");
+    if (!/<a\b[^>]*\bhref="products(?:\.html)?"[^>]*>Product<\/a>/.test(doc)) error("PRODUCT_NAV_LABEL", name, "Product navigation link missing or mislabelled");
   }
   const homeHtml = html.get("index.html") || "";
   if (!/class="btn light" href="products(?:\.html)?#wch-search">Search all part numbers/.test(homeHtml)) error("PART_NUMBER_HOME_CTA", "index.html", "hero search CTA missing");
@@ -297,7 +336,7 @@ try {
     const [reference, brand, process, part, family, specification] = raw.map((value) => String(value ?? "").trim());
     if (!reference || !brand || !part || !family) throw new TypeError(`Incomplete reference source row ${index + 1}`);
     return { reference, brand, process, part, family, specification: specification || null, source: null, gins: [], rawSignature: JSON.stringify(raw) };
-  }).sort((a, b) => a.brand.localeCompare(b.brand, "en", { numeric: true }) || a.reference.localeCompare(b.reference, "en", { numeric: true }));
+  }).sort((a, b) => { const order = ["MIG", "TIG", "Plasma", "PPE"]; return order.indexOf(a.process) - order.indexOf(b.process) || a.brand.localeCompare(b.brand, "en", { numeric: true }) || a.reference.localeCompare(b.reference, "en", { numeric: true }); });
   const publicRowIndices = new Map();
   expectedRows.forEach((row, index) => {
     if (!publicRowIndices.has(row.rawSignature)) publicRowIndices.set(row.rawSignature, []);
@@ -322,10 +361,13 @@ try {
   const expectedBrands = new Set(expectedRows.map((row) => row.brand)).size;
   const expectedProcessCounts = { MIG: 0, TIG: 0, Plasma: 0, PPE: 0 };
   for (const row of expectedRows) if (row.process in expectedProcessCounts) expectedProcessCounts[row.process]++;
-  if (expectedRows.length !== 2214 || expectedMapped !== 2004 || expectedGins !== 2002 || expectedBrands !== 16) {
+  if (expectedRows.length !== 2214 || expectedMapped !== 1986 || expectedGins !== 1914 || expectedBrands !== 16) {
     throw new Error(`Reference source invariants changed: rows=${expectedRows.length}, mapped=${expectedMapped}, GINs=${expectedGins}, brands=${expectedBrands}`);
   }
-  if (referenceData.schemaVersion !== "1.0.0" || referenceData.site !== SITE || referenceData.url !== `${SITE}/products.html`) error("REFERENCE_META", "data/reference-index.json", "schema, site or URL changed");
+  const expectedBlankGins = expectedRows.filter((row) => !row.gins.length).length;
+  if (expectedBlankGins !== 228 || wch.counts?.deferredFallbackRows !== 18) error("REFERENCE_BLANK_GINS", "products.html", `${expectedBlankGins} blank GIN rows or fallback count mismatch`);
+  if (referenceData.schemaVersion !== "1.0.0" || referenceData.site !== SITE || referenceData.url !== pageUrl("products.html")) error("REFERENCE_META", "data/reference-index.json", "schema, site or URL changed");
+  if (referenceData.ginFormat !== "WCH {original part number}") error("REFERENCE_GIN_FORMAT", "data/reference-index.json", referenceData.ginFormat);
   if (referenceData.sourceStatus !== "pending_wewelder_catalog_integration") error("REFERENCE_SOURCE_STATUS", "data/reference-index.json", "Source column must remain reserved and blank");
   const expectedColumns = ["Reference / original source", "Brand", "Part / family", "WEWELDER GINs", "Specification", "Source"];
   if (JSON.stringify(referenceData.columns) !== JSON.stringify(expectedColumns)) error("REFERENCE_COLUMNS", "data/reference-index.json");
@@ -358,10 +400,12 @@ try {
   if (renderedRows.length !== expectedRows.length) error("REFERENCE_HTML_ROWS", "products.html", `${renderedRows.length} != ${expectedRows.length}`);
   let malformedRows = 0;
   for (const row of renderedRows) {
-    if ((row.match(/<td\b/g) || []).length !== 6 || !row.includes('<td class="reference-source" data-source=""></td>')) malformedRows++;
+    if ((row.match(/<td\b/g) || []).length !== 6 || !row.endsWith("<td></td></tr>")) malformedRows++;
   }
   if (malformedRows) error("REFERENCE_HTML_SHAPE", "products.html", `${malformedRows} rows are not blank-source six-cell rows`);
-  if ((tableBody.match(/<code class="reference-gin">/g) || []).length !== expectedMapped) error("REFERENCE_HTML_GINS", "products.html", "rendered GIN count differs from mapped-row count");
+  const renderedGinCells = [...tableBody.matchAll(/<tr data-reference-row\b[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => { const tds = [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((x) => x[1]); return tds[3] || ""; });
+  const nonEmptyGinCells = renderedGinCells.filter((cell) => cell.includes("<code>")).length;
+  if (nonEmptyGinCells !== expectedMapped || renderedGinCells.some((cell) => cell && !/^<code>WCH .+<\/code>$/.test(cell))) error("REFERENCE_HTML_GINS", "products.html", `${nonEmptyGinCells} GIN cells != ${expectedMapped} or invalid format`);
   if (!products.includes('id="reference-empty"') || !products.includes('id="reference-clear"') || !products.includes('id="reference-pager"')) error("REFERENCE_CONTROLS", "products.html", "empty, clear or pager control missing");
   if (!products.includes("No part-number reference rows or product pages match these filters.")) error("REFERENCE_EMPTY_COPY", "products.html");
   for (const product of productData.products) if (!products.includes(`href="${pageHref(`product-${product.slug}.html`)}"`)) error("REFERENCE_PRODUCT_LINK", "products.html", product.slug);

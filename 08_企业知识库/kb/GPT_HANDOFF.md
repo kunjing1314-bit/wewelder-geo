@@ -115,7 +115,9 @@ node tools/build_wch_map.mjs
 - 规则与字段：见 `kb/WCH_MAPPING.md`。
 - 权威产物：`kb/sources/wch_cross_reference.json` 与 `.csv`。
 - 网站镜像：`site/data/wch-cross-reference.json` 与 `.csv`。
-- 编号形如 `WCH-MIG-ESAB-0366315880`、`WCH-TIG-WELDCRAFT-10N23`；实际以生成器为准。
+- 编号（GIN）格式严格为 `WCH {原装编号}`（`WCH` + 一个空格 + 原始件号），例如 `WCH 0366.315.880`、`WCH 10N23`；保留原始编号中的点、连字符和空格，`25I-62` 与 `25I62` 是不同 GIN。
+- 同一过程、同一品牌、同一原始编号对应一条记录；不同品牌若原装编号相同，会共享同一 GIN 字符串（63 个跨品牌共享 GIN，因此 1,986 条映射对应 1,914 个不同 GIN 字符串），共享 GIN 本身不代表已验证互换。旧格式 `WCH-MIG-...` 仅保存在 `legacy_wch_reference` 供检索回溯。
+- 当前 1,986 条映射（MIG 1,130、TIG 856；ESAB 139 条）；18 条 `part_number_basis=fallback_*` 的 ESAB 目录 SKU 回退记录不分配 GIN，完整保留在 `deferred_fallback_rows`，在六列索引表中 GIN 留空。
 - WCH 编号是稳定的识别键，不证明库存、量产状态或尺寸/适配验证；每条保留原品牌、原编号和来源。
 - GPT 可读取 JSON/CSV、报告缺号或修正建议；不要手工给编号或覆盖生成文件。
 

@@ -2,7 +2,19 @@ User-agent: GPTBot
 Allow: /
 Disallow: /404.html
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /404.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /404.html
+
 User-agent: ClaudeBot
+Allow: /
+Disallow: /404.html
+
+User-agent: Claude-User
 Allow: /
 Disallow: /404.html
 

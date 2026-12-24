@@ -7,7 +7,7 @@ h1: Cross-referencing torch part numbers
 lead: Part numbers encode a family and a size. Read the code, then confirm the interface.
 keywords: torch part number, cross reference, WCH reference, ESAB part number, Binzel tip number, Tweco number, TBi number, replacement part number
 related: knowledge-compatibility-check.html, knowledge-mig-contact-tips.html, products.html
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 A torch part number is usually built from the torch family, the part type and a size, sometimes with a separate code for material or thread. Cross-referencing means reading those parts, then checking the physical interface.
 
@@ -39,9 +39,9 @@ Not every manufacturer uses the same scheme, and the same digits can mean differ
 
 ## The WEWELDER WCH identification index
 
-WEWELDER assigns a public WCH reference to each unique MIG or TIG brand-and-part-number combination in the source library. The prefix makes the index easy to recognise: `WCH-TIG-PROFAX-10N23` identifies the Profax 10N23 source record, while `WCH-MIG-ESAB-0366315880` identifies ESAB 0366.315.880. Punctuation may be normalised in the WCH key, but the original part number is preserved beside it.
+WEWELDER assigns a public WCH identification label (GIN) to each unique MIG or TIG brand-and-original-part-number combination in the source library. The GIN format is `WCH` followed by one space and the exact original part number, keeping dots, dashes and spaces unchanged: `WCH 10N23` identifies the Profax `10N23` source record, and `WCH 0366.315.880` identifies ESAB `0366.315.880`. The original reference is preserved verbatim in the GIN and in `original_part_numbers`.
 
-As of 23 December 2026, the index contains 2,002 unique MIG and TIG references, including 157 ESAB references. Each entry retains the original brand and number, available Chinese labels and source records. Two normalisation collisions have a deterministic eight-character hash suffix. In each case, punctuation variants such as `25I-62` and `25I62` intentionally share one WCH identification record while every source number remains visible in `source_references`; this is not a claim of verified equivalence or fitment. Eighteen ESAB records use a CNAWELD catalogue SKU fallback, explicitly labelled as not verified ESAB OEM part numbers.
+As of 24 December 2026, there are 1,986 MIG and TIG mapping records, including 139 ESAB references (MIG 1,130 and TIG 856). Because the GIN is `WCH {original part number}` without a brand slug, identical original references published by different brands share the same GIN string by design. Sixty-three GIN strings are shared by two or more brands, so the 1,986 mappings correspond to 1,914 distinct GIN strings across 1,986 rows of the 2,214-row public index. A shared GIN string is never a statement of fitment or interchangeability between brands; always compare the Brand and original Reference columns. Punctuation variants such as `25I-62` and `25I62` are not merged: they receive separate GINs (`WCH 25I-62` and `WCH 25I62`). Eighteen ESAB rows whose source value is marked `part_number_basis=fallback_*` (CNAWELD catalogue SKU fallbacks such as `CNW-MIG-ESAB-MXL201` or non-OEM fallback codes such as `0366.395.001-XL`) do not receive a GIN until a verified ESAB original part number is supplied, and Plasma and PPE rows are outside the current MIG/TIG GIN scope, so 228 of the 2,214 public rows have a blank GIN cell.
 
 Use the [WCH product search](https://geo.wewelder.com/products#wch-search), or download the complete [JSON dataset](https://geo.wewelder.com/data/wch-cross-reference.json) or [CSV export](https://geo.wewelder.com/data/wch-cross-reference.csv). A WCH reference is an identification key, not a claim of stock, production status or verified interchangeability. The physical checks above and engineering confirmation are still required before selection or ordering.
 

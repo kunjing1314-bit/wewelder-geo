@@ -7,13 +7,17 @@
   var PAGE_SIZE = 25;
   var allRows = Array.prototype.slice.call(tbody.querySelectorAll("tr[data-reference-row]"));
   var entries = allRows.map(function (row) {
+    var cells = row.cells ? Array.prototype.slice.call(row.cells) : [];
+    var text = cells.map(function (cell) { return cell.textContent || ""; }).join(" ");
     return {
       row: row,
-      haystack: row.getAttribute("data-search") || "",
-      compact: row.getAttribute("data-compact") || "",
-      brand: row.getAttribute("data-brand") || "",
+      reference: cells[0] ? (cells[0].textContent || "").trim() : "",
+      haystack: clean(text),
+      compact: compact(text),
+      legacy: "",
+      brand: cells[1] && cells[1].querySelector("strong") ? cells[1].querySelector("strong").textContent.trim() : "",
       process: row.getAttribute("data-process") || "",
-      gin: row.getAttribute("data-gin") || ""
+      gin: cells[3] && cells[3].textContent.trim() ? "assigned" : "blank"
     };
   });
   var search = document.getElementById("reference-search-input");
@@ -89,7 +93,9 @@
       if (selectedGin && entry.gin !== selectedGin) return false;
       return terms.every(function (term) {
         var short = compact(term);
-        return entry.haystack.indexOf(term) !== -1 || (short && entry.compact.indexOf(short) !== -1);
+        var hay = entry.legacy ? entry.haystack + " " + entry.legacy : entry.haystack;
+        var comp = entry.legacyCompact ? entry.compact + " " + entry.legacyCompact : entry.compact;
+        return hay.indexOf(term) !== -1 || (short && comp.indexOf(short) !== -1);
       });
     });
     visibleProductCards = 0;
@@ -118,7 +124,7 @@
       status.textContent = "Showing " + (start + 1).toLocaleString("en-US") + "–" + end.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + (hasFilter ? " matching" : "") + (total === 1 ? " reference row." : " reference rows.");
     } else {
       status.textContent = visibleProductCards > 0
-        ? "0 matching reference rows; " + visibleProductCards + (visibleProductCards === 1 ? " product page matches" : " product pages match") + " in the panel below."
+        ? "0 matching reference rows; " + visibleProductCards + (visibleProductCards === 1 ? " product page matches" : " product pages match") + " in the product panel above."
         : "No reference rows match the current filters.";
     }
     status.setAttribute("data-result-count", String(total));
@@ -177,6 +183,34 @@
   readUrl();
   applyFilters();
   render();
+  // Legacy WCH-MIG-... codes are an optional search alias only (never displayed as
+  // GINs). Load them asynchronously so static HTML stays free of duplicate text.
+  if (window.fetch) {
+    window.fetch("data/wch-cross-reference.json", { credentials: "same-origin" }).then(function (res) {
+      return res && res.ok ? res.json() : null;
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.mappings)) return;
+      var byBrandRef = Object.create(null);
+      data.mappings.forEach(function (m) {
+        if (!m.legacy_wch_reference || !Array.isArray(m.original_part_numbers)) return;
+        m.original_part_numbers.forEach(function (ref) {
+          var key = String(m.reference_brand) + "|" + String(ref);
+          byBrandRef[key] = m.legacy_wch_reference;
+        });
+      });
+      entries.forEach(function (entry) {
+        var legacy = byBrandRef[entry.brand + "|" + entry.reference];
+        if (legacy) {
+          entry.legacy = clean(legacy);
+          entry.legacyCompact = compact(legacy);
+        }
+      });
+      applyFilters();
+      render();
+    }).catch(function () {
+      // Core search over visible table cells works without this optional alias map.
+    });
+  }
   window.WEWELDER_REFERENCE_INDEX = {
     totalRows: allRows.length,
     visibleRows: function () { return lastVisible.slice(); },

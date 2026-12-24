@@ -34,15 +34,16 @@
 .reference-table tbody tr:last-child td{border-bottom:0}
 .reference-table tbody tr:hover td{background:#F8FBFD}
 .reference-table tbody tr[hidden]{display:none}
-.reference-number code{display:inline-block;padding:2px 5px;color:var(--blue-dark);background:#EAF5FB;border:1px solid #D1E6F2;border-radius:4px;font:700 .78rem/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-.reference-brand strong{display:block;color:var(--navy);font-weight:700;font-size:.82rem;letter-spacing:.01em}
-.reference-process{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:999px;background:#EAF3F8;color:#355A70;font-size:.67rem;font-weight:600;line-height:1.55}
-.reference-part strong{display:block;color:var(--navy);font-weight:600}
-.reference-part span{display:block;margin-top:4px;color:var(--muted);font-size:.78rem;line-height:1.45}
-.reference-gin{display:inline-block;max-width:100%;padding:2px 6px;border-radius:4px;border:1px solid #B9DDEB;background:#EDF8FD;color:#075B83;font:700 .74rem/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
-.reference-gins:empty,.reference-source{min-height:1.5em}
-.reference-specification{color:#29495C;font-size:.81rem}
-.reference-source{color:var(--muted)}
+.reference-table td:nth-child(1) code{display:inline-block;padding:2px 5px;color:var(--blue-dark);background:#EAF5FB;border:1px solid #D1E6F2;border-radius:4px;font:700 .78rem/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.reference-table td:nth-child(2) strong{display:block;color:var(--navy);font-weight:700;font-size:.82rem;letter-spacing:.01em}
+.reference-table td:nth-child(2) span{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:999px;background:#EAF3F8;color:#355A70;font-size:.67rem;font-weight:600;line-height:1.55}
+.reference-table td:nth-child(3) strong{display:block;color:var(--navy);font-weight:600}
+.reference-table td:nth-child(3) span{display:block;margin-top:4px;color:var(--muted);font-size:.78rem;line-height:1.45}
+.reference-table td:nth-child(3) span:empty{display:none}
+.reference-table td:nth-child(4) code{display:inline-block;max-width:100%;padding:2px 6px;border-radius:4px;border:1px solid #B9DDEB;background:#EDF8FD;color:#075B83;font:700 .74rem/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.reference-table td:nth-child(4),.reference-table td:nth-child(5),.reference-table td:nth-child(6){min-height:2.6em}
+.reference-table td:nth-child(5){color:#29495C;font-size:.81rem}
+.reference-table td:nth-child(6){color:var(--muted)}
 .reference-pager{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0 0}
 .reference-pager .page-btn{min-height:42px;padding:8px 18px}
 .reference-pager .page-btn:disabled{opacity:.45;cursor:not-allowed}

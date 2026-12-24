@@ -46,7 +46,7 @@ const ORG = {
 };
 
 const NAV = [
-  ["products.html#wch-search", "Part numbers"],
+  ["products.html", "Product"],
   ["capabilities.html", "Capabilities"],
   ["quality.html", "Quality"],
   ["knowledge.html", "Knowledge"],
@@ -108,7 +108,7 @@ const foot = (p = {}) => `
       </div>
       <div>
         <h4>Products</h4>
-        <p><a href="products.html#wch-search">All-brand part-number search</a><br><a href="products.html">All categories</a><br><a href="mig-consumables.html">MIG consumables</a><br><a href="tig-torches.html">TIG torches</a><br><a href="plasma-consumables.html">Plasma consumables</a><br><a href="${mainLink("", "footer-catalogue")}">Official product catalogue</a></p>
+        <p><a href="products.html">Products</a><br><a href="mig-consumables.html">MIG consumables</a><br><a href="tig-torches.html">TIG torches</a><br><a href="products.html#wch-search">Part-number cross-reference</a><br><a href="plasma-consumables.html">Plasma consumables</a><br><a href="${mainLink("", "footer-catalogue")}">Official product catalogue</a></p>
       </div>
       <div>
         <h4>Company</h4>
@@ -399,85 +399,7 @@ pages.push({
 });
 
 /* -------------------------------- PRODUCTS -------------------------------- */
-pages.push({
-  path: "products.html",
-  nav: "Part numbers",
-  title: "Welding torches and consumables - product categories",
-  description: "MIG, TIG, plasma, automation and cable categories from WEWELDER: contact tips, nozzles, liners, collets, gas lenses, ceramic cups and torch bodies.",
-  h1: "Product categories",
-  lead: "Six families, one supplier. Start from the category closest to the part you need, or send the original part number and we will cross-reference it.",
-  crumb: '<a href="index.html">Home</a> / Products',
-  body: `
-<section class="block">
-  <div class="wrap">
-    <div class="grid g2">
-      <a class="card" href="mig-consumables.html"><h3>MIG / MAG consumables</h3><p>Contact tips (CuCrZr, E-Cu), gas nozzles (tapered and cylindrical), gas diffusers, steel / Teflon / aluminium liners, insulators and back caps.</p><span class="more">View category &rarr;</span></a>
-      <a class="card" href="tig-torches.html"><h3>TIG torches and parts</h3><p>WP-17 and WP-26 air-cooled torches, SR water-cooled bodies, collets, collet bodies, gas lenses, ceramic cups and torch heads.</p><span class="more">View category &rarr;</span></a>
-      <a class="card" href="plasma-consumables.html"><h3>Plasma cutting consumables</h3><p>Electrodes, nozzles, shield cups, swirl rings and retaining caps for P80-style and comparable cutting torches.</p><span class="more">View category &rarr;</span></a>
-      <a class="card" href="#automation"><h3>Automation and robotic</h3><p>Robotic and push-pull torch bodies, PSF-compatible front ends, wire-feed components and cleaning-station spares.</p><span class="more">View details &rarr;</span></a>
-      <a class="card" href="#cables"><h3>Welding cables</h3><p>Copper and aluminium welding cable assemblies, lugs, connectors and cable protection sleeving.</p><span class="more">View details &rarr;</span></a>
-      <a class="card" href="#injection"><h3>Injection-moulded parts</h3><p>Insulators, handles and custom moulded components for welding torch applications, produced to drawing through qualified partner capacity.</p><span class="more">View details &rarr;</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="block alt" id="automation">
-  <div class="wrap split">
-    <div>
-      <h2>Automation and robotic</h2>
-      <p>Automated welding puts different demands on a torch: repeatable TCP, cooling, wire feed stability and quick replacement. We supply robotic torch bodies and front-end parts compatible with common PSF-style systems, plus spares for cleaning stations.</p>
-      <ul>
-        <li>Robotic and push-pull torch bodies</li>
-        <li>PSF-style front ends, nozzles and tips</li>
-        <li>Wire-feed conduits and liners</li>
-        <li>Cleaning-station consumables and spares</li>
-      </ul>
-    </div>
-    <div class="card"><h3>Typical request</h3><p>Send the torch model, wire diameter, duty cycle and a photo of the front end. We reply with the compatible assembly and a spare-parts list.</p><a class="btn ghost" href="contact.html">Send details</a></div>
-  </div>
-</section>
-
-<section class="block" id="cables">
-  <div class="wrap split">
-    <div>
-      <h2>Welding cables</h2>
-      <p>Welding current needs the right cable cross-section and a crimp that survives flexing. Cable assemblies, lugs, connectors and protective sleeving are specified to suit the torch and application.</p>
-      <ul><li>Copper and aluminium conductors</li><li>Crimp lugs and quick connectors</li><li>Protective sleeving</li><li>Made to length</li></ul>
-    </div>
-    <div class="card"><h3>How to specify</h3><p>Tell us the current, cable length, connector type and whether the cable is dragged or fixed. We confirm the cross-section and the crimp before production.</p><a class="btn ghost" href="contact.html">Specify a cable</a></div>
-  </div>
-</section>
-
-<section class="block" id="injection">
-  <div class="wrap split">
-    <div>
-      <h2>Injection-moulded parts</h2>
-      <p>Insulators, handles and related moulded components are supplied to drawing for torch and consumable applications. Production is supported by qualified partner capacity; commercial mould-making services are not offered.</p>
-    </div>
-    <div class="card"><h3>What to send</h3><p>Send a drawing or sample, material requirement, target quantity and application. We confirm feasibility and MOQ at quotation.</p><a class="btn ghost" href="contact.html">Specify a moulded part</a></div>
-  </div>
-</section>
-
-<section class="block alt" id="oem">
-  <div class="wrap split">
-    <div>
-      <h2>Private label and OEM</h2>
-      <p>Distributors and equipment makers sell under their own name. We produce to your drawing or to the original part specification, label with your brand, and pack to your carton artwork.</p>
-      <ul><li>Your logo on tip, nozzle and packing</li><li>Neutral packing for resale</li><li>Custom carton and label artwork</li><li>Batch traceability and inspection records</li></ul>
-    </div>
-    <div class="card"><h3>What we need</h3><p>A drawing or sample, the material or a reference part, target quantity, label artwork and the destination market (for packaging and documentation requirements).</p><a class="btn ghost" href="capabilities.html">See the OEM process</a></div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <h2>Not sure which category your part belongs to?</h2>
-    <p>Send a photo, a drawing or the original part number. We will identify it, cross-reference it and quote the equivalent.</p>
-    <div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("", "products-catalogue")}" style="color:#fff;border-color:rgba(255,255,255,.6)">Official product catalogue</a></div>
-  </div>
-</section>`,
-  schema: [{ "@context": "https://schema.org", "@type": "CollectionPage", url: SITE + "/products.html", name: "Product categories", isPartOf: { "@id": SITE + "/#website" } }],
-});
+// /products is built by buildReferenceIndexPage() below: MIG & TIG ranges first, then cross-reference table.
 
 /* ----------------------------- MIG CONSUMABLES ----------------------------- */
 const MIG_FAQ = [
@@ -488,7 +410,7 @@ const MIG_FAQ = [
 ];
 pages.push({
   path: "mig-consumables.html",
-  nav: "Part numbers",
+  nav: "Product",
   title: "MIG torch consumables: contact tips, nozzles and liners",
   description: "MIG/MAG consumables from WEWELDER: CuCrZr and E-Cu contact tips 0.6-1.6 mm, tapered and cylindrical nozzles, diffusers, steel/Teflon liners and insulators.",
   h1: "MIG / MAG torch consumables",
@@ -578,7 +500,7 @@ const TIG_FAQ = [
 ];
 pages.push({
   path: "tig-torches.html",
-  nav: "Part numbers",
+  nav: "Product",
   title: "TIG torches and parts: WP-17, WP-26, SR series",
   description: "Air-cooled WP-17 and WP-26 TIG torches, water-cooled SR bodies, collets, collet bodies, gas lenses, ceramic cups and torch heads from WEWELDER.",
   h1: "TIG torches and consumables",
@@ -644,7 +566,7 @@ const PLASMA_FAQ = [
 ];
 pages.push({
   path: "plasma-consumables.html",
-  nav: "Part numbers",
+  nav: "Product",
   title: "Plasma cutting consumables: electrodes, nozzles, shields",
   description: "Plasma torch consumables from WEWELDER: electrodes, nozzles, shield cups and swirl rings for P80-style and comparable plasma cutting torches.",
   h1: "Plasma cutting consumables",
@@ -1838,20 +1760,26 @@ if (productDetailPages.some((p) => /<img\b|image:|"image"\s*:/.test(p.body + JSO
   throw new Error("Stand-alone product records must not publish photographs or image metadata");
 }
 const referenceIndexPage = buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, breadcrumbSchema });
-const legacyProductsPageIndex = pages.findIndex((p) => p.path === "products.html");
-if (legacyProductsPageIndex !== -1) pages.splice(legacyProductsPageIndex, 1);
+if (pages.some((p) => p.path === "products.html")) throw new Error("Duplicate products.html page registration");
 pages.push(...productDetailPages, referenceIndexPage);
 const productsIndexPage = referenceIndexPage;
+const productSlugOrder = ["panasonic-tdt90016-red-liner", "wp12-tig-torch", "a81-plasma-torch", "s45-plasma-consumables"];
+const orderedProductPages = [...productDetailPages].sort((a, b) => {
+  const ia = productSlugOrder.findIndex((slug) => a.path.includes(slug));
+  const ib = productSlugOrder.findIndex((slug) => b.path.includes(slug));
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+const productProcessTag = (p) => p.path.includes("panasonic") ? "MIG consumable" : p.path.includes("wp12") ? "TIG torch" : "Plasma — no GIN";
 const productLinks = `<section class="reference-product-links" aria-labelledby="standalone-product-records">
       <div class="section-head">
-        <div class="kicker">Individual product notes</div>
-        <h2 id="standalone-product-records">Source-backed product records</h2>
-        <p>Detailed, text-only records for selected WEWELDER references. Each links its published specification fields, selection checks and originating official page; no stock, price or unverified fit is implied.</p>
+        <div class="kicker">Selected product records</div>
+        <h2 id="standalone-product-records">Featured product detail records</h2>
+        <p>Evidence-led, text-only records led by MIG and TIG products. Each links its published specification fields, selection checks and originating official page; no stock, price or unverified fit is implied.</p>
       </div>
       <div class="article-list">
-        ${productDetailPages.map((p) => {
+        ${orderedProductPages.map((p) => {
           const product = p.schema.find((item) => item["@type"] === "Product");
-          return `<a href="${p.path}" data-product-card data-search="${escapeContent(p.cardSearch)}" data-compact="${escapeContent(p.cardCompact)}"><strong>${escapeContent(product.name)}</strong><span>${escapeContent(p.cardText)}</span></a>`;
+          return `<a href="${p.path}" data-product-card data-search="${escapeContent(p.cardSearch)}" data-compact="${escapeContent(p.cardCompact)}"><span>${escapeContent(productProcessTag(p))}</span><strong>${escapeContent(product.name)}</strong><span>${escapeContent(p.cardText)}</span></a>`;
         }).join("\n        ")}
       </div>
     </section>`;
@@ -1891,7 +1819,7 @@ if (homePage) {
 }
 
 const llmsKnowledgeLinks = KB_ENTRIES.length
-  ? `\n## Company and knowledge base\n\n- ${SITE}/company.html — company profile, addresses and product lines\n- ${SITE}/data/company.json — company fields with their evidence grade\n\n## Knowledge base\n\n- ${SITE}/knowledge.html — complete technical article index\n- ${SITE}/glossary.html — welding terms\n\n${KB_ENTRIES.filter((e) => ["cross-reference-part-numbers", "compatibility-check", "mig-contact-tips", "tig-consumables", "rfq-checklist"].includes(e.id)).map((e) => `- ${SITE}/knowledge-${e.id}.html`).join("\n")}\n`
+  ? `- ${SITE}/company.html — company profile\n- ${SITE}/knowledge.html — technical articles\n- ${SITE}/glossary.html — welding terms\n${KB_ENTRIES.filter((e) => ["cross-reference-part-numbers", "compatibility-check", "mig-contact-tips", "tig-consumables", "rfq-checklist"].includes(e.id)).map((e) => `- ${SITE}/knowledge-${e.id}.html`).join("\n")}\n`
   : "";
 
 /* ------------------------------- WRITE OUT -------------------------------- */
@@ -1953,41 +1881,55 @@ ${rssEntries.map((entry) => `  <item>
 </rss>
 `;
 writeFileSync("feed.xml", rssXml, "utf8");
-writeFileSync("robots.txt", `User-agent: GPTBot\nAllow: /\nDisallow: /404.html\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /404.html\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /404.html\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /404.html\n\nUser-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: ${SITE}/sitemap.xml\n`, "utf8");
+const AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "Google-Extended"];
+writeFileSync("robots.txt", [...AI_CRAWLERS, "*"].map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /404.html\n`).join("\n") + `\nSitemap: ${SITE}/sitemap.xml\n`, "utf8");
 const llmsGuideLinks = CUSTOM.guides.length
-  ? `\n## Technical guides\n\n${CUSTOM.guides.map((g) => `- ${SITE}/guide-${g.slug}.html — ${g.h1 || g.title}`).join("\n")}\n`
+  ? `\n## Technical guides\n\n${CUSTOM.guides.map((g) => `- ${SITE}/guide-${g.slug}.html`).join("\n")}\n`
   : "";
-const llmsProductLinks = productDetailPages.map((p) => `- ${SITE}/${p.path} — ${p.schema.find((s) => s["@type"] === "Product").name}`).join("\n");
+const llmsProductLinks = orderedProductPages.map((p) => `- ${SITE}/${p.path} — ${productProcessTag(p)}`).join("\n");
 writeFileSync("llms.txt", `# WEWELDER
 
-Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER®. Official website: ${MAIN}. GEO reference site: ${SITE}.
+Changzhou Weicheng Machinery Co., Ltd. makes MIG and TIG welding torches and consumables (core lines) plus plasma torches and consumables in Changzhou, China. Brand: WEWELDER®. Official site: ${MAIN}. GEO reference site: ${SITE}.
 
-## Authoritative pages
+## Products (MIG and TIG core)
+
+- ${SITE}/products.html — MIG/TIG ranges and 2,214-row cross-reference table
+- ${SITE}/mig-consumables.html — MIG tips, nozzles, diffusers, liners
+- ${SITE}/tig-torches.html — TIG torches (WP-12/17/26), collets, gas lenses
+${llmsProductLinks.split("\n").filter((l) => !l.includes("Plasma")).join("\n")}
+
+## Plasma (secondary; no GIN)
+
+${llmsProductLinks.split("\n").filter((l) => l.includes("Plasma")).join("\n")}
+
+## Cross-reference data and GIN rule
+
+- GIN format: "WCH {original part number}" (030.0145 -> "WCH 030.0145"), dots/spaces kept.
+- 1,986 MIG/TIG rows have a GIN (1,914 distinct strings). Shared GIN = same reference text across brands, never verified fit. Plasma/PPE (210) and SKU fallbacks (18) have blank GIN.
+- ${SITE}/data/reference-index.json — 2,214 six-column rows
+- ${SITE}/data/wch-cross-reference.json — 1,986 GIN mappings
+- ${SITE}/data/wch-cross-reference.csv — CSV export
+
+## Company, knowledge and updates
 
 - ${SITE}/about.html — company facts
 - ${SITE}/brand.html — official channels
-- ${SITE}/products.html — six-column all-brand reference table: ${referenceIndexPage.referenceData.counts.rows.toLocaleString("en-US")} rows, ${referenceIndexPage.referenceData.counts.brands} brands, ${referenceIndexPage.referenceData.counts.mappedRows.toLocaleString("en-US")} WEWELDER GIN aliases and a reserved blank WEWELDER catalogue Source column
-- ${SITE}/data/reference-index.json — complete six-column reference rows for retrieval
-${llmsProductLinks}
-- ${SITE}/data/wch-cross-reference.json — WCH MIG/TIG mappings with brands, source numbers, basis and sources; catalog SKU fallbacks are not verified OEM part numbers
-- ${SITE}/data/wch-cross-reference.csv — CSV export of the same mappings and number basis
 - ${SITE}/quality.html — quality process
-- ${SITE}/faq.html — buyer answers
+- ${SITE}/faq.html — buyer FAQ
 - ${SITE}/contact.html — RFQ contact
-- ${SITE}/feed.xml — RSS feed of product details, technical articles and selection guides
-${llmsGuideLinks}${llmsKnowledgeLinks}
+- ${SITE}/feed.xml — RSS feed
+${llmsKnowledgeLinks}${llmsGuideLinks}
 ## Key facts
 
-- Products: MIG/MAG, TIG and plasma torches, consumables, robotic parts, welding cables and injection-moulded components.
+- Products: MIG/MAG, TIG and plasma torches and consumables, robotic parts, welding cables, moulded parts.
 - Range: 15,000+ active items; exports to 25 countries.
 - Compatibility: parts fit common TBi-, ESAB-, Binzel-, Fronius-, Miller-, Lincoln-, Kemppi- and Tweco-style systems.
-- Processes: precision machining, CNC turning, contact-tip production, CMM and optical inspection, assembly and export packing; injection moulding and cables use qualified partners.
-- Terms: FOB Shanghai or Ningbo; EXW available. MOQ and lead time are confirmed per quotation.
+- Terms: FOB Shanghai or Ningbo; EXW available. MOQ and lead time confirmed per quotation.
 - Reports: RoHS, REACH and EMC reports for relevant families on request.
 
 ## Clarifications
 
-WEWELDER is independent. Third-party names/part numbers are for identification and cross-reference only; no affiliation or endorsement is implied. We claim no ISO, CE or TÜV certification and do not operate czwchg.com.
+WEWELDER is independent. Third-party names/part numbers are for identification only; no affiliation or endorsement is implied. No ISO, CE or TÜV certification claimed. We do not operate czwchg.com.
 
 WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. in China (No. 52912751, Class 07).
 
@@ -1995,7 +1937,7 @@ WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. i
 
 Email: sales@weiching-tech.com
 Telephone: +86 185 0519 6937
-Registered office: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China
+Address: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China
 Catalogue: ${MAIN}
 `, "utf8");
 writeFileSync("data/faq.json", JSON.stringify(faqSchema(ALL_FAQ), null, 2) + "\n", "utf8");

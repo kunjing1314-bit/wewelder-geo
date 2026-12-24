@@ -151,7 +151,7 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
       </div>
       <h3 class="product-subhead">Selection and cross-reference resources</h3>
       <div class="product-link-grid">
-        <a class="product-link-card" href="products.html#wch-search"><span>WEWELDER part-number index</span><strong>Search the six-column reference table</strong><span>Look up an original reference, brand, part or family and its current WEWELDER GIN alias.</span><b aria-hidden="true">&rarr;</b></a>
+        <a class="product-link-card" href="products.html#wch-search"><span>WEWELDER part-number index</span><strong>Search the six-column reference table</strong><span>Look up an original reference, brand, part or family and its current WEWELDER GIN.</span><b aria-hidden="true">&rarr;</b></a>
         ${product.knowledgeLinks.map((link) => `<a class="product-link-card" href="${esc(link.href)}"><span>Selection resource</span><strong>${esc(link.label)}</strong><span>${esc(link.text)}</span><b aria-hidden="true">&rarr;</b></a>`).join("\n        ")}
       </div>
     </div>
@@ -209,7 +209,7 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
 
     return {
       path,
-      nav: "Products",
+      nav: "Product",
       title: product.title,
       description: product.description,
       ogType: "product",
