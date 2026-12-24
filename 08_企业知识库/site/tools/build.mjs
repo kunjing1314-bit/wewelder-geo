@@ -4,6 +4,7 @@ import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from 
 import { fileURLToPath } from "node:url";
 import { buildProductPages } from "./product-pages.mjs";
 import { buildReferenceIndexPage } from "./reference-index.mjs";
+import { runCleanUrls } from "./clean_urls.mjs";
 
 const SITE = "https://geo.wewelder.com"; // GEO static knowledge base on its own subdomain; wewelder.com apex keeps its 301 to the main site.
 const MAIN = "https://www.weiching-tech.com";
@@ -1998,6 +1999,10 @@ Registered office: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang To
 Catalogue: ${MAIN}
 `, "utf8");
 writeFileSync("data/faq.json", JSON.stringify(faqSchema(ALL_FAQ), null, 2) + "\n", "utf8");
+// Always emit clean canonicals, clean sitemap <loc> values and clean internal links
+// from build.mjs itself: some deploy pipelines invoke build.mjs without a separate
+// clean_urls.mjs step. clean_urls.mjs remains idempotent for explicit pipeline runs.
+runCleanUrls(".");
 console.log("built", pages.length, "pages");
 
 // Self-contained, noindex hash-routed preview for doubao-html. Production remains the 14 plain HTML files above.

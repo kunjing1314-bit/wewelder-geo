@@ -109,8 +109,10 @@ for (const [raw, from] of links) {
 }
 
 const sm = readFileSync("sitemap.xml", "utf8");
-const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => localFile(m[1].replace(/^https:\/\/[^/]+\//, ""), "index.html"));
+const rawLocs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const locs = rawLocs.map((u) => localFile(u.replace(/^https:\/\/[^/]+\//, ""), "index.html"));
 for (const l of locs) if (!existsSync(l)) error("SITEMAP", l);
+for (const u of rawLocs) if (u.endsWith(".html")) error("SITEMAP_CLEAN", u, "sitemap must list clean canonical URLs, not .html redirects");
 const expect = files.filter((f) => f !== "404.html").length;
 if (locs.length !== expect) error("SITEMAP", "count", `${locs.length} != ${expect}`);
 

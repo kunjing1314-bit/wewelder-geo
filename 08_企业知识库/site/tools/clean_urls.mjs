@@ -1,9 +1,10 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://geo.wewelder.com';
-const pages = fs.readdirSync('.').filter((f) => f.endsWith('.html') && f !== '404.html');
 
-function cleanUrls(text) {
+export function cleanUrls(text) {
   let s = text;
   s = s.replaceAll(`${SITE}/index.html`, `${SITE}/`);
   s = s.replace(new RegExp(`${SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/([A-Za-z0-9._-]+)\\.html`, 'g'), `${SITE}/$1`);
@@ -18,18 +19,27 @@ function cleanUrls(text) {
   return s;
 }
 
-for (const f of pages) {
-  const before = fs.readFileSync(f, 'utf8');
-  const after = cleanUrls(before);
-  if (before !== after) fs.writeFileSync(f, after, 'utf8');
+export function runCleanUrls(dir = '.') {
+  const pages = fs.readdirSync(dir).filter((f) => f.endsWith('.html') && f !== '404.html');
+  for (const f of pages) {
+    const filePath = path.join(dir, f);
+    const before = fs.readFileSync(filePath, 'utf8');
+    const after = cleanUrls(before);
+    if (before !== after) fs.writeFileSync(filePath, after, 'utf8');
+  }
+
+  // sitemap + llms + feed
+  for (const f of ['sitemap.xml', 'llms.txt', 'feed.xml']) {
+    const filePath = path.join(dir, f);
+    if (!fs.existsSync(filePath)) continue;
+    const before = fs.readFileSync(filePath, 'utf8');
+    const after = cleanUrls(before);
+    if (before !== after) fs.writeFileSync(filePath, after, 'utf8');
+  }
+  return pages.length;
 }
 
-// sitemap + llms
-for (const f of ['sitemap.xml', 'llms.txt', 'feed.xml']) {
-  if (!fs.existsSync(f)) continue;
-  const before = fs.readFileSync(f, 'utf8');
-  const after = cleanUrls(before);
-  if (before !== after) fs.writeFileSync(f, after, 'utf8');
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const count = runCleanUrls('.');
+  console.log('cleaned pages:', count);
 }
-
-console.log('cleaned pages:', pages.length);
