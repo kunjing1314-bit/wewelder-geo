@@ -1851,43 +1851,7 @@ ${renderProductBrandSection("other-brands", "Other brands", "Brands with fewer t
   </div>
 </section>
 <script src="assets/wch-search.js" defer></script>
-<script>
-(() => {
-  const form = document.getElementById("product-filters");
-  const search = document.getElementById("product-search");
-  const process = document.getElementById("product-process");
-  const status = document.getElementById("product-search-status");
-  const noResults = document.getElementById("product-no-results");
-  const cards = Array.from(document.querySelectorAll("[data-brand-card]"));
-  const groups = Array.from(document.querySelectorAll("[data-brand-group]"));
-  if (!form || !search || !process || !status || !noResults) return;
-
-  form.addEventListener("submit", (event) => event.preventDefault());
-  const filterBrands = () => {
-    const query = search.value.trim().toLocaleLowerCase("en-US").normalize("NFKC");
-    const terms = query.split(/\\s+/).filter(Boolean);
-    const selectedProcess = process.value;
-    let visible = 0;
-
-    for (const card of cards) {
-      const searchText = card.getAttribute("data-search") || "";
-      const processes = (card.getAttribute("data-processes") || "").split(" ");
-      const matches = terms.every((term) => searchText.includes(term)) && (!selectedProcess || processes.includes(selectedProcess));
-      card.hidden = !matches;
-      if (matches) visible += 1;
-    }
-    for (const group of groups) {
-      group.hidden = !Array.from(group.querySelectorAll("[data-brand-card]")).some((card) => !card.hidden);
-    }
-    status.textContent = query || selectedProcess ? "Showing " + visible + " of " + cards.length + " brands." : "Showing all " + cards.length + " brands.";
-    noResults.hidden = visible !== 0;
-  };
-
-  search.addEventListener("input", filterBrands);
-  process.addEventListener("change", filterBrands);
-  filterBrands();
-})();
-</script>`,
+<script src="assets/product-filters.js" defer></script>`,
   schema: [
     {
       "@context": "https://schema.org",
@@ -2301,6 +2265,7 @@ pages.push({
       </div>
     </form>
     <p id="catalog-results-status" role="status" aria-live="polite">Showing all ${catalogDocuments.length} documents.</p>
+    <p class="note" id="catalog-no-results" hidden>No catalog documents match these filters. Try a shorter title, brand or document ID, or clear the filters.</p>
     <div class="catalog-pagination" id="catalog-pagination" data-page-size="12"></div>
   </div>
 </section>
@@ -2510,8 +2475,8 @@ Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma 
 - ${SITE}/brand.html — official channels
 - ${SITE}/products.html — product families
 ${llmsProductLinks}
-- ${SITE}/data/wch-cross-reference.json — WCH MIG/TIG identification mappings with reference brands, source/reference numbers, per-number basis and sources; catalog SKU fallbacks are not verified OEM part numbers
-- ${SITE}/data/wch-cross-reference.csv — spreadsheet export of the same WCH mappings, including the per-number number basis
+- ${SITE}/data/wch-cross-reference.json — WCH MIG/TIG identification mappings with brands, source numbers, number basis and sources; catalog SKU fallbacks are not verified OEM part numbers
+- ${SITE}/data/wch-cross-reference.csv — spreadsheet export of the same mappings, including number basis
 - ${SITE}/quality.html — quality process
 - ${SITE}/faq.html — buyer answers
 - ${SITE}/contact.html — RFQ contact
@@ -2573,76 +2538,7 @@ const preview = `<!doctype html>
 </div></header>
 <main id="main" tabindex="-1"></main>
 ${previewFooter}
-<script>
-(function () {
-  var routes = ${previewJson};
-  var main = document.getElementById("main");
-  var nav = document.getElementById("nav");
-  var menu = document.querySelector(".menu-btn");
-  function currentRoute() {
-    var raw = (location.hash || "#/index.html").replace(/^#\\//, "");
-    var parts = raw.split("?section=");
-    return { file: routes[parts[0]] ? parts[0] : "404.html", section: parts[1] || "" };
-  }
-  function localiseLinks(root, current) {
-    root.querySelectorAll("a[href]").forEach(function (a) {
-      var href = a.getAttribute("href");
-      if (/^(https?:|mailto:|tel:)/.test(href)) {
-        if (/^https?:/.test(href)) a.setAttribute("rel", "noopener");
-        return;
-      }
-      if (href.indexOf("#/") === 0) return;
-      var target;
-      if (href.charAt(0) === "#") {
-        target = current + "?section=" + href.slice(1);
-      } else {
-        var bits = href.split("#");
-        target = (bits[0] || current) + (bits[1] ? "?section=" + bits[1] : "");
-      }
-      var file = target.split("?section=")[0];
-      if (routes[file]) a.setAttribute("href", "#/" + target);
-    });
-  }
-  function render() {
-    var route = currentRoute();
-    var data = routes[route.file];
-    main.innerHTML = data.html;
-    document.title = data.title;
-    localiseLinks(document, route.file);
-    nav.classList.remove("open");
-    menu.setAttribute("aria-expanded", "false");
-    document.querySelectorAll(".nav a").forEach(function (a) {
-      if (a.getAttribute("href") === "#/" + route.file) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
-    window.scrollTo(0, 0);
-    if (route.section) requestAnimationFrame(function () {
-      var target = document.getElementById(route.section);
-      if (target) target.scrollIntoView();
-    });
-  }
-  menu.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    menu.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  document.getElementById("skip").addEventListener("click", function (e) {
-    e.preventDefault();
-    main.focus();
-  });
-  document.addEventListener("submit", function (e) {
-    var form = e.target.closest("form.rfq");
-    if (!form) return;
-    e.preventDefault();
-    var d = new FormData(form);
-    var lines = [];
-    d.forEach(function (v, k) { lines.push(k + ": " + v); });
-    var subject = "RFQ from website - " + (d.get("company") || d.get("name") || "unknown");
-    location.href = "mailto:sales@weiching-tech.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\\n"));
-  });
-  window.addEventListener("hashchange", render);
-  render();
-})();
-</script>
+<script src="assets/product-filters.js" defer></script>
 </body>
 </html>`;
 writeFileSync(HERE_DIR + "/../../静态站预览.html", preview, "utf8");

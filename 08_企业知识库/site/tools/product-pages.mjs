@@ -105,7 +105,7 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
         </div>
         <figure class="product-media">
           <div class="product-image-frame">
-            <img src="${esc(product.image)}" alt="${esc(product.imageAlt)}" width="${product.imageWidth}" height="${product.imageHeight}" loading="lazy" decoding="async">
+            <img src="${esc(product.image)}" alt="${esc(product.imageAlt)}" width="${product.imageWidth}" height="${product.imageHeight}" fetchpriority="high" decoding="async">
           </div>
           <figcaption>${esc(product.imageCaption)}</figcaption>
         </figure>

@@ -11,8 +11,8 @@ Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma 
 - https://geo.wewelder.com/product-wp12-tig-torch — WP-12 Water-Cooled TIG Torch
 - https://geo.wewelder.com/product-a81-plasma-torch — A81 Plasma Cutting Torch
 - https://geo.wewelder.com/product-s45-plasma-consumables — S45 Plasma Consumables
-- https://geo.wewelder.com/data/wch-cross-reference.json — WCH MIG/TIG identification mappings with reference brands, source/reference numbers, per-number basis and sources; catalog SKU fallbacks are not verified OEM part numbers
-- https://geo.wewelder.com/data/wch-cross-reference.csv — spreadsheet export of the same WCH mappings, including the per-number number basis
+- https://geo.wewelder.com/data/wch-cross-reference.json — WCH MIG/TIG identification mappings with brands, source numbers, number basis and sources; catalog SKU fallbacks are not verified OEM part numbers
+- https://geo.wewelder.com/data/wch-cross-reference.csv — spreadsheet export of the same mappings, including number basis
 - https://geo.wewelder.com/quality — quality process
 - https://geo.wewelder.com/faq — buyer answers
 - https://geo.wewelder.com/contact — RFQ contact

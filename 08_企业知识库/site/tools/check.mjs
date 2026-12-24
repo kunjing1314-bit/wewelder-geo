@@ -187,8 +187,13 @@ try {
     error("WCH_COUNTS", "metadata", JSON.stringify({ declared: wch.counts, actual: { uniqueMappings: mappings.length, ...processCounts } }));
   }
   const products = html.get("products.html") || "";
-  if (!products.includes("query.split(/\\s+/)")) error("PRODUCT_SEARCH", "whitespace regex");
+  const productFilters = readFileSync("assets/product-filters.js", "utf8");
+  if (!products.includes('src="assets/product-filters.js"') || !productFilters.includes("query.split(/\\s+/)")) error("PRODUCT_SEARCH", "external filter script or whitespace regex missing");
   if (!products.includes('href="data/wch-cross-reference.csv"') || !products.includes('src="assets/wch-search.js"')) error("WCH_PAGE", "downloads or script missing");
+  for (const [name, doc] of html) {
+    const executableMarkup = doc.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "");
+    if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(executableMarkup)) error("CSP_INLINE_SCRIPT", name, "inline executable script is blocked by script-src 'self'");
+  }
   const wchSearch = readFileSync("assets/wch-search.js", "utf8");
   if (!wchSearch.includes("text(raw[6]).trim()") || wchSearch.includes('raw[5] ? "#document-"')) error("WCH_SOURCE_LINK", "document_id must come from raw_record[6]");
   if (!wchSearch.includes('sourceValues.join(" ")') || !wchSearch.includes("text(raw[9]).trim()")) error("WCH_CHINESE_SEARCH", "raw source labels must be searchable and visible");
