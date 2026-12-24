@@ -57,7 +57,7 @@ WCH {原装编号}
 2. 这些行以完整原始行保存在顶级 `deferred_fallback_rows`（含 `source_file`、`source_index`、`original_part_number`、`part_number_basis`、`wch_reference: null`、`gin: null` 与 `reason`）；
 3. 在 `site/data/reference-index.json` 与六列静态 HTML 表中，这些行正常出现，但 WEWELDER GINs 单元格留空（`gins: []`）；取得已核实的 ESAB 原厂件号并更新源数据后重跑生成器即可自然获得 `WCH {原厂编号}`。
 
-当前数据下行数对账：`sourceRows`（2,218）= `inputRows`（1,990）+ `ignoredRows`（210，Plasma/PPE）+ `deferredFallbackRows`（18）。脚本对账不相等会直接报错停止。
+当前数据下行数对账：`sourceRows`（2,356）= `inputRows`（2,077）+ `ignoredRows`（261，Plasma/PPE）+ `deferredFallbackRows`（18）。脚本对账不相等会直接报错停止。公开六列索引会去除跨文件重复的原始行，因此 `sourceRows` 为 2,356，而公开索引为 2,352 行。
 
 相同输入和生成器版本下，排序、编号、来源顺序与输出内容均确定；`generatedAt` 也会依据 `inputFingerprint` 保留，因此重复运行可得到相同文件。输入或生成器变化时更新时间，但 GIN 始终按上述确定性规则计算。
 
@@ -73,16 +73,16 @@ WCH {原装编号}
 - `disclaimer`：机器可读的英文免责声明。
 - `sourceFields`：`source_records[].raw_record` 的 10 列字段顺序。
 - `anomalies`：异常明细（v1.2.0 起恒为空数组 `[]`，不再产生规范化碰撞合并）。
-- `mappings`：映射数组，主构建和 GPT 应读取此数组（当前 1,986 条）。
+- `mappings`：映射数组，主构建和 GPT 应读取此数组（当前 2,073 条）。
 - `deferred_fallback_rows`：暂不分配 GIN 的目录 SKU 回退原始记录（当前 18 条，`wch_reference`/`gin` 均为 `null`）。
 
 `counts` 包含：
 
-- `inputRows`：实际分配 GIN 的 MIG/TIG 输入行数（1,990）；`sourceRows` 为源文件总行数（2,218），`ignoredRows` 为非 MIG/TIG 行数（210），`deferredFallbackRows` 为暂缓分配 GIN 的回退行数（18）。
-- `uniqueMappings`：`mappings.length`（1,986）；`mergedRows` 为同一分组内相同原始行的合并减少行数（4）。
-- `MIG`、`TIG`、`ESAB`：对应过程或品牌的 **mapping 数**（1,130、856、139），不是输入行数。
-- `inputMIG`、`inputTIG`、`inputESAB`：对应已纳入输入行数（1,134、856、143）。
-- `distinctWchReferences`：不同 GIN 字符串总数（1,914）；`sharedCrossBrandWchReferences`：被两个及以上不同品牌共享的 GIN 字符串数（63）；`sharedCrossBrandMappingCount`：参与跨品牌共享的 mapping 数（135）。
+- `inputRows`：实际分配 GIN 的 MIG/TIG 输入行数（2,077）；`sourceRows` 为源文件总行数（2,356），`ignoredRows` 为非 MIG/TIG 行数（261），`deferredFallbackRows` 为暂缓分配 GIN 的回退行数（18）。
+- `uniqueMappings`：`mappings.length`（2,073）；`mergedRows` 为同一分组内相同原始行的合并减少行数（4）。
+- `MIG`、`TIG`、`ESAB`：对应过程或品牌的 **mapping 数**（1,201、872、139），不是输入行数。
+- `inputMIG`、`inputTIG`、`inputESAB`：对应已纳入输入行数（1,207、872、143）。
+- `distinctWchReferences`：不同 GIN 字符串总数（2,001）；`sharedCrossBrandWchReferences`：被两个及以上不同品牌共享的 GIN 字符串数（63）；`sharedCrossBrandMappingCount`：参与跨品牌共享的 mapping 数（135）。
 - `catalogSkuOnlyMappings`：当前恒为 0（回退 SKU 不进入 `mappings`）；`normalizationCollisions` 与 `normalizationCollisionRows` 当前恒为 0。
 - `sourceFiles`：逐文件的存在状态、源行数、纳入行数（`inputRows`）、忽略行数（`ignoredRows`）与回退暂缓行数（`deferredFallbackRows`）。
 

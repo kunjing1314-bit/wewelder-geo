@@ -12,6 +12,7 @@ kb/
 │  ├─ brand_products.json    原品牌件号（10 列数组，Products / WCH 映射读取）
 │  ├─ esab_products.json     ESAB 157 条来源记录（含 CNAWELD 镜像与 4 条 W050）
 │  ├─ esab_audit.md          ESAB 去重、回退编号与证据边界审计
+│  ├─ miller_b04_audit.md    Miller / Weldcraft B04 本轮净新增 138 行、修正 5 条旧记录及排除 2 条 N/A 的来源、范围与对账
 │  └─ brand_documents.json   品牌文档登记（W001…W073）
 ├─ faq.json            每个条目的问答（按条目 id 分组）
 ├─ glossary.json       术语表（生成 /glossary）
@@ -25,8 +26,8 @@ kb/
 ## 品牌件号与 WCH 对照
 
 - `brand_products.json` 与 `esab_products.json` 使用相同的 10 列二维数组：件号、品牌、工艺、英文品名、适用系列、规格、文档 ID、页码、来源类型、中文品名。
-- `site/data/wch-cross-reference.json` 和 `.csv` 是由 `site/tools/build_wch_map.mjs` 确定性生成的派生数据，不手工编号。当前共 1,986 条：MIG 1,130、TIG 856；ESAB 为 139 条（另有 18 条 catalog SKU 回退记录不分配 GIN）。
-- 编号（GIN）格式严格为 `WCH {原装编号}`（前缀 `WCH` + 一个空格 + 原始件号），保留原始编号中的空格、点和连字符，例如 `WCH 10N23`、`WCH 030.0145`、`WCH 0366.315.880`。同一过程、同一品牌、同一原始编号为一条记录；`25I-62` 与 `25I62` 是不同 GIN。不同品牌若原装编号完全相同，会按规则共享同一个 GIN 字符串（共 63 个跨品牌共享 GIN，因此不同 GIN 字符串共 1,914 个）；共享 GIN 本身不代表已验证互换或适配。源文件位置和原始行保存在 `source_records` 供审计，旧格式 `legacy_wch_reference` 仅供检索回溯。
+- `site/data/wch-cross-reference.json` 和 `.csv` 是由 `site/tools/build_wch_map.mjs` 确定性生成的派生数据，不手工编号。当前共 2,073 条：MIG 1,201、TIG 872；ESAB 为 139 条（另有 18 条 catalog SKU 回退记录不分配 GIN）。公开六列索引共 2,352 行，其中 2,073 行有 GIN，279 行留空（261 行 Plasma/PPE + 18 行回退记录）。
+- 编号（GIN）格式严格为 `WCH {原装编号}`（前缀 `WCH` + 一个空格 + 原始件号），保留原始编号中的空格、点和连字符，例如 `WCH 10N23`、`WCH 030.0145`、`WCH 0366.315.880`。同一过程、同一品牌、同一原始编号为一条记录；`25I-62` 与 `25I62` 是不同 GIN。不同品牌若原装编号完全相同，会按规则共享同一个 GIN 字符串（共 63 个跨品牌共享 GIN，因此不同 GIN 字符串共 2,001 个）；共享 GIN 本身不代表已验证互换或适配。源文件位置和原始行保存在 `source_records` 供审计，旧格式 `legacy_wch_reference` 仅供检索回溯。
 - WCH 是公开识别索引，不是内部 ERP 料号，也不表示已验证适配、现货或量产 SKU。CNAWELD 镜像不是 ESAB 官方适配清单；没有核实 ESAB 原厂件号的 18 条目录记录标为 `fallback_*` 并暂不分配 GIN（`deferred_fallback_rows`），在六列索引表中 GIN 留空。
 - 修改源数据后，在 `site/` 依次运行 `node tools/build_wch_map.mjs`、`node tools/build.mjs`、`node tools/check.mjs`。完整规则见 `WCH_MAPPING.md`。
 

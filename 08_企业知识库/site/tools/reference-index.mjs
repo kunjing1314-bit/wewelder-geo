@@ -24,10 +24,10 @@ export function buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, 
   // Keep each identical raw row once; all four processes and all brands remain.
   const baseSignatures = new Set(baseRows.map((row) => JSON.stringify(row)));
   const rawRows = [...baseRows, ...esabRows.filter((row) => !baseSignatures.has(JSON.stringify(row)))];
-  if (rawRows.length !== 2214) throw new Error(`Reference index expected 2214 rows, got ${rawRows.length}`);
+  if (rawRows.length !== 2352) throw new Error(`Reference index expected 2352 rows, got ${rawRows.length}`);
 
   const wch = readJson("data/wch-cross-reference.json");
-  if (wch.schemaVersion !== "1.2.0" || wch.ginFormat !== "WCH {original part number}" || !Array.isArray(wch.mappings) || wch.mappings.length !== 1986) {
+  if (wch.schemaVersion !== "1.2.0" || wch.ginFormat !== "WCH {original part number}" || !Array.isArray(wch.mappings) || wch.mappings.length !== 2073) {
     throw new Error("WCH mapping changed; review the public reference index join before publishing");
   }
   const ginBySourceRecord = new Map();
@@ -68,7 +68,7 @@ export function buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, 
   const mappedCount = rows.filter((row) => row.gin).length;
   const processCounts = Object.fromEntries(PROCESS_ORDER.map((process) => [process, rows.filter((row) => row.process === process).length]));
   const brands = [...new Set(rows.map((row) => row.brand))].sort((a, b) => a.localeCompare(b, "en"));
-  if (rows.length !== 2214 || mappedCount !== 1986 || brands.length !== 16 || seenGinRefs.size !== 1914 || fallbackBlankRows !== 18) {
+  if (rows.length !== 2352 || mappedCount !== 2073 || brands.length !== 16 || seenGinRefs.size !== 2001 || fallbackBlankRows !== 18) {
     throw new Error(`Reference index invariants changed: rows=${rows.length}, mappedRows=${mappedCount}, brands=${brands.length}, mappedGins=${seenGinRefs.size}`);
   }
   const otherBlankCount = rows.length - mappedCount - fallbackBlankRows;
@@ -86,7 +86,7 @@ export function buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, 
     return `<option value="${esc(brand)}">${esc(brand)} (${count})</option>`;
   }).join("");
   const processOptions = PROCESS_ORDER.map((process) => `<option value="${esc(process)}">${esc(PROCESS_LABELS[process])} (${processCounts[process]})</option>`).join("");
-  const description = "Explore WEWELDER MIG and TIG torches, contact tips, nozzles, liners and consumables, plus a 2,214-row cross-reference index with WCH GIN numbers.";
+  const description = "Explore WEWELDER MIG and TIG torches, contact tips, nozzles, liners and consumables, plus a 2,352-row cross-reference index with WCH GIN numbers.";
   const migTigRows = (processCounts.MIG || 0) + (processCounts.TIG || 0);
 
   const body = `
@@ -226,7 +226,7 @@ ${bodyRows}
     title: "Products: MIG & TIG Torches and Consumables | WEWELDER",
     description,
     h1: "MIG and TIG Products and Part Number Cross-Reference",
-    lead: "MIG/MAG consumables and TIG torches are our core product lines. Explore the MIG and TIG ranges below, then cross-reference any original part number in the 2,214-row index with WCH GIN numbers.",
+    lead: "MIG/MAG consumables and TIG torches are our core product lines. Explore the MIG and TIG ranges below, then cross-reference any original part number in the 2,352-row index with WCH GIN numbers.",
     crumb: '<a href="index.html">Home</a> / Products',
     body,
     extraCss: "assets/reference-index.css",

@@ -125,7 +125,7 @@ for (const [f, h] of html) {
   }
 }
 
-// The reference index must render its full 2,214-row, 6-column table in static HTML
+// The reference index must render its full 2,352-row, 6-column table in static HTML
 // (no-JS completeness), not only inside client-side JavaScript.
 {
   const phtml = html.get("products.html") || "";
@@ -361,11 +361,11 @@ try {
   const expectedBrands = new Set(expectedRows.map((row) => row.brand)).size;
   const expectedProcessCounts = { MIG: 0, TIG: 0, Plasma: 0, PPE: 0 };
   for (const row of expectedRows) if (row.process in expectedProcessCounts) expectedProcessCounts[row.process]++;
-  if (expectedRows.length !== 2214 || expectedMapped !== 1986 || expectedGins !== 1914 || expectedBrands !== 16) {
+  if (expectedRows.length !== 2352 || expectedMapped !== 2073 || expectedGins !== 2001 || expectedBrands !== 16) {
     throw new Error(`Reference source invariants changed: rows=${expectedRows.length}, mapped=${expectedMapped}, GINs=${expectedGins}, brands=${expectedBrands}`);
   }
   const expectedBlankGins = expectedRows.filter((row) => !row.gins.length).length;
-  if (expectedBlankGins !== 228 || wch.counts?.deferredFallbackRows !== 18) error("REFERENCE_BLANK_GINS", "products.html", `${expectedBlankGins} blank GIN rows or fallback count mismatch`);
+  if (expectedBlankGins !== 279 || wch.counts?.deferredFallbackRows !== 18) error("REFERENCE_BLANK_GINS", "products.html", `${expectedBlankGins} blank GIN rows or fallback count mismatch`);
   if (referenceData.schemaVersion !== "1.0.0" || referenceData.site !== SITE || referenceData.url !== pageUrl("products.html")) error("REFERENCE_META", "data/reference-index.json", "schema, site or URL changed");
   if (referenceData.ginFormat !== "WCH {original part number}") error("REFERENCE_GIN_FORMAT", "data/reference-index.json", referenceData.ginFormat);
   if (referenceData.sourceStatus !== "pending_wewelder_catalog_integration") error("REFERENCE_SOURCE_STATUS", "data/reference-index.json", "Source column must remain reserved and blank");

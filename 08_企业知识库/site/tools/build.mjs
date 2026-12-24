@@ -1893,7 +1893,7 @@ Changzhou Weicheng Machinery Co., Ltd. makes MIG and TIG welding torches and con
 
 ## Products (MIG and TIG core)
 
-- ${SITE}/products.html — MIG/TIG ranges and 2,214-row cross-reference table
+- ${SITE}/products.html — MIG/TIG ranges and 2,352-row cross-reference table
 - ${SITE}/mig-consumables.html — MIG tips, nozzles, diffusers, liners
 - ${SITE}/tig-torches.html — TIG torches (WP-12/17/26), collets, gas lenses
 ${llmsProductLinks.split("\n").filter((l) => !l.includes("Plasma")).join("\n")}
@@ -1905,9 +1905,9 @@ ${llmsProductLinks.split("\n").filter((l) => l.includes("Plasma")).join("\n")}
 ## Cross-reference data and GIN rule
 
 - GIN format: "WCH {original part number}" (030.0145 -> "WCH 030.0145"), dots/spaces kept.
-- 1,986 MIG/TIG rows have a GIN (1,914 distinct strings). Shared GIN = same reference text across brands, never verified fit. Plasma/PPE (210) and SKU fallbacks (18) have blank GIN.
-- ${SITE}/data/reference-index.json — 2,214 six-column rows
-- ${SITE}/data/wch-cross-reference.json — 1,986 GIN mappings
+- 2,073 MIG/TIG mappings have a GIN (2,001 distinct strings). Shared GIN = same reference text across brands, never verified fit. Plasma/PPE (261) and SKU fallbacks (18) have blank GIN.
+- ${SITE}/data/reference-index.json — 2,352 six-column rows
+- ${SITE}/data/wch-cross-reference.json — 2,073 GIN mappings
 - ${SITE}/data/wch-cross-reference.csv — CSV export
 
 ## Company, knowledge and updates
