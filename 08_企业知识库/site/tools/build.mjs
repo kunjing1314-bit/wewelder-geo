@@ -3,6 +3,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { buildProductPages } from "./product-pages.mjs";
+import { buildReferenceIndexPage } from "./reference-index.mjs";
 
 const SITE = "https://geo.wewelder.com"; // GEO static knowledge base on its own subdomain; wewelder.com apex keeps its 301 to the main site.
 const MAIN = "https://www.weiching-tech.com";
@@ -44,7 +45,6 @@ const ORG = {
 
 const NAV = [
   ["products.html#wch-search", "Part numbers"],
-  ["catalog.html", "Catalog"],
   ["capabilities.html", "Capabilities"],
   ["quality.html", "Quality"],
   ["knowledge.html", "Knowledge"],
@@ -94,7 +94,7 @@ ${(p.schema || []).map((s) => `<script type="application/ld+json">${JSON.stringi
 </header>
 <main id="main">`;
 
-const foot = () => `
+const foot = (p = {}) => `
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -123,11 +123,12 @@ const foot = () => `
     </div>
   </div>
 </footer>
+${p.extraScript ? `<script src="${p.extraScript}" defer></script>` : ""}
 <script src="assets/app.js" defer></script>
 </body>
 </html>`;
 
-const page = (p) => head(p) + (p.h1 ? pageHead(p) : "") + (p.body || "") + foot();
+const page = (p) => head(p) + (p.h1 ? pageHead(p) : "") + (p.body || "") + foot(p);
 
 const pageHead = (p) => `<section class="page-head"><div class="wrap">${p.crumb ? `<div class="breadcrumb">${p.crumb}</div>` : ""}<h1>${p.h1}</h1>${p.lead ? `<p>${p.lead}</p>` : ""}</div></section>`;
 
@@ -135,9 +136,9 @@ const CATS = [
   ["mig-consumables.html", "MIG / MAG consumables", "Contact tips, gas nozzles, diffusers, liners, insulators and back caps for Binzel-, Tweco-, TBi- and ESAB-style torches."],
   ["tig-torches.html", "TIG torches and parts", "WP-17 and WP-26 air-cooled torches, SR water-cooled bodies, collets, gas lenses and ceramic cups."],
   ["plasma-consumables.html", "Plasma cutting consumables", "Electrodes, nozzles, shield cups and swirl rings for P80-style and comparable plasma torches."],
-  ["products.html#automation", "Automation and robotic", "Push-pull and robotic torch bodies, PSF-compatible front ends and cleaning-station spares."],
-  ["products.html#cables", "Welding cables", "Copper and aluminium welding cable assemblies, lugs and connectors through our cable partner."],
-  ["products.html#injection", "Injection-moulded parts", "Insulators, handles and other custom moulded components supplied to drawing for welding torch applications."],
+  ["capabilities.html#automation-integrators", "Automation and robotic", "Push-pull and robotic torch bodies, PSF-compatible front ends and cleaning-station spares."],
+  ["knowledge-welding-cables.html", "Welding cables", "Copper and aluminium welding cable assemblies, lugs and connectors through our cable partner."],
+  ["capabilities.html#custom-manufacturing", "Injection-moulded parts", "Insulators, handles and other custom moulded components supplied to drawing for welding torch applications."],
 ];
 
 const faqSchema = (list) => ({
@@ -191,7 +192,6 @@ pages.push({
   </div>
 </section>
 
-<!-- FEATURED_PRODUCTS -->
 
 <section class="block alt">
   <div class="wrap">
@@ -1581,307 +1581,6 @@ pages.push({
 const HERE_DIR = fileURLToPath(new URL(".", import.meta.url));
 const KB_PATH = fileURLToPath(new URL("../../kb/", import.meta.url));
 
-/* -------------------------------- PRODUCTS -------------------------------- */
-// Insert after KB_PATH is declared. This block supersedes any earlier products.html page.
-const PRODUCT_BASE_ROWS = JSON.parse(
-  readFileSync(KB_PATH + "sources/brand_products.json", "utf8").replace(/^\uFEFF/, ""),
-);
-const PRODUCT_ESAB_PATH = KB_PATH + "sources/esab_products.json";
-const PRODUCT_ESAB_ROWS = existsSync(PRODUCT_ESAB_PATH)
-  ? JSON.parse(readFileSync(PRODUCT_ESAB_PATH, "utf8").replace(/^\uFEFF/, ""))
-  : [];
-if (!Array.isArray(PRODUCT_BASE_ROWS) || !Array.isArray(PRODUCT_ESAB_ROWS)) {
-  throw new TypeError("Product source files must contain two-dimensional arrays");
-}
-// The dedicated ESAB file also carries the four original W050 rows for a standalone audit.
-// Do not count those identical source records twice on the public Products page.
-const PRODUCT_BASE_SIGNATURES = new Set(PRODUCT_BASE_ROWS.map((row) => JSON.stringify(row)));
-const PRODUCT_ROWS = [
-  ...PRODUCT_BASE_ROWS,
-  ...PRODUCT_ESAB_ROWS.filter((row) => !PRODUCT_BASE_SIGNATURES.has(JSON.stringify(row))),
-];
-
-const WCH_DATA_PATH = "data/wch-cross-reference.json";
-const WCH_DATA = existsSync(WCH_DATA_PATH)
-  ? JSON.parse(readFileSync(WCH_DATA_PATH, "utf8").replace(/^\uFEFF/, ""))
-  : { mappings: [], counts: {} };
-const WCH_MAPPINGS = Array.isArray(WCH_DATA.mappings) ? WCH_DATA.mappings : [];
-const WCH_BRANDS = [...new Set(WCH_MAPPINGS.map((item) => String(item.reference_brand || "")).filter(Boolean))]
-  .sort((a, b) => a.localeCompare(b, "en"));
-
-const PRODUCT_PROCESS_ORDER = ["MIG", "TIG", "Plasma"];
-const PRODUCT_BRAND_MAP = new Map();
-const PRODUCT_PROCESS_COUNTS = new Map();
-
-for (const row of PRODUCT_ROWS) {
-  if (!Array.isArray(row)) continue;
-  const [partNumber = "", brand = "", process = "", , , , , , , chineseLabel = ""] = row.map((value) => String(value ?? "").trim());
-  if (!partNumber || !brand) continue;
-  if (!PRODUCT_BRAND_MAP.has(brand)) PRODUCT_BRAND_MAP.set(brand, []);
-  PRODUCT_BRAND_MAP.get(brand).push({ partNumber, process, chineseLabel });
-  PRODUCT_PROCESS_COUNTS.set(process, (PRODUCT_PROCESS_COUNTS.get(process) || 0) + 1);
-}
-
-const PRODUCT_BRANDS = [...PRODUCT_BRAND_MAP.entries()]
-  .map(([brand, items]) => {
-    const uniqueParts = new Map();
-    for (const item of items) {
-      const previous = uniqueParts.get(item.partNumber);
-      if (!previous || (!previous.chineseLabel && item.chineseLabel)) uniqueParts.set(item.partNumber, item);
-    }
-    const parts = [...uniqueParts.values()].sort((a, b) => a.partNumber.localeCompare(b.partNumber, "en", { numeric: true }));
-    const processes = [...new Set(items.map((item) => item.process).filter(Boolean))].sort((a, b) => {
-      const aIndex = PRODUCT_PROCESS_ORDER.indexOf(a);
-      const bIndex = PRODUCT_PROCESS_ORDER.indexOf(b);
-      return (aIndex < 0 ? PRODUCT_PROCESS_ORDER.length : aIndex) - (bIndex < 0 ? PRODUCT_PROCESS_ORDER.length : bIndex) || a.localeCompare(b);
-    });
-    return {
-      brand,
-      count: items.length,
-      processes,
-      sampleParts: parts.slice(0, 6),
-      chineseLabelCount: items.filter((item) => item.chineseLabel).length,
-      searchText: [brand, ...parts.flatMap((item) => [item.partNumber, item.chineseLabel])]
-        .join(" ")
-        .toLocaleLowerCase("en-US")
-        .normalize("NFKC"),
-    };
-  })
-  .sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand));
-
-const PRODUCT_MAJOR_BRANDS = PRODUCT_BRANDS.filter((group) => group.count >= 50);
-const PRODUCT_OTHER_BRANDS = PRODUCT_BRANDS.filter((group) => group.count < 50);
-const PRODUCT_EXTRA_PROCESSES = [...PRODUCT_PROCESS_COUNTS.keys()].filter((process) => process && !PRODUCT_PROCESS_ORDER.includes(process)).sort();
-const PRODUCT_FILTER_PROCESSES = [...PRODUCT_PROCESS_ORDER, ...PRODUCT_EXTRA_PROCESSES];
-const productNumber = (value) => Number(value).toLocaleString("en-US");
-
-const renderProductBrandCard = (group) => `      <article class="card" id="brand-${escapeContent(group.brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))}" data-brand-card data-processes="${escapeContent(group.processes.join(" "))}" data-search="${escapeContent(group.searchText)}">
-        <h3>${escapeContent(group.brand)}</h3>
-        <p><strong>${productNumber(group.count)}</strong> cross-reference ${group.count === 1 ? "entry" : "entries"}</p>
-        <div aria-label="Processes covered">${group.processes.map((process) => `<span class="tag">${escapeContent(process)}</span>`).join("")}</div>
-        <h4>Sample source/reference numbers</h4>
-        <ul>
-          ${group.sampleParts.map((item) => `<li><code>${escapeContent(item.partNumber)}</code>${item.chineseLabel ? ` <span lang="zh-CN">${escapeContent(item.chineseLabel)}</span>` : ""}</li>`).join("\n          ")}
-        </ul>
-        <p class="form-note">Chinese labels available for ${productNumber(group.chineseLabelCount)} of ${productNumber(group.count)} entries. Samples are for identification, not a compatibility claim.</p>
-      </article>`;
-
-const renderProductBrandSection = (id, title, description, groups, alt = false) => groups.length ? `
-<section class="block${alt ? " alt" : ""}" id="${id}" data-brand-group>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>${escapeContent(title)}</h2>
-      <p>${escapeContent(description)}</p>
-    </div>
-    <div class="grid g3">
-      ${groups.map(renderProductBrandCard).join("\n")}
-    </div>
-  </div>
-</section>` : "";
-
-// Avoid duplicate products.html entries when this block is pasted after the original page.
-const PRODUCT_LEGACY_PAGE_INDEX = pages.findIndex((item) => item.path === "products.html");
-if (PRODUCT_LEGACY_PAGE_INDEX !== -1) pages.splice(PRODUCT_LEGACY_PAGE_INDEX, 1);
-
-pages.push({
-  path: "products.html",
-  nav: "Part numbers",
-  title: "All-Brand Welding Part-Number Search | WEWELDER",
-  description: `Search ${productNumber(WCH_MAPPINGS.length)} MIG and TIG cross-references across ${WCH_BRANDS.length} brands by original part number or WCH reference, then browse ${productNumber(PRODUCT_ROWS.length)} parts by process, brand and source.`,
-  h1: "All-brand part-number search and welding reference index",
-  lead: `Search original brand part numbers in the WCH cross-reference index, then browse ${productNumber(PRODUCT_ROWS.length)} MIG, TIG and plasma part references from ${PRODUCT_BRANDS.length} brands. No account or email is needed to search.`,
-  crumb: '<a href="index.html">Home</a> / Part numbers',
-  body: `
-<section class="block alt">
-  <div class="wrap">
-    <div class="grid g4">
-      <div class="stat"><b>${productNumber(PRODUCT_ROWS.length)}</b><span>parts in the cross-reference index</span></div>
-      <div class="stat"><b>${productNumber(WCH_MAPPINGS.length)}</b><span>WCH references for MIG and TIG</span></div>
-      <div class="stat"><b>${productNumber(PRODUCT_BRANDS.length)}</b><span>brands represented</span></div>
-      <div class="stat"><b>${PRODUCT_PROCESS_ORDER.length}</b><span>welding processes: MIG, TIG and plasma</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="wch-search">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">All-brand part-number index</p>
-      <h2>Search original brand part numbers and WCH references</h2>
-      <p>Search ${productNumber(WCH_MAPPINGS.length)} deterministic MIG and TIG cross-references across ${productNumber(WCH_BRANDS.length)} reference brands by source/reference number, WCH reference, brand or product name. Number basis is shown for every result; catalogue SKU fallbacks are not verified OEM part numbers. Looking for another brand? Start typing its name or part number below.</p>
-    </div>
-    <div class="warn"><strong>Identification, not automatic fit approval.</strong> A WCH reference is a stable WEWELDER index number for sourcing and discussion. It does not claim stock, a released production SKU or verified form-fit-function compatibility. Engineering verification is required before ordering.</div>
-    <form class="rfq catalog-toolbar" id="wch-filters" role="search" style="max-width:none" novalidate>
-      <div class="row">
-        <div>
-          <label for="wch-search-input">WCH or original part number</label>
-          <input id="wch-search-input" type="search" placeholder="For example: 10N23, 0366.315.880 or WCH-TIG" autocomplete="off" spellcheck="false">
-        </div>
-        <div>
-          <label for="wch-process-filter">Process</label>
-          <select id="wch-process-filter"><option value="">MIG and TIG</option><option value="MIG">MIG</option><option value="TIG">TIG</option></select>
-        </div>
-      </div>
-      <div>
-        <label for="wch-brand-filter">Reference brand</label>
-        <select id="wch-brand-filter"><option value="">All reference brands</option>${WCH_BRANDS.map((brand) => `<option value="${escapeContent(brand)}">${escapeContent(brand)}</option>`).join("")}</select>
-      </div>
-    </form>
-    <p class="data-downloads">Machine-readable data: <a href="data/wch-cross-reference.csv">Download CSV</a> · <a href="data/wch-cross-reference.json">JSON for GPT and developers</a></p>
-    <p id="wch-results-status" role="status" aria-live="polite">Enter a part number or choose a filter to search the WCH index.</p>
-    <div class="table-wrap" id="wch-results-wrap">
-      <table>
-        <thead><tr><th>WCH reference</th><th>Reference brand</th><th>Source / reference number</th><th>Process</th><th>Product and verification</th></tr></thead>
-        <tbody id="wch-results-body"><tr><td colspan="5">The full index stays in the linked JSON and CSV files. Search results appear here without sending your query to a third party.</td></tr></tbody>
-      </table>
-    </div>
-    <div class="catalog-pagination" id="wch-pagination">
-      <button class="btn ghost" id="wch-prev" type="button" disabled>Previous</button>
-      <span id="wch-page-status" aria-live="polite">Page 1</span>
-      <button class="btn ghost" id="wch-next" type="button" disabled>Next</button>
-    </div>
-    <noscript><p class="note">JavaScript is disabled. Use the CSV or JSON download above to search all WCH references.</p></noscript>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="section-head"><h2>Product categories</h2><p>Start with the WEWELDER product family, or use the brand index below to find an original part reference.</p></div>
-    <div class="grid g3">
-      ${CATS.map(([href, title, text]) => `<a class="card" href="${href}"><h3>${escapeContent(title)}</h3><p>${escapeContent(text)}</p><span class="more">View category &rarr;</span></a>`).join("\n      ")}
-    </div>
-  </div>
-</section>
-
-<!-- FEATURED_PRODUCTS -->
-
-<section class="block alt" id="process-index">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Browse by welding process</h2>
-      <p>Counts show source entries for each welding process. A part number can appear under more than one brand.</p>
-    </div>
-    <div class="grid g3">
-      ${PRODUCT_PROCESS_ORDER.map((process) => {
-        const count = PRODUCT_PROCESS_COUNTS.get(process) || 0;
-        const brandCount = PRODUCT_BRANDS.filter((group) => group.processes.includes(process)).length;
-        return `<article class="card"><h3>${escapeContent(process)}</h3><p><strong>${productNumber(count)}</strong> part references from <strong>${productNumber(brandCount)}</strong> brands</p><a class="more" href="#brand-search">Search ${escapeContent(process)} parts &rarr;</a></article>`;
-      }).join("\n      ")}
-    </div>
-    ${PRODUCT_EXTRA_PROCESSES.length ? `<p class="note" style="margin-top:24px">The ${productNumber(PRODUCT_ROWS.length)}-entry source also includes ${PRODUCT_EXTRA_PROCESSES.map((process) => `${productNumber(PRODUCT_PROCESS_COUNTS.get(process))} ${escapeContent(process)} accessory references`).join(" and ")}. These remain searchable in the brand index but are not counted as welding processes.</p>` : ""}
-  </div>
-</section>
-
-<section class="block" id="brand-search">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Browse brands in the source library</h2>
-      <p>Filter brand cards by any indexed part number. For a row-level WCH match and downloadable result, use the WCH search above.</p>
-    </div>
-    <div class="note" style="margin-bottom:24px"><strong>Cross-reference identification only.</strong> Third-party brand names, part numbers and trademarks belong to their respective owners and are used only to identify the requested reference. WEWELDER&reg; is not affiliated with, endorsed by, or sponsored by these companies. Confirm dimensions and compatibility before ordering.</div>
-    <form class="rfq" id="product-filters" role="search" style="max-width:none" novalidate>
-      <div class="row">
-        <div>
-          <label for="product-search">Brand name or part number</label>
-          <input id="product-search" type="search" placeholder="For example: Trafimet, 10N23 or 导电嘴" autocomplete="off" spellcheck="false">
-        </div>
-        <div>
-          <label for="product-process">Process</label>
-          <select id="product-process">
-            <option value="">All processes</option>
-            ${PRODUCT_FILTER_PROCESSES.map((process) => `<option value="${escapeContent(process)}">${escapeContent(process)}</option>`).join("\n            ")}
-          </select>
-        </div>
-      </div>
-    </form>
-    <p id="product-search-status" role="status" aria-live="polite" style="margin-top:16px">Showing all ${PRODUCT_BRANDS.length} brands.</p>
-    <p class="note" id="product-no-results" hidden>No brands or part numbers match these filters. Try a shorter part number or clear the process filter.</p>
-  </div>
-</section>
-
-${renderProductBrandSection("major-brands", "Major brands", "Brands with 50 or more indexed product entries, ordered by entry count.", PRODUCT_MAJOR_BRANDS, true)}
-${renderProductBrandSection("other-brands", "Other brands", "Brands with fewer than 50 indexed product entries, ordered by entry count.", PRODUCT_OTHER_BRANDS)}
-
-<section class="block alt" id="automation">
-  <div class="wrap split">
-    <div>
-      <h2>Automation and robotic</h2>
-      <p>Automated welding puts different demands on a torch: repeatable TCP, cooling, wire feed stability and quick replacement. We supply robotic torch bodies and front-end parts compatible with common PSF-style systems, plus spares for cleaning stations.</p>
-      <ul><li>Robotic and push-pull torch bodies</li><li>PSF-style front ends, nozzles and tips</li><li>Wire-feed conduits and liners</li><li>Cleaning-station consumables and spares</li></ul>
-    </div>
-    <div class="card"><h3>Typical request</h3><p>Send the torch model, wire diameter, duty cycle and a photo of the front end. We reply with the compatible assembly and a spare-parts list.</p><a class="btn ghost" href="contact.html">Send details</a></div>
-  </div>
-</section>
-
-<section class="block" id="cables">
-  <div class="wrap split">
-    <div>
-      <h2>Welding cables</h2>
-      <p>Welding current needs the right cable cross-section and a crimp that survives flexing. Cable assemblies, lugs, connectors and protective sleeving are specified to suit the torch and application.</p>
-      <ul><li>Copper and aluminium conductors</li><li>Crimp lugs and quick connectors</li><li>Protective sleeving</li><li>Made to length</li></ul>
-    </div>
-    <div class="card"><h3>How to specify</h3><p>Tell us the current, cable length, connector type and whether the cable is dragged or fixed. We confirm the cross-section and the crimp before production.</p><a class="btn ghost" href="contact.html">Specify a cable</a></div>
-  </div>
-</section>
-
-<section class="block" id="injection">
-  <div class="wrap split">
-    <div>
-      <h2>Injection-moulded parts</h2>
-      <p>Insulators, handles and related moulded components are supplied to drawing for torch and consumable applications. Production is supported by qualified partner capacity; commercial mould-making services are not offered.</p>
-    </div>
-    <div class="card"><h3>What to send</h3><p>Send a drawing or sample, the material requirement, target quantity and application. We confirm feasibility and MOQ at quotation.</p><a class="btn ghost" href="contact.html">Specify a moulded part</a></div>
-  </div>
-</section>
-
-<section class="block alt" id="oem">
-  <div class="wrap split">
-    <div>
-      <h2>Private label and OEM</h2>
-      <p>Distributors and equipment makers sell under their own name. We produce to your drawing or to the original part specification, label with your brand, and pack to your carton artwork.</p>
-      <ul><li>Your logo on tip, nozzle and packing</li><li>Neutral packing for resale</li><li>Custom carton and label artwork</li><li>Batch traceability and inspection records</li></ul>
-    </div>
-    <div class="card"><h3>What we need</h3><p>A drawing or sample, the material or a reference part, target quantity, label artwork and the destination market (for packaging and documentation requirements).</p><a class="btn ghost" href="capabilities.html">See the OEM process</a></div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="wrap">
-    <h2>Found a reference or still not sure?</h2>
-    <p>Send a photo, a drawing or the original part number. We will identify it, cross-reference it and quote the equivalent.</p>
-    <div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("", "products-catalogue")}" style="color:#fff;border-color:rgba(255,255,255,.6)">Official product catalogue</a></div>
-  </div>
-</section>
-<script src="assets/wch-search.js" defer></script>
-<script src="assets/product-filters.js" defer></script>`,
-  schema: [
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": SITE + "/products.html#collection",
-      url: SITE + "/products.html",
-      name: "All-brand part-number search and welding reference index",
-      description: `A searchable index of ${productNumber(PRODUCT_ROWS.length)} source references across ${PRODUCT_BRANDS.length} brands, including ${productNumber(WCH_MAPPINGS.length)} WCH MIG and TIG identification mappings.`,
-      inLanguage: "en",
-      isPartOf: { "@id": SITE + "/#website" },
-      about: { "@id": ORG_ID },
-      mainEntity: {
-        "@type": "ItemList",
-        name: "Brands represented in the cross-reference index",
-        numberOfItems: PRODUCT_BRANDS.length,
-        itemListOrder: "https://schema.org/ItemListUnordered",
-        itemListElement: PRODUCT_BRANDS.map((group, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: group.brand,
-        })),
-      },
-    },
-    breadcrumbSchema([["Home", ""], ["Products", "products.html"]]),
-  ],
-});
-
-
 const TYPE_LABELS = {
   entity: "Company",
   process: "Company practice",
@@ -1915,7 +1614,6 @@ const KB_RELATED_LABELS = {
   "about.html": "About us",
   "brand.html": "Brand and trademarks",
   "capabilities.html": "Capabilities",
-  "catalog.html": "Product catalogue",
   "company.html": "Company profile",
   "contact.html": "Contact",
   "faq.html": "Buyer FAQ",
@@ -1924,7 +1622,7 @@ const KB_RELATED_LABELS = {
   "knowledge.html": "Knowledge base",
   "mig-consumables.html": "MIG consumables",
   "plasma-consumables.html": "Plasma consumables",
-  "products.html": "Product categories",
+  "products.html": "Part-number reference index",
   "quality.html": "Quality",
   "tig-torches.html": "TIG torches",
   "guide-mig-contact-tip.html": "MIG contact tip guide",
@@ -2132,242 +1830,32 @@ if (COMPANY) {
   }, null, 2) + "\n", "utf8");
 }
 
-/* -------------------------------- CATALOG ---------------------------------- */
-// Drop-in catalog.html section for build.mjs. Place after KB_PATH is initialized.
-// Uses the script's existing readFileSync, escapeContent, SITE, ORG_ID, pages,
-// and breadcrumbSchema; no third-party dependencies are required.
-const catalogSourceDocuments = JSON.parse(
-  readFileSync(KB_PATH + "sources/brand_documents.json", "utf8").replace(/^\uFEFF/, "")
-);
-if (!Array.isArray(catalogSourceDocuments)) {
-  throw new TypeError("sources/brand_documents.json must contain an array of documents");
-}
-
-const catalogDocuments = catalogSourceDocuments.map((doc) => ({
-  id: String(doc.id || ""),
-  brand: String(doc.brand || "Unspecified"),
-  title: String(doc.title || doc.id || "Untitled document"),
-  url: String(doc.url || ""),
-  pages: Math.max(0, Number(doc.pages) || 0),
-  file: String(doc.file || ""),
-  status: String(doc.status || "Unknown"),
-  sha256: String(doc.sha256 || ""),
-}));
-
-const catalogStatusMeta = {
-  PDF: { label: "Available", background: "#E6F4EA", color: "#137333" },
-  Web: { label: "Web archive", background: "#E8F0FE", color: "#174EA6" },
-  Link: { label: "External link", background: "#F1F3F4", color: "#3C4043" },
-  Pending: { label: "Pending", background: "#FFF3E0", color: "#B06000" },
-};
-const catalogStatusOrder = ["PDF", "Web", "Link", "Pending"];
-const catalogFormatNumber = (value) => Number(value).toLocaleString("en-US");
-const catalogBrandId = (value) => "brand-" + encodeURIComponent(
-  String(value).normalize("NFKC").toLocaleLowerCase("en-US").replace(/\s+/g, " ").trim()
-);
-const catalogStatusBadge = (status) => {
-  const meta = catalogStatusMeta[status] || {
-    label: status || "Unknown",
-    background: "#F1F3F4",
-    color: "#3C4043",
-  };
-  return `<span class="tag" style="background:${meta.background};color:${meta.color};white-space:nowrap">${escapeContent(meta.label)}</span>`;
-};
-
-const catalogFullDocuments = catalogDocuments.filter((doc) => doc.status === "PDF" && doc.pages >= 20);
-const catalogReferenceDocuments = catalogDocuments.filter((doc) => !(doc.status === "PDF" && doc.pages >= 20));
-const catalogBrandCount = new Set(catalogDocuments.map((doc) => doc.brand)).size;
-const catalogPdfPageCount = catalogDocuments.reduce(
-  (total, doc) => total + (doc.status === "PDF" ? doc.pages : 0),
-  0
-);
-const catalogStatusCounts = Object.fromEntries(
-  catalogStatusOrder.map((status) => [status, catalogDocuments.filter((doc) => doc.status === status).length])
-);
-
-const catalogGroupByBrand = (documents) => {
-  const groups = new Map();
-  for (const doc of documents) {
-    if (!groups.has(doc.brand)) groups.set(doc.brand, []);
-    groups.get(doc.brand).push(doc);
-  }
-  return [...groups.entries()]
-    .sort(([brandA], [brandB]) => brandA.localeCompare(brandB, "en"))
-    .map(([brand, docs]) => ({
-      brand,
-      docs: docs.slice().sort((a, b) =>
-        a.title.localeCompare(b.title, "en") || a.id.localeCompare(b.id, "en")
-      ),
-    }));
-};
-
-const catalogRenderBrandSection = (id, heading, description, documents, alt = false) => {
-  const groups = catalogGroupByBrand(documents);
-  return `<section class="block${alt ? " alt" : ""}" id="${id}">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>${escapeContent(heading)}</h2>
-      <p>${escapeContent(description)} ${catalogFormatNumber(documents.length)} documents in ${catalogFormatNumber(groups.length)} brand groups.</p>
-    </div>
-      ${groups.length ? `<div class="grid g3">
-      ${groups.map(({ brand, docs }) => `<article class="card" id="${escapeContent(id + "-" + catalogBrandId(brand))}" data-catalog-card data-brand="${escapeContent(brand)}" data-status="${escapeContent([...new Set(docs.map((doc) => doc.status))].join(" "))}" data-search="${escapeContent([brand, ...docs.flatMap((doc) => [doc.id, doc.title, doc.url])].join(" ").toLocaleLowerCase("en-US"))}">
-        <h3>${escapeContent(brand)}</h3>
-        <p>${catalogFormatNumber(docs.length)} ${docs.length === 1 ? "document" : "documents"} in this group</p>
-        <div class="table-wrap" style="margin:12px 0 0">
-          <table>
-            <thead><tr><th>Document</th><th>Pages</th><th>Status</th></tr></thead>
-            <tbody>
-              ${docs.map((doc) => `<tr${doc.id ? ` id="document-${escapeContent(doc.id)}"` : ""} data-doc-row data-status="${escapeContent(doc.status)}" data-search="${escapeContent([brand, doc.id, doc.title, doc.url].join(" ").toLocaleLowerCase("en-US"))}">
-                <td><strong>${escapeContent(doc.title)}</strong>${doc.id ? `<br><small style="color:var(--muted)">${escapeContent(doc.id)}</small>` : ""}${doc.url ? `<br><a class="doc-source" href="${escapeContent(doc.url)}" target="_blank" rel="noopener">Original source <span aria-hidden="true">&nearr;</span></a>` : ""}</td>
-                <td>${doc.pages > 0 ? catalogFormatNumber(doc.pages) : "&mdash;"}</td>
-                <td>${catalogStatusBadge(doc.status)}</td>
-              </tr>`).join("\n              ")}
-            </tbody>
-          </table>
-        </div>
-      </article>`).join("\n      ")}
-    </div>` : `<div class="note">No documents are currently listed in this group.</div>`}
-  </div>
-</section>`;
-};
-
-pages.push({
-  path: "catalog.html",
-  nav: "Catalog",
-  title: "Brand document catalog - welding catalogs and references",
-  description: `Explore ${catalogDocuments.length} welding catalogs from ${catalogBrandCount} brands, ${catalogFormatNumber(catalogPdfPageCount)} PDF pages and source links with clear availability for part-number research and sourcing review.`,
-  h1: "Brand document catalog",
-  lead: "Manufacturer catalogs, web archives and reference links used for welding torch and consumable cross-reference, with the availability of every document clearly marked.",
-  crumb: '<a href="index.html">Home</a> / Catalog',
-  body: `
-<section class="block">
-  <div class="wrap">
-    <div class="grid g3">
-      <div class="stat"><b>${catalogFormatNumber(catalogDocuments.length)}</b><span>documents tracked</span></div>
-      <div class="stat"><b>${catalogFormatNumber(catalogPdfPageCount)}</b><span>PDF pages in the reference library</span></div>
-      <div class="stat"><b>${catalogFormatNumber(catalogBrandCount)}</b><span>brands covered</span></div>
-    </div>
-    <div class="note" style="margin-top:24px">
-      <strong>Document availability</strong>
-      <div style="margin-top:10px">
-        ${catalogStatusOrder.map((status) => `<span style="display:inline-block;margin:0 16px 8px 0;white-space:nowrap">${catalogStatusBadge(status)} <b>${catalogFormatNumber(catalogStatusCounts[status])}</b></span>`).join("\n        ")}
-      </div>
-      <p style="margin:6px 0 0">Available PDFs and web archives are held for reference. External-link records point to material not held locally; pending documents have not yet been obtained.</p>
-    </div>
-  </div>
-</section>
-
-<section class="block alt" id="document-search">
-  <div class="wrap">
-    <div class="section-head"><h2>Search the source library</h2><p>Filter by document title, brand, catalogue ID or availability. Each result retains its original source identity.</p></div>
-    <form class="rfq catalog-toolbar" id="catalog-filters" role="search" style="max-width:none" novalidate>
-      <div class="row">
-        <div><label for="catalog-search-input">Brand, title or document ID</label><input id="catalog-search-input" type="search" placeholder="For example: ESAB, W050 or Tweco" autocomplete="off"></div>
-        <div><label for="catalog-source-filter">Availability</label><select id="catalog-source-filter"><option value="">All document types</option>${catalogStatusOrder.map((status) => `<option value="${status}">${escapeContent(catalogStatusMeta[status].label)}</option>`).join("")}</select></div>
-      </div>
-    </form>
-    <p id="catalog-results-status" role="status" aria-live="polite">Showing all ${catalogDocuments.length} documents.</p>
-    <p class="note" id="catalog-no-results" hidden>No catalog documents match these filters. Try a shorter title, brand or document ID, or clear the filters.</p>
-    <div class="catalog-pagination" id="catalog-pagination" data-page-size="12"></div>
-  </div>
-</section>
-
-${catalogRenderBrandSection(
-  "full-catalogs",
-  "Full catalogs",
-  "Available PDF documents with 20 or more pages.",
-  catalogFullDocuments
-)}
-
-${catalogRenderBrandSection(
-  "reference-documents",
-  "Reference documents",
-  "Short PDFs, web archives, external links and pending records.",
-  catalogReferenceDocuments,
-  true
-)}
-
-<section class="block">
-  <div class="wrap prose">
-    <div class="note"><strong>Third-party names and source documents.</strong> All third-party brand names, product names, part numbers and trademarks are the property of their respective owners and are used here for identification and cross-reference purposes only. WEWELDER&reg; is not affiliated with, endorsed by, or sponsored by those owners. Source documents remain the property and copyright of their publishers. “Available” means that a reference copy is held in the WEWELDER internal library; it does not imply publication rights, authorization or distribution rights. Consult the respective publisher for the current official document.</div>
-    <p style="margin-top:28px"><a class="btn" href="contact.html">Ask about a part reference</a> <a class="btn ghost" href="knowledge-compatibility-check.html">How to check compatibility</a></p>
-  </div>
-</section>`,
-  schema: [
-    {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "@id": SITE + "/catalog.html#collection",
-      url: SITE + "/catalog.html",
-      name: "WEWELDER brand document catalog",
-      description: "A collection of welding manufacturer catalogs and reference documents with local availability status.",
-      isPartOf: { "@id": SITE + "/#website" },
-      about: { "@id": ORG_ID },
-      mainEntity: {
-        "@type": "ItemList",
-        name: "Brand documents",
-        numberOfItems: catalogDocuments.length,
-        itemListOrder: "https://schema.org/ItemListOrderAscending",
-        itemListElement: catalogDocuments.map((doc, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          item: {
-            "@type": "DigitalDocument",
-            name: doc.title,
-            identifier: doc.id,
-            ...(doc.url ? { url: doc.url } : {}),
-            about: { "@type": "Brand", name: doc.brand },
-            ...(doc.status === "PDF" ? { encodingFormat: "application/pdf" } : {}),
-            additionalProperty: [
-              {
-                "@type": "PropertyValue",
-                name: "Availability",
-                value: (catalogStatusMeta[doc.status] || { label: doc.status }).label,
-              },
-              ...(doc.pages > 0 ? [{ "@type": "PropertyValue", name: "Pages", value: doc.pages }] : []),
-            ],
-          },
-        })),
-      },
-      hasPart: [
-        { "@type": "ItemList", name: "Full catalogs", numberOfItems: catalogFullDocuments.length },
-        { "@type": "ItemList", name: "Reference documents", numberOfItems: catalogReferenceDocuments.length },
-      ],
-    },
-    breadcrumbSchema([["Home", ""], ["Catalog", "catalog.html"]]),
-  ],
-});
-
-// Evidence-led standalone product details. Their cards become part of the
-// Products collection, while sitemap/llms.txt consume the same page objects.
+// Text-only product notes and the six-column all-brand reference table.
 const productDetailPages = buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent, breadcrumbSchema, faqSchema });
-pages.push(...productDetailPages);
-const productsIndexPage = pages.find((p) => p.path === "products.html");
-if (!productsIndexPage) throw new Error("products.html must exist before product detail integration");
-const featuredProductCards = productDetailPages.map((p) => `<a class="card product-detail-card" href="${p.path}">
-  <img src="${p.cardImage}" alt="${escapeContent(p.cardImageAlt)}" loading="lazy" decoding="async">
-  <span class="tag">${escapeContent(p.cardLabel)}</span>
-  <h3>${escapeContent(p.schema.find((s) => s["@type"] === "Product").name)}</h3>
-  <p>${escapeContent(p.cardText)}</p>
-  <span class="more">View product details &rarr;</span>
-</a>`).join("\n");
-productsIndexPage.body = productsIndexPage.body.replace("<!-- FEATURED_PRODUCTS -->", `<section class="block" id="featured-products">
-  <div class="wrap">
-    <div class="section-head"><h2>Source-backed product details</h2><p>Individual product records link published specifications, selection checks and the originating official page. No stock, price or unverified fit is implied.</p></div>
-    <div class="grid g2">${featuredProductCards}</div>
-  </div>
-</section>`);
-productsIndexPage.schema[0].mainEntity = {
-  "@type": "ItemList",
-  numberOfItems: productDetailPages.length,
-  itemListElement: productDetailPages.map((p, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    url: `${SITE}/${p.path}`,
-    name: p.schema.find((s) => s["@type"] === "Product").name,
-  })),
-};
-
+if (productDetailPages.some((p) => /<img\b|image:|"image"\s*:/.test(p.body + JSON.stringify(p.schema)))) {
+  throw new Error("Stand-alone product records must not publish photographs or image metadata");
+}
+const referenceIndexPage = buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, breadcrumbSchema });
+const legacyProductsPageIndex = pages.findIndex((p) => p.path === "products.html");
+if (legacyProductsPageIndex !== -1) pages.splice(legacyProductsPageIndex, 1);
+pages.push(...productDetailPages, referenceIndexPage);
+const productsIndexPage = referenceIndexPage;
+const productLinkItems = productDetailPages.map((p) => {
+  const product = p.schema.find((item) => item["@type"] === "Product");
+  return `<a href="${p.path}"><strong>${escapeContent(product.name)}</strong><span>${escapeContent(p.cardText)}</span></a>`;
+}).join("\n      ");
+const productLinks = `<section class="reference-product-links" aria-labelledby="standalone-product-records">
+      <div class="section-head">
+        <div class="kicker">Individual product notes</div>
+        <h2 id="standalone-product-records">Four source-backed product records</h2>
+        <p>Detailed, text-only records for selected WEWELDER references. Each links its published specification fields, selection checks and originating official page; no stock, price or unverified fit is implied.</p>
+      </div>
+      <div class="article-list">
+        ${productLinkItems}
+      </div>
+    </section>`;
+if (!productsIndexPage.body.includes("<!-- PRODUCT_DETAIL_LINKS -->")) throw new Error("Reference page is missing the product link slot");
+productsIndexPage.body = productsIndexPage.body.replace("<!-- PRODUCT_DETAIL_LINKS -->", productLinks);
 
 const KB_FAQ_DATA = existsSync(KB_PATH + "faq.json") ? JSON.parse(readFileSync(KB_PATH + "faq.json", "utf8")) : { groups: [] };
 const KB_FAQ_GROUPS = (KB_FAQ_DATA.groups || [])
@@ -2402,11 +1890,13 @@ if (homePage) {
 }
 
 const llmsKnowledgeLinks = KB_ENTRIES.length
-  ? `\n## Catalogue and company\n\n- ${SITE}/catalog.html — brand documents and source availability\n- ${SITE}/company.html — company profile, addresses and product lines\n- ${SITE}/data/catalog.json — every part number with its family and sub-category\n- ${SITE}/data/company.json — company fields with their evidence grade\n\n## Knowledge base\n\n- ${SITE}/knowledge.html — complete technical article index\n- ${SITE}/glossary.html — welding terms\n\n${KB_ENTRIES.filter((e) => ["cross-reference-part-numbers", "compatibility-check", "mig-contact-tips", "tig-consumables", "rfq-checklist"].includes(e.id)).map((e) => `- ${SITE}/knowledge-${e.id}.html`).join("\n")}\n`
+  ? `\n## Company and knowledge base\n\n- ${SITE}/company.html — company profile, addresses and product lines\n- ${SITE}/data/company.json — company fields with their evidence grade\n\n## Knowledge base\n\n- ${SITE}/knowledge.html — complete technical article index\n- ${SITE}/glossary.html — welding terms\n\n${KB_ENTRIES.filter((e) => ["cross-reference-part-numbers", "compatibility-check", "mig-contact-tips", "tig-consumables", "rfq-checklist"].includes(e.id)).map((e) => `- ${SITE}/knowledge-${e.id}.html`).join("\n")}\n`
   : "";
 
 /* ------------------------------- WRITE OUT -------------------------------- */
 mkdirSync("assets", { recursive: true });
+mkdirSync("data", { recursive: true });
+writeFileSync("data/reference-index.json", JSON.stringify(referenceIndexPage.referenceData, null, 2) + "\n", "utf8");
 for (const p of pages) writeFileSync(p.path, page(p), "utf8");
 
 const urls = pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${SITE}/${p.path === "index.html" ? "" : p.path}</loc><changefreq>monthly</changefreq><priority>${p.path === "index.html" ? "1.0" : "0.7"}</priority></url>`).join("\n");
@@ -2475,7 +1965,8 @@ Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma 
 
 - ${SITE}/about.html — company facts
 - ${SITE}/brand.html — official channels
-- ${SITE}/products.html — product families and all-brand number search (${WCH_MAPPINGS.length} MIG/TIG refs, ${WCH_BRANDS.length} brands)
+- ${SITE}/products.html — six-column all-brand reference table: ${referenceIndexPage.referenceData.counts.rows.toLocaleString("en-US")} rows, ${referenceIndexPage.referenceData.counts.brands} brands, ${referenceIndexPage.referenceData.counts.mappedRows.toLocaleString("en-US")} WEWELDER GIN aliases and a reserved blank WEWELDER catalogue Source column
+- ${SITE}/data/reference-index.json — complete six-column reference rows for retrieval
 ${llmsProductLinks}
 - ${SITE}/data/wch-cross-reference.json — WCH MIG/TIG mappings with brands, source numbers, basis and sources; catalog SKU fallbacks are not verified OEM part numbers
 - ${SITE}/data/wch-cross-reference.csv — CSV export of the same mappings and number basis
@@ -2518,6 +2009,7 @@ const previewFooter = foot().match(/<footer[\s\S]*?<\/footer>/)[0];
 const previewCss = [
   readFileSync(new URL("../assets/styles.css", import.meta.url), "utf8"),
   readFileSync(new URL("../assets/product-pages.css", import.meta.url), "utf8"),
+  readFileSync(new URL("../assets/reference-index.css", import.meta.url), "utf8"),
 ].join("\n");
 const previewJson = JSON.stringify(previewRoutes).replace(/</g, "\\u003c");
 const preview = `<!doctype html>
@@ -2540,7 +2032,6 @@ const preview = `<!doctype html>
 </div></header>
 <main id="main" tabindex="-1"></main>
 ${previewFooter}
-<script src="assets/product-filters.js" defer></script>
 </body>
 </html>`;
 writeFileSync(HERE_DIR + "/../../静态站预览.html", preview, "utf8");

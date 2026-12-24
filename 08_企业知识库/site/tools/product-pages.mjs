@@ -8,8 +8,8 @@ const SITE_ORIGIN = "https://geo.wewelder.com";
 function validateProduct(product) {
   const required = [
     "slug", "sourceUrl", "checkedDate", "title", "description", "name", "mpn",
-    "eyebrow", "summary", "cardLabel", "cardText", "image", "imageAlt",
-    "imageCaption", "selectionTitle", "compatibilityNote",
+    "eyebrow", "summary", "cardLabel", "cardText",
+    "selectionTitle", "compatibilityNote",
   ];
   for (const key of required) {
     if (typeof product[key] !== "string" || !product[key].trim()) {
@@ -22,12 +22,6 @@ function validateProduct(product) {
   if (product.title.length > 60) throw new Error(`Product ${product.slug}: title exceeds 60 characters`);
   if (product.description.length < 140 || product.description.length > 155) {
     throw new Error(`Product ${product.slug}: description is ${product.description.length} characters; expected 140-155`);
-  }
-  if (!/^assets\/products\/[a-z0-9-]+\.(?:png|jpe?g|webp)$/.test(product.image)) {
-    throw new Error(`Product ${product.slug}: image must be a local assets/products file`);
-  }
-  if (!Number.isInteger(product.imageWidth) || !Number.isInteger(product.imageHeight) || product.imageWidth < 1 || product.imageHeight < 1) {
-    throw new Error(`Product ${product.slug}: positive integer image dimensions are required`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(product.checkedDate)) {
     throw new Error(`Product ${product.slug}: checkedDate must use YYYY-MM-DD`);
@@ -75,7 +69,6 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
 
     const path = `product-${product.slug}.html`;
     const url = `${SITE}/${path}`;
-    const imageUrl = `${SITE}/${product.image}`;
     const esc = escapeContent;
     const officialMainLink = mainLink("", `product-${product.slug}`);
     const faqPairs = product.faqs.map((faq) => [faq.question, faq.answer]);
@@ -104,12 +97,6 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
           </div>
           <p class="product-reference">Model / reference <strong>${esc(product.mpn)}</strong><span>WEWELDER / weiching-tech</span></p>
         </div>
-        <figure class="product-media">
-          <div class="product-image-frame">
-            <img src="${esc(product.image)}" alt="${esc(product.imageAlt)}" width="${product.imageWidth}" height="${product.imageHeight}" fetchpriority="high" decoding="async">
-          </div>
-          <figcaption>${esc(product.imageCaption)}</figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -120,7 +107,7 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
         <div class="product-section-heading">
           <p class="product-kicker">Source-backed product data</p>
           <h2 id="product-specifications">Verified specifications</h2>
-          <p>Only fields stated on the official detail page are listed. Unpublished values are not inferred from category data or photographs.</p>
+          <p>Only fields stated on the official detail page are listed. Unpublished values are not inferred from category data.</p>
         </div>
         <table class="product-spec-table">
           <tbody>
@@ -153,7 +140,7 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
         <h2 id="product-resources">Related products and compatibility guidance</h2>
       </div>
       <div class="product-link-grid">
-        <a class="product-link-card" href="products.html"><span>Product directory</span><strong>All products</strong><span>Browse the WEWELDER product categories.</span><b aria-hidden="true">&rarr;</b></a>
+        <a class="product-link-card" href="products.html#wch-search"><span>WEWELDER part-number index</span><strong>Search the six-column reference table</strong><span>Look up an original reference, brand, part or family and its current WEWELDER GIN alias.</span><b aria-hidden="true">&rarr;</b></a>
         ${product.knowledgeLinks.map((link) => `<a class="product-link-card" href="${esc(link.href)}"><span>Selection resource</span><strong>${esc(link.label)}</strong><span>${esc(link.text)}</span><b aria-hidden="true">&rarr;</b></a>`).join("\n        ")}
       </div>
     </div>
@@ -192,7 +179,6 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
       "@type": "Product",
       "@id": `${url}#product`,
       name: product.name,
-      image: imageUrl,
       description: product.description,
       mpn: product.mpn,
       brand: { "@type": "Brand", name: "WEWELDER" },
@@ -216,7 +202,6 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
       title: product.title,
       description: product.description,
       ogType: "product",
-      ogImage: product.image,
       extraCss: "assets/product-pages.css",
       body,
       schema: [
@@ -227,8 +212,6 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
       checkedDate: product.checkedDate,
       cardLabel: product.cardLabel,
       cardText: product.cardText,
-      cardImage: product.image,
-      cardImageAlt: product.imageAlt,
     };
   });
 }

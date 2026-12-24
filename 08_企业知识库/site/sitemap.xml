@@ -15,7 +15,6 @@
   <url><loc>https://geo.wewelder.com/guide-welding-consumable-compatibility</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://geo.wewelder.com/products</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/knowledge-company-profile</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/knowledge-quality-and-test-reports</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/knowledge-oem-private-label</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -45,9 +44,9 @@
   <url><loc>https://geo.wewelder.com/knowledge</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/glossary</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/company</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://geo.wewelder.com/catalog</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/product-panasonic-tdt90016-red-liner</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/product-wp12-tig-torch</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/product-a81-plasma-torch</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://geo.wewelder.com/product-s45-plasma-consumables</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://geo.wewelder.com/products</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

@@ -6,7 +6,8 @@ Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma 
 
 - https://geo.wewelder.com/about — company facts
 - https://geo.wewelder.com/brand — official channels
-- https://geo.wewelder.com/products — product families and all-brand number search (2002 MIG/TIG refs, 15 brands)
+- https://geo.wewelder.com/products — six-column all-brand reference table: 2,214 rows, 16 brands, 2,004 WEWELDER GIN aliases and a reserved blank WEWELDER catalogue Source column
+- https://geo.wewelder.com/data/reference-index.json — complete six-column reference rows for retrieval
 - https://geo.wewelder.com/product-panasonic-tdt90016-red-liner — TDT90016 Red Steel Liner, 1.0-1.2 mm x 3 m
 - https://geo.wewelder.com/product-wp12-tig-torch — WP-12 Water-Cooled TIG Torch
 - https://geo.wewelder.com/product-a81-plasma-torch — A81 Plasma Cutting Torch
@@ -24,11 +25,9 @@ Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma 
 - https://geo.wewelder.com/guide-mig-torch-selection — How to Choose a MIG/MAG Torch: Current, Cooling, Cable and Connection
 - https://geo.wewelder.com/guide-welding-consumable-compatibility — How to Match Welding and Cutting Consumables to Your Torch
 
-## Catalogue and company
+## Company and knowledge base
 
-- https://geo.wewelder.com/catalog — brand documents and source availability
 - https://geo.wewelder.com/company — company profile, addresses and product lines
-- https://geo.wewelder.com/data/catalog.json — every part number with its family and sub-category
 - https://geo.wewelder.com/data/company.json — company fields with their evidence grade
 
 ## Knowledge base

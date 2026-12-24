@@ -1,4 +1,4 @@
-/* WEWELDER evidence-led product detail pages. All selectors are product-scoped. */
+﻿/* WEWELDER evidence-led product detail pages. All selectors are product-scoped. */
 .product-page{
   --product-navy:#0b2538;
   --product-navy-2:#123b52;
@@ -20,7 +20,6 @@
 .product-page :where(.product-hero,.product-rfq,.product-selection) :where(a,summary):focus-visible{outline-color:var(--product-focus)}
 .product-page a{text-decoration:none}
 .product-page a:hover{text-decoration:none}
-.product-page img{display:block;max-width:100%;height:auto}
 .product-shell{width:min(1180px,calc(100% - 44px));margin-inline:auto;min-width:0}
 .product-kicker{margin-bottom:10px;color:var(--product-orange);font-size:.72rem;font-weight:750;letter-spacing:.14em;line-height:1.4;text-transform:uppercase}
 
@@ -32,8 +31,8 @@
 .product-breadcrumbs a{color:#d5e6ed;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
 .product-breadcrumbs a:hover{text-decoration-color:currentColor}
 .product-breadcrumbs [aria-current="page"]{color:#aac2cf}
-.product-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(340px,.94fr);gap:54px;align-items:center;padding:42px 0 64px}
-.product-hero-copy{min-width:0}
+.product-hero-grid{position:relative;z-index:1;padding:42px 0 64px}
+.product-hero-copy{min-width:0;max-width:850px}
 .product-eyebrow{display:inline-flex;margin-bottom:17px;padding:6px 10px;border:1px solid rgba(246,193,119,.52);border-radius:3px;color:#f6c177;background:rgba(7,28,43,.25);font-size:.71rem;font-weight:750;letter-spacing:.15em;line-height:1.35;text-transform:uppercase}
 .product-page .product-hero h1{max-width:18ch;margin:0 0 20px;color:#fff;font-size:clamp(2.2rem,4.3vw,3.55rem);font-weight:750;letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere}
 .product-lead{max-width:62ch;margin-bottom:23px;color:#d1e1e9;font-size:1.04rem;line-height:1.72}
@@ -53,10 +52,6 @@
 .product-reference{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:baseline;margin:24px 0 0;color:#9fb9c7;font-size:.73rem;letter-spacing:.04em;text-transform:uppercase}
 .product-reference strong{color:#fff;font-size:.86rem;letter-spacing:.08em;overflow-wrap:anywhere}
 .product-reference span{padding-left:14px;border-left:1px solid rgba(255,255,255,.22);font-size:.68rem}
-.product-media{min-width:0;margin:0}
-.product-image-frame{display:flex;aspect-ratio:4/3;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(255,255,255,.32);border-radius:6px;background:#fff;box-shadow:0 24px 55px rgba(0,0,0,.22)}
-.product-image-frame img{width:100%;height:100%;padding:22px;object-fit:contain}
-.product-media figcaption{margin-top:12px;color:#a9c1cd;font-size:.72rem;line-height:1.55}
 
 /* Verified data and selection panel */
 .product-section{padding:64px 0}
@@ -126,7 +121,6 @@
 .product-rfq-actions .product-button{flex:1 1 165px}
 
 @media(max-width:1000px){
-  .product-hero-grid{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);gap:34px}
   .product-content-grid{grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:30px}
   .product-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .product-link-card{min-height:165px}
@@ -136,9 +130,8 @@
 }
 @media(max-width:780px){
   .product-section{padding:46px 0}
-  .product-hero-grid{grid-template-columns:1fr;gap:32px;padding:34px 0 46px}
+  .product-hero-grid{padding:34px 0 46px}
   .product-page .product-hero h1{max-width:23ch;font-size:clamp(2rem,7vw,2.8rem)}
-  .product-media{width:min(100%,570px)}
   .product-content-grid,.product-faq-layout{grid-template-columns:1fr;gap:30px}
   .product-faq-layout .product-section-heading{position:static}
   .product-source{align-items:flex-start;flex-direction:column;gap:17px}
@@ -152,8 +145,6 @@
   .product-actions .product-button{width:100%}
   .product-reference{align-items:flex-start;flex-direction:column;gap:5px}
   .product-reference span{padding-left:0;border-left:0}
-  .product-image-frame{aspect-ratio:1/1}
-  .product-image-frame img{padding:14px}
   .product-section-heading{padding-left:12px}
   .product-spec-table,.product-spec-table tbody,.product-spec-table tr,.product-spec-table th,.product-spec-table td{display:block;width:100%}
   .product-spec-table tr{padding:12px 14px}
@@ -178,6 +169,6 @@
   .product-actions,.product-rfq-actions{display:none}
   .product-hero,.product-rfq,.product-selection{color:#000;background:#fff}
   .product-page .product-hero h1,.product-rfq h2,.product-selection h2{color:#000}
-  .product-lead,.product-media figcaption,.product-rfq p:last-child{color:#333}
+  .product-lead,.product-rfq p:last-child{color:#333}
   .product-section{padding:28px 0}
 }

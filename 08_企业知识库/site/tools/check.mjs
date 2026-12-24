@@ -5,6 +5,7 @@ const SITE = "https://geo.wewelder.com";
 const files = readdirSync(".").filter((f) => f.endsWith(".html")).sort();
 const html = new Map(files.map((f) => [f, readFileSync(f, "utf8")]));
 const productData = JSON.parse(readFileSync("data/product-pages.json", "utf8"));
+const referenceData = JSON.parse(readFileSync("data/reference-index.json", "utf8"));
 const aboutCanonical = (html.get("about.html") || "").match(/rel="canonical" href="([^"]+)"/)?.[1] || "";
 const cleanUrls = aboutCanonical === `${SITE}/about`;
 const pageUrl = (file) => file === "index.html" ? `${SITE}/` : `${SITE}/${cleanUrls && file !== "404.html" ? file.replace(/\.html$/, "") : file}`;
@@ -69,8 +70,8 @@ for (const [f, h] of html) {
   }
 }
 
-// Standalone products must expose evidence, a working local image and honest
-// Product/FAQ/Breadcrumb schema without commercial claims we have not verified.
+// Product records are deliberately text-only: evidence-backed identification
+// and selection guidance, without stock photography or an inferred fit claim.
 for (const product of productData.products) {
   const f = `product-${product.slug}.html`;
   const h = html.get(f);
@@ -80,17 +81,19 @@ for (const product of productData.products) {
   if (!schema) error("PRODUCT_SCHEMA", f, "Product missing");
   else {
     if (schema.mpn !== product.mpn || schema.brand?.name !== "WEWELDER") error("PRODUCT_IDENTITY", f);
-    if (schema.image !== `${SITE}/${product.image}` || schema.url !== pageUrl(f)) error("PRODUCT_URL", f);
+    if (schema.url !== pageUrl(f)) error("PRODUCT_URL", f);
     if (!Array.isArray(schema.additionalProperty) || schema.additionalProperty.length !== product.specs.length) error("PRODUCT_SPECS", f);
-    for (const forbidden of ["offers", "aggregateRating", "review"]) if (schema[forbidden] !== undefined) error("PRODUCT_CLAIM", f, forbidden);
+    for (const forbidden of ["offers", "aggregateRating", "review", "image", "logo", "photo", "thumbnailUrl", "associatedMedia"]) if (schema[forbidden] !== undefined) error("PRODUCT_CLAIM", f, forbidden);
   }
   if (!structured.some((s) => s["@type"] === "FAQPage") || !structured.some((s) => s["@type"] === "BreadcrumbList")) error("PRODUCT_SUPPORT_SCHEMA", f);
   if (!h.includes(`href="${product.sourceUrl}"`) || !h.includes(product.checkedDate)) error("PRODUCT_SOURCE", f);
-  if (!existsSync(product.image)) error("PRODUCT_IMAGE", f, product.image);
+  if ("image" in product) error("PRODUCT_IMAGE_FIELD", f, "unexpected image field");
+  if (/<(?:img|picture|source)\b/i.test(h)) error("PRODUCT_MEDIA", f, "product detail page must be text-only");
   if (!h.includes('rel="stylesheet" href="assets/product-pages.css"')) error("PRODUCT_CSS", f);
   if (!(html.get("products.html") || "").includes(`href="${pageHref(f)}"`)) error("PRODUCT_NAV", f, "not linked from Products");
   if (!readFileSync("llms.txt", "utf8").includes(pageUrl(f))) error("PRODUCT_LLMS", f);
 }
+if (existsSync("assets/products")) error("PRODUCT_MEDIA_ASSET", "assets/products", "legacy product image directory still exists");
 
 for (const [raw, from] of links) {
   const [file, fragment] = raw.split("#");
@@ -139,6 +142,7 @@ if (!robots.includes(`Sitemap: ${SITE}/sitemap.xml`)) error("ROBOTS", "sitemap U
 
 const ll = readFileSync("llms.txt", "utf8");
 if (ll.length > 4000) warn.push(`llms.txt ${ll.length} chars`);
+if (/catalog\.html|data\/catalog\.json|brand-documents/i.test(ll)) error("LLMS", "legacy source-document catalogue still listed");
 for (const [label, re] of Object.entries({ entity: /Changzhou Weicheng Machinery Co\., Ltd\./, official: /weiching-tech\.com/, clarification: /czwchg\.com/, reports: /RoHS, REACH and EMC/ })) {
   if (!re.test(ll)) error("LLMS", label);
 }
@@ -151,7 +155,7 @@ const maintained = JSON.parse(readFileSync("data/content.json", "utf8"));
 for (const guide of maintained.guides || []) {
   if (!ll.includes(pageUrl(`guide-${guide.slug}.html`))) error("LLMS", `missing guide ${guide.slug}`);
 }
-for (const f of ["data/company.json", "data/organization.jsonld", "data/faq.json", "data/products.json", "data/content.json", "data/wch-cross-reference.json"]) {
+for (const f of ["data/company.json", "data/organization.jsonld", "data/faq.json", "data/products.json", "data/content.json", "data/wch-cross-reference.json", "data/reference-index.json", "data/product-pages.json"]) {
   try { JSON.parse(readFileSync(f, "utf8")); } catch (e) { error("DATA", f, e.message); }
 }
 
@@ -187,19 +191,10 @@ try {
     error("WCH_COUNTS", "metadata", JSON.stringify({ declared: wch.counts, actual: { uniqueMappings: mappings.length, ...processCounts } }));
   }
   const products = html.get("products.html") || "";
-  const productFilters = readFileSync("assets/product-filters.js", "utf8");
-  if (!products.includes('src="assets/product-filters.js"') || !productFilters.includes("query.split(/\\s+/)")) error("PRODUCT_SEARCH", "external filter script or whitespace regex missing");
-  if (!products.includes('href="data/wch-cross-reference.csv"') || !products.includes('src="assets/wch-search.js"')) error("WCH_PAGE", "downloads or script missing");
-  const wchPosition = products.indexOf('id="wch-search"');
-  const firstSupportingSection = Math.min(
-    products.indexOf('id="featured-products"'),
-    products.indexOf('id="process-index"'),
-    products.indexOf('id="brand-search"'),
-  );
-  if (wchPosition === -1 || products.indexOf('id="wch-search"', wchPosition + 1) !== -1 || firstSupportingSection === -1 || wchPosition > firstSupportingSection) {
-    error("WCH_DISCOVERY", "products.html", "the all-brand part-number search must appear once, before featured products and category/brand indexes");
+  for (const stale of ["catalog.html", "data/catalog.json", "assets/wch-search.js", "assets/product-filters.js", "assets/products"]) {
+    if (existsSync(stale)) error("LEGACY_ASSET", stale, "source-document catalogue or image asset still present");
   }
-  if (!products.includes("Search original brand part numbers and WCH references")) error("WCH_SEARCH_HEADING", "products.html", "all-brand search heading missing");
+  if (/"(?:image|images|photo|photos|visual|visuals|thumbnail|thumbnailUrl)"\s*:/i.test(JSON.stringify(productData))) error("PRODUCT_MEDIA_FIELD", "data/product-pages.json", "media or image field still present");
   for (const [name, doc] of html) {
     if (!doc.includes('<a href="products.html#wch-search"') && !doc.includes('<a href="products#wch-search"')) error("PART_NUMBER_NAV", name, "Part numbers link missing from navigation");
   }
@@ -214,39 +209,93 @@ try {
     const executableMarkup = doc.replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "");
     if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(executableMarkup)) error("CSP_INLINE_SCRIPT", name, "inline executable script is blocked by script-src 'self'");
   }
-  const wchSearch = readFileSync("assets/wch-search.js", "utf8");
-  if (!wchSearch.includes("text(raw[6]).trim()") || wchSearch.includes('raw[5] ? "#document-"')) error("WCH_SOURCE_LINK", "document_id must come from raw_record[6]");
-  if (!wchSearch.includes('sourceValues.join(" ")') || !wchSearch.includes("text(raw[9]).trim()")) error("WCH_CHINESE_SEARCH", "raw source labels must be searchable and visible");
-  const catalogHtml = html.get("catalog.html") || "";
-  if (!catalogHtml.includes('id="document-W050"')) error("WCH_SOURCE_ANCHOR", "catalog.html", "document-W050 missing");
-  if (!catalogHtml.includes('data-catalog-card data-brand="ESAB"')) error("CATALOG_BRAND_ID", "catalog.html", "ESAB brand card missing");
-  const catalogCards = (catalogHtml.match(/data-catalog-card data-brand=/g) || []).length;
-  const catalogCardIds = (catalogHtml.match(/<article class="card" id="(?:full-catalogs|reference-documents)-brand-[^"]+" data-catalog-card data-brand=/g) || []).length;
-  if (catalogCards !== catalogCardIds) error("CATALOG_BRAND_IDS", "catalog.html", `${catalogCardIds} IDs for ${catalogCards} cards`);
-  const documentTargets = new Map();
-  const decodeText = (value) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-  for (const card of catalogHtml.matchAll(/<article class="card" id="([^"]+)" data-catalog-card data-brand="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
-    for (const row of card[3].matchAll(/<tr id="document-([^"]+)"/g)) {
-      documentTargets.set(row[1], { cardId: card[1], brand: decodeText(card[2]) });
+
+  // Public six-column data: one row per source/reference record, in the same
+  // stable order as the server-rendered table. A GIN appears only when the
+  // maintained WCH map names that exact raw row; the WEWELDER Source stays blank.
+  const baseRows = JSON.parse(readFileSync("../kb/sources/brand_products.json", "utf8").replace(/^\uFEFF/, ""));
+  const esabRows = JSON.parse(readFileSync("../kb/sources/esab_products.json", "utf8").replace(/^\uFEFF/, ""));
+  if (!Array.isArray(baseRows) || !Array.isArray(esabRows)) throw new TypeError("Reference sources must be row arrays");
+  const baseSignatures = new Set(baseRows.map((row) => JSON.stringify(row)));
+  const rawRows = [...baseRows, ...esabRows.filter((row) => !baseSignatures.has(JSON.stringify(row)))];
+  const expectedRows = rawRows.map((raw, index) => {
+    if (!Array.isArray(raw) || raw.length < 7) throw new TypeError(`Invalid reference source row ${index + 1}`);
+    const [reference, brand, process, part, family, specification] = raw.map((value) => String(value ?? "").trim());
+    if (!reference || !brand || !part || !family) throw new TypeError(`Incomplete reference source row ${index + 1}`);
+    return { reference, brand, process, part, family, specification: specification || null, source: null, gins: [], rawSignature: JSON.stringify(raw) };
+  }).sort((a, b) => a.brand.localeCompare(b.brand, "en", { numeric: true }) || a.reference.localeCompare(b.reference, "en", { numeric: true }));
+  const publicRowIndices = new Map();
+  expectedRows.forEach((row, index) => {
+    if (!publicRowIndices.has(row.rawSignature)) publicRowIndices.set(row.rawSignature, []);
+    publicRowIndices.get(row.rawSignature).push(index);
+  });
+  const assigned = new Map();
+  for (const mapping of mappings) {
+    for (const source of mapping.source_records || []) {
+      const raw = source.raw_record;
+      const key = Array.isArray(raw) ? JSON.stringify(raw) : "";
+      const matches = publicRowIndices.get(key) || [];
+      if (!matches.length) error("REFERENCE_SOURCE_JOIN", mapping.wch_reference, "source record does not resolve to a public row");
+      for (const index of matches) {
+        if (assigned.has(index) && assigned.get(index) !== mapping.wch_reference) error("REFERENCE_GIN_CONFLICT", expectedRows[index].reference, "multiple GIN aliases for one source row");
+        assigned.set(index, mapping.wch_reference);
+      }
     }
   }
-  for (const row of mappings) {
-    const documentId = String(row.source_records?.[0]?.raw_record?.[6] || "").trim();
-    if (!documentId) continue;
-    const target = documentTargets.get(documentId);
-    if (!target) error("WCH_DOCUMENT_TARGET", row.wch_reference, documentId);
-    else {
-      // A single source document may legitimately cover a combined brand group,
-      // for example Miller / Weldcraft (B04). The hash must select that actual
-      // document-owning card, not the first card with a similar query brand.
-      const coveredBrands = target.brand.split(/\s*\/\s*/);
-      if (!coveredBrands.includes(row.reference_brand)) error("WCH_DOCUMENT_BRAND", row.wch_reference, `${documentId}: ${target.brand} != ${row.reference_brand}`);
-    }
+  for (const [index, gin] of assigned) expectedRows[index].gins = [gin];
+  const expectedMapped = expectedRows.filter((row) => row.gins.length).length;
+  const expectedGins = new Set(expectedRows.flatMap((row) => row.gins)).size;
+  const expectedBrands = new Set(expectedRows.map((row) => row.brand)).size;
+  const expectedProcessCounts = { MIG: 0, TIG: 0, Plasma: 0, PPE: 0 };
+  for (const row of expectedRows) if (row.process in expectedProcessCounts) expectedProcessCounts[row.process]++;
+  if (expectedRows.length !== 2214 || expectedMapped !== 2004 || expectedGins !== 2002 || expectedBrands !== 16) {
+    throw new Error(`Reference source invariants changed: rows=${expectedRows.length}, mapped=${expectedMapped}, GINs=${expectedGins}, brands=${expectedBrands}`);
   }
-  const appJs = readFileSync("assets/app.js", "utf8");
-  if (!appJs.includes("new URLSearchParams(window.location.search)") || !appJs.includes('parameters.get("brand")') || !appJs.includes('closest(target, "[data-catalog-card]")') || !appJs.includes("scrollIntoView")) error("CATALOG_DEEP_LINK", "document-owned card/hash reveal missing");
-  if (appJs.includes("catalogTarget.scrollIntoView")) error("CATALOG_DEEP_LINK_RACE", "assets/app.js", "queued callback must not dereference the cleared global target");
-  if (wchSearch.includes("Original part number") || !wchSearch.includes("Catalog SKU")) error("WCH_PUBLIC_BASIS", "fallback must not be labelled original OEM number");
+  if (referenceData.schemaVersion !== "1.0.0" || referenceData.site !== SITE || referenceData.url !== `${SITE}/products.html`) error("REFERENCE_META", "data/reference-index.json", "schema, site or URL changed");
+  if (referenceData.sourceStatus !== "pending_wewelder_catalog_integration") error("REFERENCE_SOURCE_STATUS", "data/reference-index.json", "Source column must remain reserved and blank");
+  const expectedColumns = ["Reference / original source", "Brand", "Part / family", "WEWELDER GINs", "Specification", "Source"];
+  if (JSON.stringify(referenceData.columns) !== JSON.stringify(expectedColumns)) error("REFERENCE_COLUMNS", "data/reference-index.json");
+  if (!Array.isArray(referenceData.rows) || referenceData.rows.length !== expectedRows.length) error("REFERENCE_COUNT", "rows", `${referenceData.rows?.length} != ${expectedRows.length}`);
+  else {
+    let mismatches = 0;
+    let firstMismatch = "";
+    for (let i = 0; i < expectedRows.length; i++) {
+      const actual = referenceData.rows[i];
+      const expected = expectedRows[i];
+      const same = actual && expectedColumns.length === 6 && ["reference", "brand", "process", "part", "family", "specification", "source"].every((field) => actual[field] === expected[field]) && Array.isArray(actual.gins) && actual.gins.length === expected.gins.length && actual.gins.every((gin, j) => gin === expected.gins[j]);
+      if (!same) {
+        mismatches++;
+        if (!firstMismatch) firstMismatch = `row ${i + 1} (${expected.reference})`;
+      }
+    }
+    if (mismatches) error("REFERENCE_ROWS", "data/reference-index.json", `${mismatches} mismatches, first ${firstMismatch}`);
+  }
+  if (referenceData.counts?.rows !== expectedRows.length || referenceData.counts?.brands !== expectedBrands || referenceData.counts?.mappedRows !== expectedMapped || referenceData.counts?.unmappedRows !== expectedRows.length - expectedMapped || referenceData.counts?.uniqueGinAliases !== expectedGins) error("REFERENCE_COUNTS", "data/reference-index.json", JSON.stringify(referenceData.counts));
+  for (const process of Object.keys(expectedProcessCounts)) if (referenceData.counts?.processes?.[process] !== expectedProcessCounts[process]) error("REFERENCE_PROCESS_COUNTS", process, `${referenceData.counts?.processes?.[process]} != ${expectedProcessCounts[process]}`);
+
+  if (!products.includes('id="wch-search"') || (products.match(/id="wch-search"/g) || []).length !== 1) error("REFERENCE_PAGE", "products.html", "reference table anchor must appear exactly once");
+  if (!products.includes('href="assets/reference-index.css"') || !products.includes('src="assets/reference-index.js"')) error("REFERENCE_ASSETS", "products.html", "reference CSS or external script missing");
+  if (!products.includes('href="data/reference-index.json"') || !products.includes('href="data/wch-cross-reference.json"')) error("REFERENCE_DOWNLOADS", "products.html", "machine-readable reference links missing");
+  if (/<(?:img|picture|source)\b/i.test(products) || /data-catalog-card|document-[A-Z]\d+/.test(products)) error("REFERENCE_LEGACY_CONTENT", "products.html", "old source-doc catalogue or images remain");
+  const columnHeaders = [...products.matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)].map((m) => m[1]);
+  if (columnHeaders.length !== 6 || columnHeaders.some((label, index) => label !== expectedColumns[index] && !(index === 0 && label === "Reference / original source"))) error("REFERENCE_HEADERS", "products.html", columnHeaders.join(" | "));
+  const tableBody = products.match(/<tbody id="reference-tbody">([\s\S]*?)<\/tbody>/)?.[1] || "";
+  const renderedRows = [...tableBody.matchAll(/<tr data-reference-row\b[\s\S]*?<\/tr>/g)].map((m) => m[0]);
+  if (renderedRows.length !== expectedRows.length) error("REFERENCE_HTML_ROWS", "products.html", `${renderedRows.length} != ${expectedRows.length}`);
+  let malformedRows = 0;
+  for (const row of renderedRows) {
+    if ((row.match(/<td\b/g) || []).length !== 6 || !row.includes('<td class="reference-source" data-source=""></td>')) malformedRows++;
+  }
+  if (malformedRows) error("REFERENCE_HTML_SHAPE", "products.html", `${malformedRows} rows are not blank-source six-cell rows`);
+  if ((tableBody.match(/<code class="reference-gin">/g) || []).length !== expectedMapped) error("REFERENCE_HTML_GINS", "products.html", "rendered GIN count differs from mapped-row count");
+  if (!products.includes('id="reference-empty"') || !products.includes('id="reference-clear"') || !products.includes('id="reference-pager"')) error("REFERENCE_CONTROLS", "products.html", "empty, clear or pager control missing");
+  if (!products.includes("No references match these filters.")) error("REFERENCE_EMPTY_COPY", "products.html");
+  for (const product of productData.products) if (!products.includes(`href="${pageHref(`product-${product.slug}.html`)}"`)) error("REFERENCE_PRODUCT_LINK", "products.html", product.slug);
+  const refJs = readFileSync("assets/reference-index.js", "utf8");
+  for (const marker of ['"reference-filters"', '"reference-tbody"', "PAGE_SIZE = 25", "data-search", "history.replaceState", "URLSearchParams", "reference-clear", "reference-empty", "reference-pager"]) {
+    if (!refJs.includes(marker)) error("REFERENCE_SCRIPT", "assets/reference-index.js", `missing ${marker}`);
+  }
+  if (!refJs.includes('query.split(" ")') || !refJs.includes("entry.compact.indexOf(short)") || !refJs.includes("selectedGin && entry.gin !== selectedGin")) error("REFERENCE_FILTER", "assets/reference-index.js", "query, compact punctuation or GIN filtering missing");
   const csvLines = readFileSync("data/wch-cross-reference.csv", "utf8").trim().split(/\r?\n/);
   if (csvLines.length !== mappings.length + 1) error("WCH_CSV", "row count", `${csvLines.length - 1} != ${mappings.length}`);
 } catch (e) { error("WCH_DATA", "validation", e.message); }

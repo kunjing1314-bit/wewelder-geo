@@ -22,9 +22,7 @@
     "Publish only fields explicitly present in the official detail-page title or product-introduction text checked on 2026-12-24.",
     "Prices, MOQ, stock, lead time, certifications, duty cycle, materials, dimensions and supply scope are omitted unless the cited detail page states them.",
     "The generalized 100% Quality Inspected statement is deliberately excluded. OEM references are compatibility identifiers only.",
-    "TDT90016 and CN-TDT90016 remain separate records: the former is the red 1.0-1.2 mm 3 m P350A Fume Extraction liner; the latter is a blue 0.8-1.0 mm 5 m P200A/P350A catalogue record. No WCH mapping is inferred.",
-    "Some official image URLs end in .jpg while their payload is PNG. Local extensions reflect verified magic bytes and Pillow decoding, not the remote suffix.",
-    "Product photos do not establish pack quantity, included accessories, connector compatibility or supply scope; those points are left for written quotation."
+    "TDT90016 and CN-TDT90016 remain separate records: the former is the red 1.0-1.2 mm 3 m P350A Fume Extraction liner; the latter is a blue 0.8-1.0 mm 5 m P200A/P350A catalogue record. No WCH mapping is inferred."
   ],
   "products": [
     {
@@ -40,11 +38,6 @@
       "summary": "A red steel liner listed with part number and OEM reference TDT90016 for Panasonic-type P350A Fume Extraction MIG/MAG torches. The source identifies only the 1.0-1.2 mm size and 3 m length for this variant.",
       "cardLabel": "MIG / MAG liner",
       "cardText": "Red steel liner, 1.0-1.2 mm x 3 m, referenced as TDT90016 for Panasonic-type P350A Fume Extraction.",
-      "image": "assets/products/panasonic-tdt90016-red-liner.png",
-      "imageAlt": "Coiled steel liner assembly with end fittings, shown on the official TDT90016 product page",
-      "imageWidth": 1000,
-      "imageHeight": 1000,
-      "imageCaption": "Official source image for TDT90016. Variant identification follows the written red-liner specification on this page.",
       "badges": [
         "1.0-1.2 mm listed size",
         "3 m length",
@@ -141,11 +134,6 @@
       "summary": "A WEWELDER WP-12 TIG torch listed at 500 A DC with water cooling, a standard head and 4 m or 8 m cable options. The official product text also lists a 0.5-3.2 mm range under the label Wire Sizes.",
       "cardLabel": "TIG torch",
       "cardText": "WP-12 water-cooled TIG torch, 500 A DC, standard head, with 4 m and 8 m cable options.",
-      "image": "assets/products/wp12-tig-torch.png",
-      "imageAlt": "WP-12 TIG torch, covered cable assembly and front-end consumables on the official product page",
-      "imageWidth": 1200,
-      "imageHeight": 970,
-      "imageCaption": "Official WP-12 source image. Items visible in the photograph do not define the quoted supply scope.",
       "badges": [
         "500 A DC",
         "Water cooled",
@@ -185,7 +173,7 @@
       "selectionPoints": [
         "Choose the 4 m or 8 m cable option required for the workstation.",
         "Provide the TIG power-source and water-cooler details so machine-side connections can be confirmed; the source does not publish a connector specification.",
-        "Confirm the intended front-end consumables and supply scope in the RFQ instead of inferring them from the photograph or the Wire Sizes label."
+        "Confirm the intended front-end consumables and supply scope in the RFQ instead of inferring them from the product title or the Wire Sizes label."
       ],
       "compatibilityNote": "The official page confirms the specifications above but does not state a duty cycle, AC rating, connector type or machine compatibility list.",
       "faqs": [
@@ -202,7 +190,7 @@
           "answer": "No. The detail page states 500 A DC but does not publish a duty cycle or AC rating. Confirm the application and required duty cycle before ordering."
         },
         {
-          "question": "Are every accessory and connector shown in the image included?",
+          "question": "Is every accessory and connector in the supply scope included?",
           "answer": "The official text does not define a supply-scope list or connector specification. Ask for the torch, connections and front-end items to be itemized in the quotation."
         }
       ],
@@ -241,11 +229,6 @@
       "summary": "A WEWELDER A81 plasma cutting torch listed with HF pilot arc, up to 80 A, air cooling and 5 m or 10 m cable options. Equipment connections and the exact consumable set should be confirmed for the intended installation.",
       "cardLabel": "Plasma cutting torch",
       "cardText": "A81 air-cooled plasma cutting torch with HF pilot arc, up to 80 A and 5 m or 10 m cable options.",
-      "image": "assets/products/a81-plasma-torch.jpg",
-      "imageAlt": "Red A81 plasma cutting torch with coiled black cable and machine-side connector",
-      "imageWidth": 816,
-      "imageHeight": 816,
-      "imageCaption": "Official A81 source image. Connector and supply-scope details require written confirmation.",
       "badges": [
         "HF pilot arc",
         "Up to 80 A",
@@ -298,8 +281,8 @@
           "answer": "The official text lists 5 m and 10 m cable options. State the required option in the RFQ."
         },
         {
-          "question": "Will the pictured connector fit my plasma power source?",
-          "answer": "The photograph and product text do not establish a machine compatibility list. Provide the power-source model and connection details for written confirmation."
+          "question": "Will the torch connector fit my plasma power source?",
+          "answer": "The product text does not establish a machine compatibility list. Provide the power-source model and connection details for written confirmation."
         }
       ],
       "knowledgeLinks": [
@@ -321,7 +304,7 @@
       ],
       "evidenceNotes": [
         "Official product introduction confirms HF pilot arc, up to 80 A, air cooled and 5 m/10 m optional cable.",
-        "No cutting thickness, duty cycle, connector standard, gas requirement or machine compatibility is inferred from the photograph."
+        "No cutting thickness, duty cycle, connector standard, gas requirement or machine compatibility is inferred from the product title."
       ]
     },
     {
@@ -337,11 +320,6 @@
       "summary": "The S45 consumable family is described by the official page as OEM-Standard Fit. Its detail-page title identifies electrodes, nozzles and shields; exact part references, specifications and supply scope should be confirmed against the torch.",
       "cardLabel": "Plasma consumables",
       "cardText": "S45 electrodes, nozzles and shields with OEM-standard fit; match the exact parts to the torch reference.",
-      "image": "assets/products/s45-plasma-consumables.png",
-      "imageAlt": "S45 plasma nozzle consumables arranged in a compartmented plastic case",
-      "imageWidth": 2000,
-      "imageHeight": 2000,
-      "imageCaption": "Official S45 source image. The photograph does not establish set contents or pack quantity.",
       "badges": [
         "Electrodes, nozzles and shields",
         "OEM-standard fit",
@@ -372,7 +350,7 @@
       "selectionTitle": "Identify the required wear parts",
       "selectionPoints": [
         "Provide the plasma torch make and model rather than relying on the S45 family name alone.",
-        "Send the existing part reference or clear photos and identify whether electrodes, nozzles, shields or a combination are required.",
+        "Send the existing part reference or describe the required electrodes, nozzles, shields or combination so the intended parts can be identified.",
         "State the required quantities and any branding requirements so set contents and packaging can be itemized in the quotation."
       ],
       "compatibilityNote": "OEM-standard fit is the official listing wording, not a substitute for a torch-specific compatibility check. No material, orifice size, current class or pack quantity is published here.",
@@ -383,15 +361,15 @@
         },
         {
           "question": "Does OEM-standard fit confirm compatibility with my torch?",
-          "answer": "Not by itself. Provide the torch make and model plus an existing part reference or photos so the intended fit can be checked."
+          "answer": "Not by itself. Provide the torch make and model plus an existing part reference or clear identification details so the intended part can be checked."
         },
         {
           "question": "Are materials, dimensions or current ratings published?",
           "answer": "No such values are stated in the cited S45 product text. They are intentionally omitted rather than filled from another consumable family."
         },
         {
-          "question": "Does the photograph define a ten-piece set or the supply scope?",
-          "answer": "No. The official text does not state set contents or pack quantity, and the photograph is not used as quantity evidence. Request an itemized quotation."
+          "question": "Does the listing define a ten-piece set or the supply scope?",
+          "answer": "No. The official text does not state set contents or pack quantity. Request an itemized quotation."
         },
         {
           "question": "Is custom branding available?",
@@ -418,7 +396,7 @@
       "evidenceNotes": [
         "Official detail-page title identifies S45 Plasma Consumables: Electrodes, Nozzles & Shields.",
         "Official product introduction confirms OEM-Standard Fit and Custom Branding Available. The 100% Quality Inspected line is not republished.",
-        "No individual part number, material, dimension, current rating, set quantity or pack configuration is inferred from the image."
+        "No individual part number, material, dimension, current rating, set quantity or pack configuration is inferred from the product title."
       ]
     }
   ]
