@@ -357,7 +357,7 @@ form.rfq input:focus,form.rfq textarea:focus,form.rfq select:focus,.catalog-tool
 @media(max-width:1050px){.featured-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.featured-products{grid-template-columns:1fr}}
 
-﻿/* WEWELDER evidence-led product detail pages. All selectors are product-scoped. */
+/* WEWELDER evidence-led product detail pages. All selectors are product-scoped. */
 .product-page{
   --product-navy:#0b2538;
   --product-navy-2:#123b52;
@@ -449,6 +449,8 @@ form.rfq input:focus,form.rfq textarea:focus,form.rfq select:focus,.catalog-tool
 .product-source .product-button{flex:0 0 auto}
 .product-resources-heading{margin-bottom:22px}
 .product-link-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.product-link-grid.product-link-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product-subhead{margin:28px 0 14px;color:var(--product-navy);font-size:1.02rem;line-height:1.35}
 .product-link-card{position:relative;display:flex;min-width:0;min-height:190px;flex-direction:column;padding:19px;border:1px solid var(--product-line);border-radius:5px;color:var(--product-ink);background:#fff;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .product-link-card>span:first-child{margin-bottom:11px;color:var(--product-orange);font-size:.65rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
 .product-link-card strong{margin-bottom:8px;color:var(--product-navy);font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
@@ -482,6 +484,7 @@ form.rfq input:focus,form.rfq textarea:focus,form.rfq select:focus,.catalog-tool
 @media(max-width:1000px){
   .product-content-grid{grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:30px}
   .product-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-link-grid.product-link-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .product-link-card{min-height:165px}
   .product-rfq-grid{grid-template-columns:1fr;gap:25px}
   .product-rfq-actions{max-width:none;justify-content:flex-start}
@@ -514,6 +517,7 @@ form.rfq input:focus,form.rfq textarea:focus,form.rfq select:focus,.catalog-tool
   .product-source{padding:18px}
   .product-source .product-button{width:100%}
   .product-link-grid{grid-template-columns:1fr}
+  .product-link-grid.product-link-grid-3{grid-template-columns:1fr}
   .product-link-card{min-height:0}
   .product-faq-list summary{padding-right:34px;font-size:.88rem}
   .product-faq-answer{padding-right:0}
@@ -586,9 +590,10 @@ form.rfq input:focus,form.rfq textarea:focus,form.rfq select:focus,.catalog-tool
 .reference-notes h3{margin:0 0 6px;color:var(--navy);font-size:.86rem;letter-spacing:0}
 .reference-notes p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.6}
 .reference-machine{margin:20px 0 0;color:var(--muted);font-size:.79rem;line-height:1.8}
-.reference-product-links{margin-top:42px;padding-top:34px;border-top:1px solid var(--line)}
+.reference-product-links{margin:22px 0 24px;padding:22px 24px;border:1px solid var(--line);border-radius:11px;background:#F8FBFD}
 .reference-product-links .section-head{margin-bottom:18px}
 .reference-product-links .article-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reference-product-links[hidden]{display:none!important}
 .reference-pager[hidden],.reference-clear[hidden],.reference-empty[hidden],.reference-noscript[hidden],.reference-table-wrap[hidden]{display:none!important}
 
 @media (max-width:960px){
@@ -615,6 +620,7 @@ form.rfq input:focus,form.rfq textarea:focus,form.rfq select:focus,.catalog-tool
   .reference-toolbar-foot .reference-status{flex:1 1 210px}
   .reference-notes>div{padding:14px}
   .reference-machine{font-size:.76rem}
+  .reference-product-links{padding:16px}
 }
 </style>
 </head>

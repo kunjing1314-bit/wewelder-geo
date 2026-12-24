@@ -37,6 +37,9 @@ function validateProduct(product) {
   for (const faq of product.faqs) {
     if (!faq.question || !faq.answer) throw new Error(`Product ${product.slug}: every FAQ needs question and answer`);
   }
+  if (product.searchAliases !== undefined && (!Array.isArray(product.searchAliases) || product.searchAliases.some((a) => typeof a !== "string" || !a.trim()))) {
+    throw new Error(`Product ${product.slug}: searchAliases must be an array of non-empty strings when present`);
+  }
 }
 
 function checkedDateLabel(isoDate) {
@@ -72,6 +75,9 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
     const esc = escapeContent;
     const officialMainLink = mainLink("", `product-${product.slug}`);
     const faqPairs = product.faqs.map((faq) => [faq.question, faq.answer]);
+    const relatedProducts = DATA.products.filter((other) => other.slug !== product.slug);
+    const cardSearch = [product.mpn, product.name, product.cardText, ...(product.searchAliases || [])].join(" ").toLowerCase();
+    const cardCompact = cardSearch.replace(/[^a-z0-9]/g, "");
 
     const body = `
 <article class="product-page">
@@ -139,6 +145,11 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
         <p class="product-kicker">Continue with product selection</p>
         <h2 id="product-resources">Related products and compatibility guidance</h2>
       </div>
+      <h3 class="product-subhead">Related product pages</h3>
+      <div class="product-link-grid product-link-grid-3">
+        ${relatedProducts.map((other) => `<a class="product-link-card" href="product-${esc(other.slug)}.html"><span>${esc(other.cardLabel)}</span><strong>${esc(other.name)}</strong><span>${esc(other.cardText)}</span><b aria-hidden="true">&rarr;</b></a>`).join("\n        ")}
+      </div>
+      <h3 class="product-subhead">Selection and cross-reference resources</h3>
       <div class="product-link-grid">
         <a class="product-link-card" href="products.html#wch-search"><span>WEWELDER part-number index</span><strong>Search the six-column reference table</strong><span>Look up an original reference, brand, part or family and its current WEWELDER GIN alias.</span><b aria-hidden="true">&rarr;</b></a>
         ${product.knowledgeLinks.map((link) => `<a class="product-link-card" href="${esc(link.href)}"><span>Selection resource</span><strong>${esc(link.label)}</strong><span>${esc(link.text)}</span><b aria-hidden="true">&rarr;</b></a>`).join("\n        ")}
@@ -212,6 +223,8 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
       checkedDate: product.checkedDate,
       cardLabel: product.cardLabel,
       cardText: product.cardText,
+      cardSearch,
+      cardCompact,
     };
   });
 }

@@ -18,7 +18,7 @@ const input = path.join(ROOT, inputName);
 if (!existsSync(input)) throw new Error(`Built page not found: ${inputName}`);
 let html = readFileSync(input, "utf8");
 const mime = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml" };
-const assetPath = (url) => path.join(ROOT, ...url.split("/"));
+const assetPath = (url) => { const clean = String(url).split(/[?#]/, 1)[0]; return path.join(ROOT, ...clean.split("/")); };
 
 html = html.replace(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (tag, url) => {
   if (/^(?:https?:|data:|\/)/i.test(url)) return tag;
@@ -40,8 +40,16 @@ html = html.replace(/\bsrc="(assets\/[^"]+)"/g, (attribute, url) => {
   if (!type || !existsSync(file)) throw new Error(`Missing embeddable image: ${url}`);
   return `src="data:${type};base64,${readFileSync(file).toString("base64")}"`;
 });
+html = html.replace(/<link\b[^>]*rel="(?:shortcut icon|icon|apple-touch-icon)"[^>]*href="(assets\/[^"]+)"[^>]*>/g, (tag, url) => {
+  const clean = url.split(/[?#]/, 1)[0];
+  const file = assetPath(clean);
+  const type = mime[path.extname(clean).toLowerCase()];
+  if (!type || !existsSync(file)) return tag;
+  return tag.replace(`href="${url}"`, `href="data:${type};base64,${readFileSync(file).toString("base64")}"`);
+});
 html = html.replace(/\b(href|poster)="([^"]+)"/g, (attribute, name, url) => {
-  if (/^(?:[a-z]+:|#|\/)/i.test(url)) return attribute;
+  if (/^(?:[a-z]+:|#)/i.test(url) || url.startsWith("//")) return attribute;
+  if (url.startsWith("/")) return `${name}="${SITE.replace(/\/$/, "")}${url}"`;
   return `${name}="${new URL(url, SITE).href}"`;
 });
 html = html.replace(/"(assets\/[^"]+)"/g, (_match, url) => `"${new URL(url, SITE).href}"`);

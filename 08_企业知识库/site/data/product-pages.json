@@ -80,7 +80,16 @@
         "Include TDT90016, the torch model and the required size in the RFQ so the red variant is not confused with another record."
       ],
       "compatibilityNote": "Panasonic and TDT90016 are used only to identify compatibility. No affiliation, additional torch fit or alternate length is claimed.",
-      "disambiguation": "This page covers only the red 1.0-1.2 mm x 3 m TDT90016 liner for P350A Fume Extraction. A separate local catalogue record, CN-TDT90016, describes a blue 0.8-1.0 mm x 5 m liner for P200A/P350A. The records are not merged, and no WCH mapping is claimed.",
+      "disambiguation": "This page covers only the red 1.0-1.2 mm x 3 m TDT90016 liner for P350A Fume Extraction. WTDT90016 (with a leading W) is a local draft label from an earlier standalone HTML draft, not an extra part number published on the official page. A separate catalogue record, CN-TDT90016, describes a blue 0.8-1.0 mm x 5 m liner for P200A/P350A. None of these records is merged, and no WCH mapping is claimed.",
+      "searchAliases": [
+        "WTDT90016",
+        "WTDT 90016",
+        "TDT 90016",
+        "Panasonic",
+        "P350A",
+        "liner",
+        "MIG"
+      ],
       "faqs": [
         {
           "question": "What specification does TDT90016 identify on this page?",
@@ -93,6 +102,10 @@
         {
           "question": "Is this the same as CN-TDT90016?",
           "answer": "No. The separate CN-TDT90016 catalogue record describes a blue 0.8-1.0 mm x 5 m liner for P200A/P350A. This page does not merge that record with the red 1.0-1.2 mm x 3 m P350A Fume Extraction variant."
+        },
+        {
+          "question": "What does WTDT90016 mean in an older file or quotation draft?",
+          "answer": "WTDT90016 was the leading-W label used for this liner in an earlier local product-WTDT90016.html draft. The official product page states Part number: TDT90016 and OEM reference: TDT90016, so use TDT90016 on RFQs and confirm the 1.0-1.2 mm x 3 m red liner in writing."
         },
         {
           "question": "Are other lengths, materials or torch fits confirmed?",
@@ -118,7 +131,8 @@
       ],
       "evidenceNotes": [
         "Official product introduction confirms the red steel liner, 1.0-1.2 mm size, 3 m length, TDT90016 part/OEM reference and Panasonic-type P350A Fume Extraction suitability.",
-        "The separate CN-TDT90016 details come from site/data/catalog.json lines 12300-12303 and are shown only to prevent a reference collision."
+        "The separate CN-TDT90016 details come from kb/catalog.json (CN-TDT90016 at line 12357 and TDT90016 at line 12585) and are shown only to prevent a reference collision.",
+        "The leading-W string WTDT90016 appears in an earlier local Desktop draft comment (TDT90016 -> WTDT90016); it is documented only to explain file/search aliases and is never presented as an official part number."
       ]
     },
     {
@@ -134,6 +148,15 @@
       "summary": "A WEWELDER WP-12 TIG torch listed at 500 A DC with water cooling, a standard head and 4 m or 8 m cable options. The official product text also lists a 0.5-3.2 mm range under the label Wire Sizes.",
       "cardLabel": "TIG torch",
       "cardText": "WP-12 water-cooled TIG torch, 500 A DC, standard head, with 4 m and 8 m cable options.",
+      "searchAliases": [
+        "WP12",
+        "WP 12",
+        "WP-12",
+        "TIG",
+        "torch",
+        "500A",
+        "water cooled"
+      ],
       "badges": [
         "500 A DC",
         "Water cooled",
@@ -229,6 +252,12 @@
       "summary": "A WEWELDER A81 plasma cutting torch listed with HF pilot arc, up to 80 A, air cooling and 5 m or 10 m cable options. Equipment connections and the exact consumable set should be confirmed for the intended installation.",
       "cardLabel": "Plasma cutting torch",
       "cardText": "A81 air-cooled plasma cutting torch with HF pilot arc, up to 80 A and 5 m or 10 m cable options.",
+      "searchAliases": [
+        "A81",
+        "plasma",
+        "cutting torch",
+        "80A"
+      ],
       "badges": [
         "HF pilot arc",
         "Up to 80 A",
@@ -320,6 +349,14 @@
       "summary": "The S45 consumable family is described by the official page as OEM-Standard Fit. Its detail-page title identifies electrodes, nozzles and shields; exact part references, specifications and supply scope should be confirmed against the torch.",
       "cardLabel": "Plasma consumables",
       "cardText": "S45 electrodes, nozzles and shields with OEM-standard fit; match the exact parts to the torch reference.",
+      "searchAliases": [
+        "S45",
+        "plasma",
+        "consumables",
+        "electrodes",
+        "nozzles",
+        "shields"
+      ],
       "badges": [
         "Electrodes, nozzles and shields",
         "OEM-standard fit",

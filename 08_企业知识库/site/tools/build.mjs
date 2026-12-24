@@ -1,6 +1,7 @@
 // WEWELDER GEO site builder - dev-only. Output is plain static HTML (no runtime build).
 // Run: node tools/build.mjs   (from site/)
 import { writeFileSync, mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { buildProductPages } from "./product-pages.mjs";
 import { buildReferenceIndexPage } from "./reference-index.mjs";
@@ -1841,18 +1842,17 @@ const legacyProductsPageIndex = pages.findIndex((p) => p.path === "products.html
 if (legacyProductsPageIndex !== -1) pages.splice(legacyProductsPageIndex, 1);
 pages.push(...productDetailPages, referenceIndexPage);
 const productsIndexPage = referenceIndexPage;
-const productLinkItems = productDetailPages.map((p) => {
-  const product = p.schema.find((item) => item["@type"] === "Product");
-  return `<a href="${p.path}"><strong>${escapeContent(product.name)}</strong><span>${escapeContent(p.cardText)}</span></a>`;
-}).join("\n      ");
 const productLinks = `<section class="reference-product-links" aria-labelledby="standalone-product-records">
       <div class="section-head">
         <div class="kicker">Individual product notes</div>
-        <h2 id="standalone-product-records">Four source-backed product records</h2>
+        <h2 id="standalone-product-records">Source-backed product records</h2>
         <p>Detailed, text-only records for selected WEWELDER references. Each links its published specification fields, selection checks and originating official page; no stock, price or unverified fit is implied.</p>
       </div>
       <div class="article-list">
-        ${productLinkItems}
+        ${productDetailPages.map((p) => {
+          const product = p.schema.find((item) => item["@type"] === "Product");
+          return `<a href="${p.path}" data-product-card data-search="${escapeContent(p.cardSearch)}" data-compact="${escapeContent(p.cardCompact)}"><strong>${escapeContent(product.name)}</strong><span>${escapeContent(p.cardText)}</span></a>`;
+        }).join("\n        ")}
       </div>
     </section>`;
 if (!productsIndexPage.body.includes("<!-- PRODUCT_DETAIL_LINKS -->")) throw new Error("Reference page is missing the product link slot");
@@ -1999,6 +1999,27 @@ Registered office: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang To
 Catalogue: ${MAIN}
 `, "utf8");
 writeFileSync("data/faq.json", JSON.stringify(faqSchema(ALL_FAQ), null, 2) + "\n", "utf8");
+// _headers serves /assets/* with `max-age=31536000, immutable`. Fingerprint local
+// JS/CSS references with a content hash so browsers and Cloudflare fetch updated
+// scripts/styles immediately instead of serving a year-old immutable cache entry.
+const assetVersionCache = new Map();
+const versionedAssetUrl = (url) => {
+  const [rawPath] = url.split(/[?#]/, 1);
+  const rel = rawPath.replace(/^\.\//, "").replace(/^\//, "");
+  if (!/^assets\/[^/]+\.(?:js|css)$/i.test(rel) || !existsSync(rel)) return url;
+  if (!assetVersionCache.has(rel)) {
+    assetVersionCache.set(rel, createHash("sha256").update(readFileSync(rel)).digest("hex").slice(0, 12));
+  }
+  return `${rel}?v=${assetVersionCache.get(rel)}`;
+};
+for (const file of readdirSync(".").filter((f) => f.endsWith(".html"))) {
+  const before = readFileSync(file, "utf8");
+  const after = before.replace(/\b(src|href)="([^"]+)"/g, (attribute, name, url) => {
+    if (/^(?:[a-z]+:|\/\/)/i.test(url)) return attribute;
+    return `${name}="${versionedAssetUrl(url)}"`;
+  });
+  if (after !== before) writeFileSync(file, after, "utf8");
+}
 // Always emit clean canonicals, clean sitemap <loc> values and clean internal links
 // from build.mjs itself: some deploy pipelines invoke build.mjs without a separate
 // clean_urls.mjs step. clean_urls.mjs remains idempotent for explicit pipeline runs.

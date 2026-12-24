@@ -122,7 +122,9 @@ export function buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, 
     </form>
 
     <noscript><p class="note reference-noscript">JavaScript is disabled. The complete table is shown below in brand order, without pagination. Use your browser's Find function to search it.</p></noscript>
-    <p class="note reference-empty" id="reference-empty" hidden>No references match these filters. Clear one or more filters, or contact sales with the reference you are trying to identify.</p>
+    <p class="note reference-empty" id="reference-empty" hidden>No part-number reference rows or product pages match these filters. Clear one or more filters, try a spelling variant such as WP-12 or WP12, or contact sales with the reference you are trying to identify.</p>
+
+    <!-- PRODUCT_DETAIL_LINKS -->
 
     <div class="table-wrap reference-table-wrap">
       <table class="reference-table" id="reference-table" aria-describedby="reference-caption">
@@ -147,8 +149,6 @@ ${bodyRows}
     </div>
 
     <p class="reference-machine"><a href="data/reference-index.json">Download this six-column index (JSON)</a> &middot; <a href="data/wch-cross-reference.json">Download the underlying WCH identification map (JSON)</a> &middot; <a href="contact.html">Ask us to identify a reference</a></p>
-
-    <!-- PRODUCT_DETAIL_LINKS -->
   </div>
 </section>`;
 

@@ -52,9 +52,10 @@
 .reference-notes h3{margin:0 0 6px;color:var(--navy);font-size:.86rem;letter-spacing:0}
 .reference-notes p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.6}
 .reference-machine{margin:20px 0 0;color:var(--muted);font-size:.79rem;line-height:1.8}
-.reference-product-links{margin-top:42px;padding-top:34px;border-top:1px solid var(--line)}
+.reference-product-links{margin:22px 0 24px;padding:22px 24px;border:1px solid var(--line);border-radius:11px;background:#F8FBFD}
 .reference-product-links .section-head{margin-bottom:18px}
 .reference-product-links .article-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.reference-product-links[hidden]{display:none!important}
 .reference-pager[hidden],.reference-clear[hidden],.reference-empty[hidden],.reference-noscript[hidden],.reference-table-wrap[hidden]{display:none!important}
 
 @media (max-width:960px){
@@ -81,4 +82,5 @@
   .reference-toolbar-foot .reference-status{flex:1 1 210px}
   .reference-notes>div{padding:14px}
   .reference-machine{font-size:.76rem}
+  .reference-product-links{padding:16px}
 }

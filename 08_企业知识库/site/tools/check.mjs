@@ -1,5 +1,6 @@
 // Static QA: run from site/ after build or clean_urls.  node tools/check.mjs
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const SITE = "https://geo.wewelder.com";
 const files = readdirSync(".").filter((f) => f.endsWith(".html")).sort();
@@ -89,7 +90,7 @@ for (const product of productData.products) {
   if (!h.includes(`href="${product.sourceUrl}"`) || !h.includes(product.checkedDate)) error("PRODUCT_SOURCE", f);
   if ("image" in product) error("PRODUCT_IMAGE_FIELD", f, "unexpected image field");
   if (/<(?:img|picture|source)\b/i.test(h)) error("PRODUCT_MEDIA", f, "product detail page must be text-only");
-  if (!h.includes('rel="stylesheet" href="assets/product-pages.css"')) error("PRODUCT_CSS", f);
+  if (!/rel="stylesheet" href="assets\/product-pages\.css\?v=[0-9a-f]{12}"/.test(h)) error("PRODUCT_CSS", f);
   if (!(html.get("products.html") || "").includes(`href="${pageHref(f)}"`)) error("PRODUCT_NAV", f, "not linked from Products");
   if (!readFileSync("llms.txt", "utf8").includes(pageUrl(f))) error("PRODUCT_LLMS", f);
 }
@@ -134,6 +135,49 @@ for (const [f, h] of html) {
   const thead = (phtml.match(/<thead>([\s\S]*?)<\/thead>/) || [])[1] || "";
   const ths = [...thead.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
   if (JSON.stringify(ths) !== JSON.stringify(requiredCols)) error("REFERENCE_COLUMNS", "products.html", ths.join(" | "));
+
+  // Featured product cards sit inside the search results area (before the reference
+  // table) and carry normalized search attributes for client-side filtering.
+  const productCards = [...phtml.matchAll(/<a\b[^>]*\bdata-product-card\b[^>]*>/g)].map((m) => m[0]);
+  if (productCards.length !== 4) error("PRODUCT_CARDS_COUNT", "products.html", `${productCards.length} != 4`);
+  for (const tag of productCards) {
+    if (!/\bdata-search="[^"]+"/.test(tag) || !/\bdata-compact="[a-z0-9]+"/.test(tag)) {
+      error("PRODUCT_CARD_ATTRS", "products.html", tag);
+    }
+  }
+  const panelPos = phtml.indexOf('class="reference-product-links"');
+  const tablePos = phtml.indexOf('id="reference-table"');
+  if (panelPos === -1 || tablePos === -1 || panelPos > tablePos) {
+    error("PRODUCT_CARDS_PLACEMENT", "products.html", "product cards panel must appear before the reference table");
+  }
+}
+
+// Every standalone product page cross-links to the other three product pages.
+{
+  const productPages = [...html.keys()].filter((f) => /^product-.*\.html$/.test(f) && f !== "products.html");
+  for (const file of productPages) {
+    const h = html.get(file) || "";
+    for (const other of productPages) {
+      if (other === file) continue;
+      const target = other.replace(/\.html$/, "");
+      if (!h.includes(`href="${target}"`)) error("PRODUCT_CROSS_LINK", file, `missing link to ${target}`);
+    }
+  }
+}
+
+// Local JS/CSS under /assets/* are cached immutable for 1 year (_headers); every
+// reference must carry a ?v= content-hash query matching the file bytes on disk.
+for (const [f, h] of html) {
+  for (const m of h.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
+    const url = m[1];
+    if (/^(?:[a-z]+:|\/\/)/i.test(url)) continue;
+    const [rawPath, query = ""] = url.split("?");
+    const rel = rawPath.replace(/^\.\//, "").replace(/^\//, "");
+    if (!/^assets\/[^/]+\.(?:js|css)$/i.test(rel)) continue;
+    const version = (query.match(/(?:^|&)v=([0-9a-f]{12})(?:&|$)/) || [])[1] || "";
+    const expected = createHash("sha256").update(readFileSync(rel)).digest("hex").slice(0, 12);
+    if (version !== expected) error("ASSET_VERSION", f, `${url} expected ?v=${expected}`);
+  }
 }
 
 const sm = readFileSync("sitemap.xml", "utf8");
@@ -304,7 +348,7 @@ try {
   for (const process of Object.keys(expectedProcessCounts)) if (referenceData.counts?.processes?.[process] !== expectedProcessCounts[process]) error("REFERENCE_PROCESS_COUNTS", process, `${referenceData.counts?.processes?.[process]} != ${expectedProcessCounts[process]}`);
 
   if (!products.includes('id="wch-search"') || (products.match(/id="wch-search"/g) || []).length !== 1) error("REFERENCE_PAGE", "products.html", "reference table anchor must appear exactly once");
-  if (!products.includes('href="assets/reference-index.css"') || !products.includes('src="assets/reference-index.js"')) error("REFERENCE_ASSETS", "products.html", "reference CSS or external script missing");
+  if (!/href="assets\/reference-index\.css\?v=[0-9a-f]{12}"/.test(products) || !/src="assets\/reference-index\.js\?v=[0-9a-f]{12}"/.test(products)) error("REFERENCE_ASSETS", "products.html", "reference CSS or external script missing or missing version fingerprint");
   if (!products.includes('href="data/reference-index.json"') || !products.includes('href="data/wch-cross-reference.json"')) error("REFERENCE_DOWNLOADS", "products.html", "machine-readable reference links missing");
   if (/<(?:img|picture|source)\b/i.test(products) || /data-catalog-card|document-[A-Z]\d+/.test(products)) error("REFERENCE_LEGACY_CONTENT", "products.html", "old source-doc catalogue or images remain");
   const columnHeaders = [...products.matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)].map((m) => m[1]);
@@ -319,7 +363,7 @@ try {
   if (malformedRows) error("REFERENCE_HTML_SHAPE", "products.html", `${malformedRows} rows are not blank-source six-cell rows`);
   if ((tableBody.match(/<code class="reference-gin">/g) || []).length !== expectedMapped) error("REFERENCE_HTML_GINS", "products.html", "rendered GIN count differs from mapped-row count");
   if (!products.includes('id="reference-empty"') || !products.includes('id="reference-clear"') || !products.includes('id="reference-pager"')) error("REFERENCE_CONTROLS", "products.html", "empty, clear or pager control missing");
-  if (!products.includes("No references match these filters.")) error("REFERENCE_EMPTY_COPY", "products.html");
+  if (!products.includes("No part-number reference rows or product pages match these filters.")) error("REFERENCE_EMPTY_COPY", "products.html");
   for (const product of productData.products) if (!products.includes(`href="${pageHref(`product-${product.slug}.html`)}"`)) error("REFERENCE_PRODUCT_LINK", "products.html", product.slug);
   const refJs = readFileSync("assets/reference-index.js", "utf8");
   for (const marker of ['"reference-filters"', '"reference-tbody"', "PAGE_SIZE = 25", "data-search", "history.replaceState", "URLSearchParams", "reference-clear", "reference-empty", "reference-pager"]) {

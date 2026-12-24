@@ -28,9 +28,16 @@
   var prev = document.getElementById("reference-prev");
   var next = document.getElementById("reference-next");
   var pageInfo = document.getElementById("reference-page-info");
+  var cardPanel = document.querySelector(".reference-product-links");
+  var cardElements = cardPanel ? Array.prototype.slice.call(cardPanel.querySelectorAll("[data-product-card]")) : [];
+  var cardEntries = cardElements.map(function (card) {
+    var text = card.getAttribute("data-search") || card.textContent || "";
+    return { card: card, haystack: clean(text), compact: compact(card.getAttribute("data-compact") || text) };
+  });
   var currentPage = 1;
   var filtered = entries.slice();
   var lastVisible = [];
+  var visibleProductCards = 0;
 
   function clean(value) {
     var text = String(value || "");
@@ -85,6 +92,16 @@
         return entry.haystack.indexOf(term) !== -1 || (short && entry.compact.indexOf(short) !== -1);
       });
     });
+    visibleProductCards = 0;
+    cardEntries.forEach(function (entry) {
+      var match = terms.every(function (term) {
+        var short = compact(term);
+        return entry.haystack.indexOf(term) !== -1 || (short && entry.compact.indexOf(short) !== -1);
+      });
+      entry.card.hidden = !match;
+      if (match) visibleProductCards += 1;
+    });
+    if (cardPanel) cardPanel.hidden = cardEntries.length > 0 && visibleProductCards === 0;
   }
   function render() {
     var total = filtered.length;
@@ -100,10 +117,12 @@
     if (total) {
       status.textContent = "Showing " + (start + 1).toLocaleString("en-US") + "–" + end.toLocaleString("en-US") + " of " + total.toLocaleString("en-US") + (hasFilter ? " matching" : "") + (total === 1 ? " reference row." : " reference rows.");
     } else {
-      status.textContent = "No reference rows match the current filters.";
+      status.textContent = visibleProductCards > 0
+        ? "0 matching reference rows; " + visibleProductCards + (visibleProductCards === 1 ? " product page matches" : " product pages match") + " in the panel below."
+        : "No reference rows match the current filters.";
     }
     status.setAttribute("data-result-count", String(total));
-    empty.hidden = total !== 0;
+    empty.hidden = total !== 0 || visibleProductCards > 0;
     if (tableWrap) tableWrap.hidden = total === 0;
     pager.hidden = total <= PAGE_SIZE;
     prev.disabled = currentPage <= 1;
@@ -161,6 +180,7 @@
   window.WEWELDER_REFERENCE_INDEX = {
     totalRows: allRows.length,
     visibleRows: function () { return lastVisible.slice(); },
+    visibleProductCards: function () { return visibleProductCards; },
     pageSize: PAGE_SIZE
   };
 })();
