@@ -16,6 +16,10 @@ export function cleanUrls(text) {
     if (/^(?:[a-z]+:|\/\/)/i.test(href)) return attribute;
     return `href=${quote}${href.replace(/\.html(?=$|[?#])/, "")}${quote}`;
   });
+  s = s.replace(/action=(["'])([^"']+)\1/g, (attribute, quote, action) => {
+    if (/^(?:[a-z]+:|\/\/)/i.test(action)) return attribute;
+    return `action=${quote}${action.replace(/\.html(?=$|[?#])/, "")}${quote}`;
+  });
   return s;
 }
 

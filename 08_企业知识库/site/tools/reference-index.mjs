@@ -100,7 +100,7 @@ export function buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, 
 
     <div class="note reference-definition"><strong>How to read the GIN column.</strong> Existing WCH identification references are shown as WEWELDER GIN aliases. They identify indexed references and do not confirm compatibility, stock, a production SKU or a WEWELDER catalogue item. ${(rows.length - mappedCount)} rows currently have no GIN alias; their cells are blank rather than inferred.</div>
 
-    <form class="rfq reference-toolbar" id="reference-filters" role="search" action="products.html#wch-search" method="get" novalidate>
+    <form class="rfq reference-toolbar" id="reference-filters" role="search" action="products#wch-search" method="get" novalidate>
       <div class="row reference-filter-row">
         <label class="field reference-query">Product reference, brand, part or keyword
           <input id="reference-search-input" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. 030.0145, A81 or diffuser">

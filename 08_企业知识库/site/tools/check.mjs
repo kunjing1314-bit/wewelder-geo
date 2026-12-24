@@ -108,6 +108,34 @@ for (const [raw, from] of links) {
   }
 }
 
+// Local form actions and JSON-LD URLs must also use clean canonical URLs so a
+// no-JS form GET (or a crawler reading structured data) does not hit a .html 308.
+for (const [f, h] of html) {
+  for (const m of h.matchAll(/<form\b[^>]*\baction="([^"]+)"/g)) {
+    const action = m[1];
+    if (/^(?:[a-z]+:|\/\/)/i.test(action)) continue;
+    if (/\.html(?=$|[?#])/.test(action) && f !== "404.html") error("FORM_ACTION", f, action, "local form action must use a clean URL");
+    if (!existsSync(localFile(action, f))) error("FORM_ACTION", f, action, "<- missing target");
+  }
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    for (const u of m[1].matchAll(/https:\/\/geo\.wewelder\.com\/[A-Za-z0-9._-]+\.html/g)) {
+      if (!u[0].endsWith("/404.html")) error("SCHEMA_URL", f, u[0], "schema URL must be clean, not .html");
+    }
+  }
+}
+
+// The reference index must render its full 2,214-row, 6-column table in static HTML
+// (no-JS completeness), not only inside client-side JavaScript.
+{
+  const phtml = html.get("products.html") || "";
+  const staticRows = (phtml.match(/data-reference-row/g) || []).length;
+  if (staticRows !== referenceData.rows.length) error("REFERENCE_STATIC_ROWS", "products.html", `${staticRows} != ${referenceData.rows.length}`);
+  const requiredCols = ["Reference / original source", "Brand", "Part / family", "WEWELDER GINs", "Specification", "Source"];
+  const thead = (phtml.match(/<thead>([\s\S]*?)<\/thead>/) || [])[1] || "";
+  const ths = [...thead.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  if (JSON.stringify(ths) !== JSON.stringify(requiredCols)) error("REFERENCE_COLUMNS", "products.html", ths.join(" | "));
+}
+
 const sm = readFileSync("sitemap.xml", "utf8");
 const rawLocs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const locs = rawLocs.map((u) => localFile(u.replace(/^https:\/\/[^/]+\//, ""), "index.html"));
