@@ -7,6 +7,7 @@ import { buildProductPages } from "./product-pages.mjs";
 import { buildReferenceIndexPage } from "./reference-index.mjs";
 import { applyCategoryReview } from "./category-review.mjs";
 import { runCleanUrls } from "./clean_urls.mjs";
+import { buildPublicResources } from "./public-resources.mjs";
 
 const SITE = "https://geo.wewelder.com"; // GEO static knowledge base on its own subdomain; wewelder.com apex keeps its 301 to the main site.
 const MAIN = "https://weiching-tech.com";
@@ -1943,6 +1944,8 @@ WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. i
 Email: sales@weiching-tech.com
 Telephone: +86 185 0519 6937
 Address: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China
+Public structured resources: ${SITE}/data/resource-manifest.json
+
 Catalogue: ${MAIN}/shop/
 Downloads: ${MAIN}/downloads/
 `, "utf8");
@@ -1972,6 +1975,7 @@ for (const file of readdirSync(".").filter((f) => f.endsWith(".html"))) {
 // from build.mjs itself: some deploy pipelines invoke build.mjs without a separate
 // clean_urls.mjs step. clean_urls.mjs remains idempotent for explicit pipeline runs.
 runCleanUrls(".");
+buildPublicResources();
 console.log("built", pages.length, "pages");
 
 // Self-contained, noindex hash-routed preview for doubao-html. Production remains the 14 plain HTML files above.

@@ -1,3 +1,4 @@
+import { checkPublicResources } from "./public-resources.mjs";
 // Static QA: run from site/ after build or clean_urls.  node tools/check.mjs
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -441,6 +442,9 @@ try {
   if (csvLines.length !== mappings.length + 1) error("WCH_CSV", "row count", `${csvLines.length - 1} != ${mappings.length}`);
 } catch (e) { error("WCH_DATA", "validation", e.message); }
 
+try { checkPublicResources(); } catch (e) { error("PUBLIC_RESOURCES", "validation", e.message); }
+
 console.log(warn.length ? "WARN: " + warn.join(" | ") : "no warnings");
 console.log(fail ? `FAIL ${fail} issue(s)` : `PASS ${files.length} pages, ${links.size} internal links; schema, anchors, sitemap, data and claims checked`);
 process.exit(fail ? 1 : 0);
+

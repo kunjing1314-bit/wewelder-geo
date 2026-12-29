@@ -7,7 +7,7 @@ h1: Quality control and documents you can request
 lead: What is inspected, how batch records work, and which test reports are available for a tender or supplier audit.
 keywords: RoHS report, REACH report, EMC report, welding torch quality control, CMM inspection, supplier audit
 related: quality.html, capabilities.html, knowledge-company-profile.html
-updated: 2026-12-07
+updated: 2026-12-29
 ---
 Buyers auditing a welding consumable supplier usually ask three questions: what is inspected, what records exist, and which certificates can be supplied. This page answers them for Changzhou Weicheng Machinery Co., Ltd. without overstating the evidence.
 
