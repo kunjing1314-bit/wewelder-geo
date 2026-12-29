@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0.0",
+  "generated": "2026-12-29",
+  "site": "https://geo.wewelder.com",
+  "source_policy": "Same product facts and limitations as the human-visible GEO pages; no extra model mapping, stock or compatibility claim.",
+  "record_count": 4,
+  "records": [
+    {
+      "reference": "TDT90016",
+      "name": "TDT90016 Blue Steel Liner, 0.8–1.0 mm x 5 m",
+      "canonical_url": "https://geo.wewelder.com/product-panasonic-tdt90016-liner",
+      "category": "MIG / MAG liner",
+      "summary": "The current WEWELDER Panasonic-style P350A MIG torch accessory table lists original reference TDT90016 and WEWELDER part number WCHTDT90016 as a blue steel liner, 0.8–1.0 mm x 5 m. Confirm the application and liner end fittings before ordering.",
+      "technical_specifications": [
+        {
+          "name": "Product type",
+          "value": "Blue steel liner"
+        },
+        {
+          "name": "WEWELDER part number",
+          "value": "WCHTDT90016"
+        },
+        {
+          "name": "Original / OEM reference",
+          "value": "TDT90016"
+        },
+        {
+          "name": "Listed size",
+          "value": "0.8–1.0 mm"
+        },
+        {
+          "name": "Length",
+          "value": "5 m"
+        },
+        {
+          "name": "Listed under",
+          "value": "Panasonic-style P350A MIG torch accessories"
+        },
+        {
+          "name": "Brand",
+          "value": "WEWELDER"
+        }
+      ],
+      "published_source": {
+        "url": "https://weiching-tech.com/product/panasonic-style-mig-torch-p350a/#tab-description",
+        "checked_date": "2026-12-29",
+        "scope": "Current official WEWELDER product or accessory record"
+      },
+      "selection_guidance": [
+        "Confirm the exact original reference TDT90016 or WEWELDER reference WCHTDT90016.",
+        "Verify the listed 0.8–1.0 mm size, 5 m length and existing liner end fittings.",
+        "Send the torch model, cable length and wire information; do not assume other Panasonic-style variants fit."
+      ],
+      "compatibility_limit": "The accessory listing identifies the P350A family; no additional torch fit, interchangeability or fume-extraction version is confirmed.",
+      "conflict_note": "The historical GEO draft incorrectly attributed a red 1.0–1.2 mm x 3 m liner to TDT90016. The current P350A accessory table instead lists that red liner separately as WCH124.0026 / 124.0026. It is a distinct reference, not a substitute. Earlier WTDT90016 and CN-TDT90016 labels are not current WEWELDER SKU assignments from this source.",
+      "faq": [
+        {
+          "question": "What is the current TDT90016 listing?",
+          "answer": "The P350A accessory table lists blue steel liner 0.8–1.0 mm x 5 m, original TDT90016 and WEWELDER WCHTDT90016."
+        },
+        {
+          "question": "Is the older red liner the same item?",
+          "answer": "No. The current table lists red 1.0–1.2 mm x 3 m under WCH124.0026 / 124.0026. Do not substitute without a separate fit check."
+        },
+        {
+          "question": "Does the P350A table establish all torch fits?",
+          "answer": "No. Confirm the exact torch, liner length and end fittings in the quotation."
+        }
+      ],
+      "technical_resources": [
+        {
+          "label": "MIG liner guide",
+          "url": "https://geo.wewelder.com/knowledge-mig-liners"
+        },
+        {
+          "label": "Compatibility check",
+          "url": "https://geo.wewelder.com/knowledge-compatibility-check"
+        },
+        {
+          "label": "Part-number cross-references",
+          "url": "https://geo.wewelder.com/knowledge-cross-reference-part-numbers"
+        }
+      ],
+      "commercial_note": "Main-site MOQ or lead-time values, where explicitly listed in the specification table, are published references only; actual availability, price, fit and delivery are confirmed by quotation.",
+      "source_page_content_sha256": "528b464e8337d4b63abd559f65b7d98ab673c6d634fd58d78149a39df2e8df0d"
+    },
+    {
+      "reference": "WP-12",
+      "name": "WP-12 Water-Cooled TIG Torch",
+      "canonical_url": "https://geo.wewelder.com/product-wp12-tig-torch",
+      "category": "TIG torch",
+      "summary": "The current product page lists WP-12 at 500 A DC and 100% duty cycle, with water cooling and cable options of 4 m or 8 m. Its product SKU is WCH-TIG-WP-12; conflicting tungsten ranges are not repeated as verified specifications.",
+      "technical_specifications": [
+        {
+          "name": "Model",
+          "value": "WP-12"
+        },
+        {
+          "name": "WEWELDER SKU",
+          "value": "WCH-TIG-WP-12"
+        },
+        {
+          "name": "Listed current",
+          "value": "500 A DC"
+        },
+        {
+          "name": "Listed duty cycle",
+          "value": "100%"
+        },
+        {
+          "name": "Cooling",
+          "value": "Water cooled"
+        },
+        {
+          "name": "Cable options",
+          "value": "4 m / 8 m"
+        },
+        {
+          "name": "Main-site MOQ (reference)",
+          "value": "5 pcs; confirm quotation"
+        },
+        {
+          "name": "Main-site lead time (reference)",
+          "value": "30 days; confirm quotation"
+        },
+        {
+          "name": "Brand",
+          "value": "WEWELDER"
+        }
+      ],
+      "published_source": {
+        "url": "https://weiching-tech.com/product/wp-12-tig-torch/",
+        "checked_date": "2026-12-29",
+        "scope": "Current official WEWELDER product or accessory record"
+      },
+      "selection_guidance": [
+        "Choose 4 m or 8 m cable and send the power-source and water-cooler connection details.",
+        "Confirm the tungsten size and front-end configuration before purchase because the current product page lists conflicting ranges.",
+        "The current accessory table lists WCH14N59 / 14N59 ceramic nozzle and WCH85Z14 / 85Z14 collet as examples; confirm exact order scope."
+      ],
+      "compatibility_limit": "The main product page lists the rating and duty cycle; AC rating and connector compatibility are not established. Confirm the actual production configuration.",
+      "conflict_note": "The current product page states 1.6–6.4 mm in the specifications but 0.5–3.2 mm in the Features text. The electrode range is withheld from the verified table until the main listing is corrected.",
+      "faq": [
+        {
+          "question": "What current and cooling are listed?",
+          "answer": "500 A DC, water cooled, with a listed 100% duty cycle. Confirm the actual supply specification."
+        },
+        {
+          "question": "Which cable lengths are listed?",
+          "answer": "4 m and 8 m. State the required option when requesting a quotation."
+        },
+        {
+          "question": "What tungsten range should I use?",
+          "answer": "The current main-site page contains conflicting ranges; no range is certified here. Confirm the actual torch and consumables before purchase."
+        },
+        {
+          "question": "Are all accessories supplied in the kit?",
+          "answer": "The main page lists accessory references, not an exact kit content list. Request an itemized quotation."
+        }
+      ],
+      "technical_resources": [
+        {
+          "label": "TIG torch guide",
+          "url": "https://geo.wewelder.com/knowledge-tig-torches"
+        },
+        {
+          "label": "TIG consumables",
+          "url": "https://geo.wewelder.com/knowledge-tig-consumables"
+        },
+        {
+          "label": "Compatibility check",
+          "url": "https://geo.wewelder.com/knowledge-compatibility-check"
+        }
+      ],
+      "commercial_note": "Main-site MOQ or lead-time values, where explicitly listed in the specification table, are published references only; actual availability, price, fit and delivery are confirmed by quotation.",
+      "source_page_content_sha256": "4ad6b72c72fa7113d7ecd38617ce66a03ea399a54426fa0297d13f3e2d2aa309"
+    },
+    {
+      "reference": "A81",
+      "name": "A81 Plasma Cutting Torch",
+      "canonical_url": "https://geo.wewelder.com/product-a81-plasma-torch",
+      "category": "Plasma cutting torch",
+      "summary": "The current A81 listing specifies 80 A, air cooling and a 5 m or 10 m cable. The main product page names three WEWELDER part numbers; confirm the connection, starting method and consumable selection for the intended plasma cutter.",
+      "technical_specifications": [
+        {
+          "name": "Model",
+          "value": "A81"
+        },
+        {
+          "name": "Listed current",
+          "value": "80 A"
+        },
+        {
+          "name": "Cooling",
+          "value": "Air cooled"
+        },
+        {
+          "name": "Cable options",
+          "value": "5 m / 10 m"
+        },
+        {
+          "name": "WEWELDER SKU",
+          "value": "WCH-PLA-A81"
+        },
+        {
+          "name": "Other listed part numbers",
+          "value": "WCHPAA106M-000-WB3 / WCHPAA106M-004-WB3"
+        },
+        {
+          "name": "Main-site MOQ (reference)",
+          "value": "5 pcs; confirm quotation"
+        },
+        {
+          "name": "Main-site lead time (reference)",
+          "value": "30 days; confirm quotation"
+        },
+        {
+          "name": "Brand",
+          "value": "WEWELDER"
+        }
+      ],
+      "published_source": {
+        "url": "https://weiching-tech.com/product/a81-plasma-cutting-torch/",
+        "checked_date": "2026-12-29",
+        "scope": "Current official WEWELDER product or accessory record"
+      },
+      "selection_guidance": [
+        "Choose the listed 5 m or 10 m cable option and send the required plasma cutter connection.",
+        "Confirm the arc-starting method separately, because the current main listing does not specify it.",
+        "The accessory table includes PD0105-10 (50 A) and PD0105-12 (80 A) cutting tips; confirm the exact part, current and supply scope."
+      ],
+      "compatibility_limit": "The current main listing states 80 A, air cooling and cable options. No duty cycle, arc-start method, cutting thickness, gas specification or machine compatibility list is established.",
+      "conflict_note": null,
+      "faq": [
+        {
+          "question": "What current and cooling are listed?",
+          "answer": "The current main product page lists 80 A and air cooling."
+        },
+        {
+          "question": "Which cable lengths are listed?",
+          "answer": "5 m and 10 m. Confirm the desired option and connection details."
+        },
+        {
+          "question": "Is HF pilot arc confirmed?",
+          "answer": "The current main product page does not specify the arc-starting method. Confirm it against your cutter before ordering."
+        },
+        {
+          "question": "Are the listed numbers interchangeable?",
+          "answer": "The three product references are listed together, but the main page does not assign a unique cable configuration to each. Confirm the exact code in your quotation."
+        }
+      ],
+      "technical_resources": [
+        {
+          "label": "Plasma consumables",
+          "url": "https://geo.wewelder.com/knowledge-plasma-consumables"
+        },
+        {
+          "label": "Plasma cut quality",
+          "url": "https://geo.wewelder.com/knowledge-plasma-cut-quality"
+        },
+        {
+          "label": "Compatibility check",
+          "url": "https://geo.wewelder.com/knowledge-compatibility-check"
+        }
+      ],
+      "commercial_note": "Main-site MOQ or lead-time values, where explicitly listed in the specification table, are published references only; actual availability, price, fit and delivery are confirmed by quotation.",
+      "source_page_content_sha256": "c60e1fcb0067e514f08c1df370ba83a80dd08ba3d25ddf05f6c9438e88b183de"
+    },
+    {
+      "reference": "S45",
+      "name": "S45 Plasma Consumables",
+      "canonical_url": "https://geo.wewelder.com/product-s45-plasma-consumables",
+      "category": "Plasma consumables",
+      "summary": "The current WEWELDER listing identifies S45 plasma consumables under SKU WCH-CON-PLA-S45. It discusses replacement electrodes and nozzles and matching removed-component dimensions. The listing does not define a complete set or exact part options.",
+      "technical_specifications": [
+        {
+          "name": "Product family",
+          "value": "S45 plasma consumables"
+        },
+        {
+          "name": "WEWELDER SKU",
+          "value": "WCH-CON-PLA-S45"
+        },
+        {
+          "name": "Listed use",
+          "value": "S45 plasma cutting torches"
+        },
+        {
+          "name": "Parts discussed",
+          "value": "Electrodes and nozzles; check shield and retaining parts"
+        },
+        {
+          "name": "Main-site MOQ (reference)",
+          "value": "5 pcs; confirm quotation"
+        },
+        {
+          "name": "Main-site lead time (reference)",
+          "value": "30 days; confirm quotation"
+        },
+        {
+          "name": "Brand",
+          "value": "WEWELDER"
+        }
+      ],
+      "published_source": {
+        "url": "https://weiching-tech.com/product/s45-plasma-consumables/",
+        "checked_date": "2026-12-29",
+        "scope": "Current official WEWELDER product or accessory record"
+      },
+      "selection_guidance": [
+        "Provide the S45 torch model and original wear-part reference.",
+        "Match the removed part and its dimensions; select nozzle bore for actual cutting current.",
+        "State required individual part types and quantities. Set contents and exact specifications must be confirmed before order."
+      ],
+      "compatibility_limit": "The current page does not list exact part options, set contents, individual sizes, materials or pack quantities. Do not infer a complete set or claim fit for other torches.",
+      "conflict_note": null,
+      "faq": [
+        {
+          "question": "Which torch family is named?",
+          "answer": "The current product page identifies S45 plasma cutting torches."
+        },
+        {
+          "question": "Which parts are discussed?",
+          "answer": "Electrodes and nozzles are described; shield and retaining items should also be checked during service. Confirm the exact parts for quotation."
+        },
+        {
+          "question": "Is a kit or accessory list defined?",
+          "answer": "No. The product page does not list individual product options or kit contents."
+        },
+        {
+          "question": "What are the listed commercial references?",
+          "answer": "The page lists MOQ 5 pcs and lead time 30 days; confirm current availability and terms in the quotation."
+        }
+      ],
+      "technical_resources": [
+        {
+          "label": "Plasma consumables",
+          "url": "https://geo.wewelder.com/knowledge-plasma-consumables"
+        },
+        {
+          "label": "Compatibility check",
+          "url": "https://geo.wewelder.com/knowledge-compatibility-check"
+        },
+        {
+          "label": "Part-number cross-references",
+          "url": "https://geo.wewelder.com/knowledge-cross-reference-part-numbers"
+        }
+      ],
+      "commercial_note": "Main-site MOQ or lead-time values, where explicitly listed in the specification table, are published references only; actual availability, price, fit and delivery are confirmed by quotation.",
+      "source_page_content_sha256": "736577a52a10da3f58964c0942dd3f4dc43189772c4990d68c79d82d500f860e"
+    }
+  ]
+}

@@ -68,5 +68,7 @@ WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. i
 Email: sales@weiching-tech.com
 Telephone: +86 185 0519 6937
 Address: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China
+Public structured resources: https://geo.wewelder.com/data/resource-manifest.json
+
 Catalogue: https://weiching-tech.com/shop/
 Downloads: https://weiching-tech.com/downloads/

@@ -7,7 +7,7 @@ h1: Company profile: Changzhou Weicheng Machinery Co., Ltd.
 lead: The legal entity, brand and product scope behind WEWELDER, in one citable page.
 keywords: Changzhou Weicheng Machinery, WEWELDER, welding torch manufacturer, Changzhou, company profile
 related: about.html, brand.html, knowledge-quality-and-test-reports.html
-updated: 2026-12-07
+updated: 2026-12-29
 ---
 Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司) is a manufacturer and exporter of MIG/MAG, TIG and plasma welding torches, torch parts and consumables. It is based in Changzhou, Jiangsu, China, and sells under the welding brand WEWELDER®.
 

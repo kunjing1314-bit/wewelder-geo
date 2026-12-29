@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "generated": "2026-12-29",
+  "canonical_url": "https://geo.wewelder.com/data/resource-manifest.json",
+  "site": "https://geo.wewelder.com",
+  "source_policy": "Public machine-readable representations of the same human-visible site. No hidden bot-only claims, private records, inventory or ranking promises.",
+  "resources": [
+    {
+      "path": "/data/product-details.json",
+      "url": "https://geo.wewelder.com/data/product-details.json",
+      "content_type": "application/json",
+      "description": "Four source-aligned detailed product records",
+      "bytes": 15487,
+      "sha256": "b2c93b78f9ec70aa57a04e8e98ab91ef0d2bbbeed8b030f2068a15f38473692f"
+    },
+    {
+      "path": "/data/technical-knowledge.json",
+      "url": "https://geo.wewelder.com/data/technical-knowledge.json",
+      "content_type": "application/json",
+      "description": "Full public article and guide content, FAQ and glossary",
+      "bytes": 344600,
+      "sha256": "cda9c06d1615baa403234f5d309920ac367912f689db5e543d0f12f8501a4f6a"
+    },
+    {
+      "path": "/data/product-pages.json",
+      "url": "https://geo.wewelder.com/data/product-pages.json",
+      "content_type": "application/json",
+      "description": "Existing maintained product-page data",
+      "bytes": 19007,
+      "sha256": "4e21de5388c7a8a8e68dd16ddc24ef3d0737b8c412073017d9cb393d1690c7af"
+    },
+    {
+      "path": "/data/reference-index.json",
+      "url": "https://geo.wewelder.com/data/reference-index.json",
+      "content_type": "application/json",
+      "description": "Reference-only OEM and GIN index; not confirmed inventory",
+      "bytes": 740793,
+      "sha256": "3153710644e1eba6a763227b02c5529c5d911d16fc0ef55fd1e6175048c8834d"
+    },
+    {
+      "path": "/data/wch-cross-reference.json",
+      "url": "https://geo.wewelder.com/data/wch-cross-reference.json",
+      "content_type": "application/json",
+      "description": "Existing WCH mapping data",
+      "bytes": 3475328,
+      "sha256": "0e2fdcff39cce4a45a37707ceda2f4cc443b79134b1559b60ffe741d44df6a0e"
+    },
+    {
+      "path": "/data/wch-cross-reference.csv",
+      "url": "https://geo.wewelder.com/data/wch-cross-reference.csv",
+      "content_type": "text/csv",
+      "description": "Existing WCH mapping CSV",
+      "bytes": 1709936,
+      "sha256": "5ff854fa4a7e7a3012a0fdc7268206f4f0e6d9d32accd73691f8585beebcdf8b"
+    },
+    {
+      "path": "/data/company.json",
+      "url": "https://geo.wewelder.com/data/company.json",
+      "content_type": "application/json",
+      "description": "Public company identity",
+      "bytes": 5319,
+      "sha256": "d95356c257d9f332f5d51dc1e47b4a731895034a5f83842bdee10133ae84c913"
+    },
+    {
+      "path": "/data/content.json",
+      "url": "https://geo.wewelder.com/data/content.json",
+      "content_type": "application/json",
+      "description": "Existing published guide and FAQ source",
+      "bytes": 41702,
+      "sha256": "2f6dd9b3f0e2c8ac6556bcf4afd37c9c985db919e336320a3d078ac1fb2bdaf9"
+    },
+    {
+      "path": "/data/knowledge.json",
+      "url": "https://geo.wewelder.com/data/knowledge.json",
+      "content_type": "application/json",
+      "description": "Public knowledge index and glossary",
+      "bytes": 25244,
+      "sha256": "757223dd88c49a3edb8d3dcdf1484670bef8a78ca5bfa4833316fad6836903d6"
+    },
+    {
+      "path": "/data/faq.json",
+      "url": "https://geo.wewelder.com/data/faq.json",
+      "content_type": "application/json",
+      "description": "Public FAQ structured data",
+      "bytes": 8094,
+      "sha256": "d5cc9cac42df438896b01ad4f86aea9553fff60996bd5dd4e30bf50b7275d29e"
+    },
+    {
+      "path": "/feed.xml",
+      "url": "https://geo.wewelder.com/feed.xml",
+      "content_type": "application/rss+xml",
+      "description": "Published public updates",
+      "bytes": 19426,
+      "sha256": "82a1a209dfdae125f8bf3329e9c65f7ac61486c3e6dfd774a48773f2cc972ca3"
+    },
+    {
+      "path": "/llms.txt",
+      "url": "https://geo.wewelder.com/llms.txt",
+      "content_type": "text/plain",
+      "description": "Public site summary",
+      "bytes": 3898,
+      "sha256": "7447368f994bd56da262294ecfa00aa8efbe879da0deedc7338df73ad9dbaac1"
+    }
+  ],
+  "canonical_pages": {
+    "products": [
+      "https://geo.wewelder.com/product-panasonic-tdt90016-liner",
+      "https://geo.wewelder.com/product-wp12-tig-torch",
+      "https://geo.wewelder.com/product-a81-plasma-torch",
+      "https://geo.wewelder.com/product-s45-plasma-consumables"
+    ],
+    "articles": [
+      "https://geo.wewelder.com/knowledge-company-profile",
+      "https://geo.wewelder.com/knowledge-quality-and-test-reports",
+      "https://geo.wewelder.com/knowledge-oem-private-label",
+      "https://geo.wewelder.com/knowledge-mig-contact-tips",
+      "https://geo.wewelder.com/knowledge-mig-gas-nozzles",
+      "https://geo.wewelder.com/knowledge-mig-diffusers-insulators",
+      "https://geo.wewelder.com/knowledge-mig-liners",
+      "https://geo.wewelder.com/knowledge-mig-torch-bodies",
+      "https://geo.wewelder.com/knowledge-tig-torches",
+      "https://geo.wewelder.com/knowledge-tig-consumables",
+      "https://geo.wewelder.com/knowledge-plasma-consumables",
+      "https://geo.wewelder.com/knowledge-robotic-torch-parts",
+      "https://geo.wewelder.com/knowledge-welding-cables",
+      "https://geo.wewelder.com/knowledge-compatibility-check",
+      "https://geo.wewelder.com/knowledge-cross-reference-part-numbers",
+      "https://geo.wewelder.com/knowledge-contact-tip-wear",
+      "https://geo.wewelder.com/knowledge-porosity-troubleshooting",
+      "https://geo.wewelder.com/knowledge-wire-feed-troubleshooting",
+      "https://geo.wewelder.com/knowledge-torch-overheating",
+      "https://geo.wewelder.com/knowledge-plasma-cut-quality",
+      "https://geo.wewelder.com/knowledge-stock-spares-planning",
+      "https://geo.wewelder.com/knowledge-moq-lead-time-samples",
+      "https://geo.wewelder.com/knowledge-shipping-packaging-terms",
+      "https://geo.wewelder.com/knowledge-rfq-checklist",
+      "https://geo.wewelder.com/knowledge-oem-part-number-formats",
+      "https://geo.wewelder.com/knowledge-identify-mig-torch"
+    ],
+    "guides": [
+      "https://geo.wewelder.com/guide-mig-contact-tip-rfq-checklist",
+      "https://geo.wewelder.com/guide-mig-contact-tip",
+      "https://geo.wewelder.com/guide-mig-torch-consumables",
+      "https://geo.wewelder.com/guide-mig-torch-selection",
+      "https://geo.wewelder.com/guide-plasma-consumable-life-lot-comparison",
+      "https://geo.wewelder.com/guide-tig-gas-lens-kit-ordering",
+      "https://geo.wewelder.com/guide-welding-consumable-compatibility"
+    ],
+    "faq": "https://geo.wewelder.com/faq",
+    "glossary": "https://geo.wewelder.com/glossary",
+    "company": "https://geo.wewelder.com/company",
+    "reference_index": "https://geo.wewelder.com/products",
+    "knowledge_index": "https://geo.wewelder.com/knowledge"
+  },
+  "primary_portal": {
+    "home": "https://weiching-tech.com/",
+    "product_catalogue": "https://weiching-tech.com/shop/",
+    "downloads": "https://weiching-tech.com/downloads/",
+    "quote": "https://weiching-tech.com/contact/#quote"
+  }
+}
