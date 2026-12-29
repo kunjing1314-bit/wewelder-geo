@@ -11,7 +11,7 @@
     "name": "WEWELDER",
     "logo": "https://www.wewelder.com/assets/og-image.png"
   },
-  "description": "Manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China, exporting more than 15,000 active items to 25 countries.",
+  "description": "Manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China, exporting more than 15,000 active items to 15 countries.",
   "foundingLocation": { "@type": "Place", "name": "Changzhou, Jiangsu, China" },
   "address": {
     "@type": "PostalAddress",

@@ -172,7 +172,7 @@ pages.push({
   body: `
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Changzhou, Jiangsu, China &middot; 25 countries</span>
+    <span class="eyebrow">Changzhou, Jiangsu, China &middot; 15 countries</span>
     <h1>MIG, TIG and plasma welding torches and consumables</h1>
     <p class="lead">Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER&reg;. Official website: <a href="${mainLink("", "home-entity")}" style="color:#fff;text-decoration:underline">https://www.weiching-tech.com</a>.</p>
     <div class="actions">
@@ -200,7 +200,7 @@ pages.push({
   <div class="wrap">
     <div class="grid g4">
       <div class="stat"><b>15,000+</b><span>active items in regular production</span></div>
-      <div class="stat"><b>25</b><span>export countries</span></div>
+      <div class="stat"><b>15</b><span>export countries</span></div>
       <div class="stat"><b>6</b><span>product families, from torches to moulded parts</span></div>
       <div class="stat"><b>24 h</b><span>quotation response on business days</span></div>
     </div>
@@ -272,7 +272,7 @@ pages.push({
   title: "About WEWELDER and Changzhou Weicheng Machinery",
   description: "Profile of Changzhou Weicheng Machinery Co., Ltd., maker of WEWELDER welding torches: facilities, markets, registration and contact details.",
   h1: "The company behind WEWELDER&reg;",
-  lead: "A welding consumables and torch parts manufacturer in Changzhou, Jiangsu - supplying distributors and equipment makers in 25 countries.",
+  lead: "A welding consumables and torch parts manufacturer in Changzhou, Jiangsu - supplying distributors and equipment makers in 15 countries.",
   crumb: '<a href="index.html">Home</a> / About',
   body: `
 <section class="block">
@@ -291,7 +291,7 @@ pages.push({
         <tr><th>Brand</th><td>WEWELDER&reg;</td></tr>
         <tr><th>Location</th><td>Changzhou, Jiangsu, China</td></tr>
         <tr><th>Products</th><td>MIG / TIG / plasma torches and consumables</td></tr>
-        <tr><th>Markets</th><td>25 countries</td></tr>
+        <tr><th>Markets</th><td>15 countries</td></tr>
         <tr><th>Trade terms</th><td>FOB Shanghai / Ningbo; EXW on request</td></tr>
       </table>
     </aside>
@@ -1400,7 +1400,7 @@ const FAQ = [
   ["Can you produce under our brand?", "Yes. Private label and OEM production are core services: your logo on the part and packing, your carton artwork, and batch traceability."],
   ["Do you make custom parts?", "Yes, for OEM quantities. Send a drawing, a 3D model or a sample; we quote tooling separately where needed and provide a first-article report."],
   ["Do you supply complete torches or only parts?", "Both. We supply torch bodies, front ends and complete torch kits, as well as individual consumables."],
-  ["Which markets do you ship to?", "We export to 25 countries across Europe, the Middle East, Southeast Asia, South America and North America."],
+  ["Which markets do you ship to?", "We export to 15 countries across Europe, the Middle East, Southeast Asia, South America and North America."],
   ["How do I verify a genuine WEWELDER part?", "Check that the quotation comes from an @weiching-tech.com address, that the part carries a WEWELDER item code, and that the packing label shows the manufacturing company name. See the Brand page."],
   ["Is czwchg.com your website?", "No. We do not operate czwchg.com. Our official sites are weiching-tech.com and wewelder.com. See the Brand page for details."],
 ];
@@ -1925,7 +1925,7 @@ ${llmsKnowledgeLinks}${llmsGuideLinks}
 ## Key facts
 
 - Products: MIG/MAG, TIG and plasma torches and consumables, robotic parts, welding cables, moulded parts.
-- Range: 15,000+ active items; exports to 25 countries.
+- Range: 15,000+ active items; exports to 15 countries.
 - Compatibility: parts fit common TBi-, ESAB-, Binzel-, Fronius-, Miller-, Lincoln-, Kemppi- and Tweco-style systems.
 - Terms: FOB Shanghai or Ningbo; EXW available. MOQ and lead time confirmed per quotation.
 - Reports: RoHS, REACH and EMC reports for relevant families on request.
