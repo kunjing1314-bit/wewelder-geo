@@ -55,7 +55,7 @@ const companyDefaults = {
   capabilities:
     "Torch assembly and consumable manufacturing for MIG, TIG and plasma; compatible replacements for Tweco, ESAB, Binzel, Fronius, Kemppi, Lincoln, Miller, Panasonic, OTC, Bernard, TBI, Trafimet and other major platforms; OEM and private label production.",
   quality: "RoHS, REACH and EMC test reports available on request. No ISO or CE certificates are claimed.",
-  markets: "25+ countries (company figure, to be confirmed)",
+  markets: "15 countries (company-confirmed figure)",
   differentiators: aboutParas.join("\n\n").slice(0, 1200),
 };
 

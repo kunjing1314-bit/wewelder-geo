@@ -39,7 +39,7 @@ The product scope covers six families:
 5. **Welding cables and accessories** - copper and aluminium cable assemblies, lugs and connectors, supplied with a cable partner.
 6. **Injection-moulded components** - insulators, handles and other moulded parts supplied to drawing through qualified partner capacity.
 
-The active range is described as more than 15,000 items, and the company exports to 25 countries. Buyers are welding equipment OEMs, industrial and welding distributors, automation integrators, and MRO or repair service providers.
+The active range is described as more than 15,000 items, and the company exports to 15 countries. Buyers are welding equipment OEMs, industrial and welding distributors, automation integrators, and MRO or repair service providers.
 
 ## What the company does not make
 

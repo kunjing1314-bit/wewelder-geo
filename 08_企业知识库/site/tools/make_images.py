@@ -31,7 +31,7 @@ f_small = f("segoeui.ttf", 26)
 f_eyebrow = f("seguisb.ttf", 24)
 
 # eyebrow
-d.text((80, 92), "CHANGZHOU, CHINA  ·  25 COUNTRIES", font=f_eyebrow, fill="#4EBFE2")
+d.text((80, 92), "CHANGZHOU, CHINA  ·  15 COUNTRIES", font=f_eyebrow, fill="#4EBFE2")
 
 # logo
 d.text((76, 150), "WEWELDER", font=f_logo, fill="#FFFFFF")
