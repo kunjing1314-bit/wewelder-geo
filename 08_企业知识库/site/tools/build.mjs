@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { buildProductPages } from "./product-pages.mjs";
 import { buildReferenceIndexPage } from "./reference-index.mjs";
+import { applyCategoryReview } from "./category-review.mjs";
 import { runCleanUrls } from "./clean_urls.mjs";
 
 const SITE = "https://geo.wewelder.com"; // GEO static knowledge base on its own subdomain; wewelder.com apex keeps its 301 to the main site.
@@ -1432,6 +1433,7 @@ pages.push({
 /* -------------------------------- CONTACT --------------------------------- */
 pages.push({
   path: "contact.html",
+  extraScript: "assets/product-rfq.js",
   nav: "",
   title: "Contact WEWELDER - request a quotation",
   description: "Contact Changzhou Weicheng Machinery Co., Ltd. for welding torch quotations. Email sales@weiching-tech.com or send a part list through the form.",
@@ -1760,6 +1762,7 @@ if (productDetailPages.some((p) => /<img\b|image:|"image"\s*:/.test(p.body + JSO
   throw new Error("Stand-alone product records must not publish photographs or image metadata");
 }
 const referenceIndexPage = buildReferenceIndexPage({ KB_PATH, SITE, ORG_ID, escapeContent, breadcrumbSchema });
+applyCategoryReview(pages, referenceIndexPage.referenceData, escapeContent);
 if (pages.some((p) => p.path === "products.html")) throw new Error("Duplicate products.html page registration");
 pages.push(...productDetailPages, referenceIndexPage);
 const productsIndexPage = referenceIndexPage;

@@ -75,7 +75,12 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
     const esc = escapeContent;
     const officialMainLink = mainLink("", `product-${product.slug}`);
     const faqPairs = product.faqs.map((faq) => [faq.question, faq.answer]);
-    const relatedProducts = DATA.products.filter((other) => other.slug !== product.slug);
+    // Only same process where a separately listed family is relevant as a navigation aid, never interchangeability.
+    const process = product.eyebrow.toLowerCase().includes("plasma") ? "Plasma" : product.eyebrow.toLowerCase().includes("tig") ? "TIG" : "MIG / MAG";
+    const relatedProducts = DATA.products.filter((other) => other.slug !== product.slug && process === "Plasma" && other.eyebrow.toLowerCase().includes("plasma"));
+    const categoryRoute = process === "Plasma" ? "plasma-consumables.html" : process === "TIG" ? "tig-torches.html" : "mig-consumables.html";
+    const rfqLink = "contact.html?model=" + encodeURIComponent(product.mpn);
+    const sourceDate = checkedDateLabel(product.checkedDate);
     const cardSearch = [product.mpn, product.name, product.cardText, ...(product.searchAliases || [])].join(" ").toLowerCase();
     const cardCompact = cardSearch.replace(/[^a-z0-9]/g, "");
 
@@ -86,6 +91,7 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
       <nav class="product-breadcrumbs" aria-label="Breadcrumb">
         <a href="index.html">Home</a><span aria-hidden="true">/</span>
         <a href="products.html">Products</a><span aria-hidden="true">/</span>
+        <a href="${categoryRoute}">${esc(process)}</a><span aria-hidden="true">/</span>
         <span aria-current="page">${esc(product.name)}</span>
       </nav>
       <div class="product-hero-grid">
@@ -97,12 +103,19 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
             ${product.badges.map((badge) => `<li>${esc(badge)}</li>`).join("\n            ")}
           </ul>
           <div class="product-actions">
-            <a class="product-button product-button-primary" href="contact.html">Request a quote <span aria-hidden="true">&rarr;</span></a>
-            <a class="product-button product-button-light" href="${esc(product.sourceUrl)}" target="_blank" rel="noopener noreferrer">View official product <span aria-hidden="true">&nearr;</span></a>
+            <a class="product-button product-button-primary" href="${rfqLink}">Request a quote <span aria-hidden="true">&rarr;</span></a>
+            <a class="product-button product-button-light" href="${esc(product.sourceUrl)}" target="_blank" rel="noopener noreferrer">WEWELDER product source <span aria-hidden="true">&nearr;</span></a>
             <a class="product-button product-button-dark" href="products.html#wch-search">Search all part numbers <span aria-hidden="true">&rarr;</span></a>
           </div>
           <p class="product-reference">Model / reference <strong>${esc(product.mpn)}</strong><span>WEWELDER / weiching-tech</span></p>
         </div>
+        <aside class="product-hero-index" aria-label="Product identification">
+          <span class="product-index-label">PRODUCT REFERENCE</span>
+          <strong>${esc(product.mpn)}</strong>
+          <span class="product-index-category">${esc(product.cardLabel)}</span>
+          <div class="product-index-source"><span>Source verified</span><time datetime="${esc(product.checkedDate)}">${esc(sourceDate)}</time></div>
+          <a href="#product-specifications">View technical specifications <span aria-hidden="true">↓</span></a>
+        </aside>
       </div>
     </div>
   </section>
@@ -113,7 +126,7 @@ export function buildProductPages({ SITE, MAIN, ORG_ID, mainLink, escapeContent,
         <div class="product-section-heading">
           <p class="product-kicker">Source-backed product data</p>
           <h2 id="product-specifications">Verified specifications</h2>
-          <p>Only fields stated on the official detail page are listed. Unpublished values are not inferred from category data.</p>
+          <p>Published values for this exact product record. Confirm options and fit before ordering.</p>
         </div>
         <table class="product-spec-table">
           <tbody>
@@ -127,7 +140,7 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
         <h2 id="product-selection">${esc(product.selectionTitle)}</h2>
         <ul>${product.selectionPoints.map((point) => `<li>${esc(point)}</li>`).join("\n          ")}</ul>
         <p class="product-selection-note">${esc(product.compatibilityNote)}</p>
-        <a class="product-text-link" href="contact.html">Check this product for my application <span aria-hidden="true">&rarr;</span></a>
+        <a class="product-text-link" href="${rfqLink}">Check this product for my application <span aria-hidden="true">&rarr;</span></a>
       </aside>
     </div>
   </section>
@@ -137,20 +150,21 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
       <div class="product-source">
         <div>
           <p class="product-kicker">Evidence and official channels</p>
-          <p>Product text checked <time datetime="${esc(product.checkedDate)}">${esc(checkedDateLabel(product.checkedDate))}</time>. Use the official source for the originating record and contact WEWELDER to confirm the exact order specification.</p>
+          <p>Source: WEWELDER main-site product record · checked <time datetime="${esc(product.checkedDate)}">${esc(checkedDateLabel(product.checkedDate))}</time>. Compare the published product record and confirm the order specification.</p>
         </div>
-        <a class="product-button product-button-outline" href="${esc(product.sourceUrl)}" target="_blank" rel="noopener noreferrer">View official product <span aria-hidden="true">&nearr;</span></a>
+        <a class="product-button product-button-outline" href="${esc(product.sourceUrl)}" target="_blank" rel="noopener noreferrer">WEWELDER product source <span aria-hidden="true">&nearr;</span></a>
       </div>
       <div class="product-section-heading product-resources-heading">
         <p class="product-kicker">Continue with product selection</p>
-        <h2 id="product-resources">Related products and compatibility guidance</h2>
+        <h2 id="product-resources">Selection resources &amp; product records</h2>
       </div>
-      <h3 class="product-subhead">Related product pages</h3>
+      ${relatedProducts.length ? `<h3 class="product-subhead">Other ${esc(process)} records (not substitutes)</h3>
       <div class="product-link-grid product-link-grid-3">
         ${relatedProducts.map((other) => `<a class="product-link-card" href="product-${esc(other.slug)}.html"><span>${esc(other.cardLabel)}</span><strong>${esc(other.name)}</strong><span>${esc(other.cardText)}</span><b aria-hidden="true">&rarr;</b></a>`).join("\n        ")}
-      </div>
+      </div>` : ""}
       <h3 class="product-subhead">Selection and cross-reference resources</h3>
       <div class="product-link-grid">
+        <a class="product-link-card" href="${categoryRoute}"><span>${esc(process)} category</span><strong>Browse ${esc(process)} product family</strong><span>See product categories and selection information.</span><b aria-hidden="true">&rarr;</b></a>
         <a class="product-link-card" href="products.html#wch-search"><span>WEWELDER part-number index</span><strong>Search the six-column reference table</strong><span>Look up an original reference, brand, part or family and its current WEWELDER GIN.</span><b aria-hidden="true">&rarr;</b></a>
         ${product.knowledgeLinks.map((link) => `<a class="product-link-card" href="${esc(link.href)}"><span>Selection resource</span><strong>${esc(link.label)}</strong><span>${esc(link.text)}</span><b aria-hidden="true">&rarr;</b></a>`).join("\n        ")}
       </div>
@@ -178,7 +192,7 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
         <p>Send the model or reference, equipment details and required options. Price, MOQ, availability and lead time are confirmed only in the quotation; none is assumed on this page.</p>
       </div>
       <div class="product-rfq-actions">
-        <a class="product-button product-button-primary" href="contact.html">Request a quote <span aria-hidden="true">&rarr;</span></a>
+        <a class="product-button product-button-primary" href="${rfqLink}">Request a quote <span aria-hidden="true">&rarr;</span></a>
         <a class="product-button product-button-dark" href="${esc(officialMainLink)}" target="_blank" rel="noopener noreferrer">WEWELDER main website <span aria-hidden="true">&nearr;</span></a>
       </div>
     </div>
@@ -193,7 +207,6 @@ ${product.disambiguation ? `        <aside class="product-disambiguation"><stron
       description: product.description,
       mpn: product.mpn,
       brand: { "@type": "Brand", name: "WEWELDER" },
-      manufacturer: { "@id": ORG_ID },
       url,
       additionalProperty: product.specs.map((spec) => ({
         "@type": "PropertyValue",

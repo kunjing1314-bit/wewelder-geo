@@ -176,3 +176,34 @@
   .product-lead,.product-rfq p:last-child{color:#333}
   .product-section{padding:28px 0}
 }
+
+/* Review refinement: compact technical product hero with an identification panel,
+   no photography or faux imagery; preserve existing headings, palette, and breakpoints. */
+.product-hero:after{display:none}
+.product-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);align-items:center;gap:48px;padding:42px 0 46px}
+.product-hero-copy{max-width:none}
+.product-page .product-hero h1{max-width:25ch;font-size:clamp(2.15rem,4vw,3.32rem)}
+.product-hero-index{display:grid;gap:10px;min-width:0;padding:25px 24px;border:1px solid rgba(174,207,221,.34);border-top:3px solid var(--product-orange-bright);border-radius:4px;background:rgba(255,255,255,.045)}
+.product-index-label{color:#adc6d2;font-size:.69rem;letter-spacing:.12em;font-weight:700}
+.product-hero-index strong{font-size:clamp(1.5rem,3vw,2.05rem);font-variant-numeric:tabular-nums;color:#fff;line-height:1.2;overflow-wrap:anywhere;letter-spacing:.02em}
+.product-index-category{color:#e2edf2;font-size:.87rem}
+.product-index-source{margin-top:10px;padding-top:14px;border-top:1px solid rgba(174,207,221,.24);display:grid;gap:2px}
+.product-index-source span{color:#a9c4d0;font-size:.76rem}
+.product-index-source time{color:#fff;font-size:.87rem;font-variant-numeric:tabular-nums}
+.product-hero-index a{color:#f6c177;text-decoration:underline;text-underline-offset:4px;font-size:.83rem;font-weight:650;margin-top:6px}
+.product-spec-table td{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.product-link-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product-link-card{min-height:145px}
+.product-link-card strong{font-size:.96rem}
+.product-page :where([id]){scroll-margin-top:90px}
+@media(max-width:960px){.product-hero-grid{grid-template-columns:minmax(0,1fr) minmax(220px,.42fr);gap:30px}.product-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.product-hero-grid{grid-template-columns:1fr;gap:20px;padding:30px 0 38px}.product-hero-index{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 16px;padding:16px}.product-index-label{grid-column:1}.product-hero-index strong{grid-column:1;grid-row:2}.product-index-category{grid-column:1;grid-row:3}.product-index-source{grid-column:2;grid-row:1 / span 2;margin:0;padding:0 0 0 13px;border-top:0;border-left:1px solid rgba(174,207,221,.24)}.product-hero-index a{grid-column:2;grid-row:3;margin:0;font-size:.75rem}}
+@media(max-width:560px){.product-page .product-hero h1{font-size:clamp(1.9rem,9vw,2.45rem)}.product-link-grid{grid-template-columns:1fr}.product-link-card{min-height:0}}
+
+.category-review .category-records{display:grid;gap:12px}.category-review .category-records .product-link-card{min-height:0}.category-review .category-records .product-link-card>b{margin-top:0}
+.category-table-wrap{overflow:auto;border:1px solid var(--product-line);background:#fff;border-radius:5px}
+.category-index-table{width:100%;border-collapse:collapse;font-size:.84rem;line-height:1.55}.category-index-table :is(th,td){padding:13px 15px;text-align:left;vertical-align:top;border-bottom:1px solid var(--product-line)}
+.category-index-table th{background:#e6eef3;color:var(--product-navy);font-size:.76rem;white-space:nowrap}
+.category-index-table td{overflow-wrap:anywhere}.category-index-table td a{color:var(--product-orange);text-decoration:underline;text-underline-offset:3px}.category-index-table td small{display:block;color:var(--product-muted);font-size:.73rem;margin-top:4px}
+.category-foot-note{margin:13px 0;color:var(--product-muted);font-size:.79rem}
+@media(max-width:560px){.category-index-table,.category-index-table tbody,.category-index-table tr,.category-index-table td{display:block;width:100%;box-sizing:border-box}.category-index-table thead{display:none}.category-index-table tr{padding:12px 14px;border-bottom:1px solid var(--product-line)}.category-index-table td{padding:5px 0;border:0}.category-index-table td:before{display:block;font-size:.68rem;text-transform:uppercase;color:var(--product-muted);font-weight:650}.category-index-table td:nth-child(1):before{content:"Original reference"}.category-index-table td:nth-child(2):before{content:"Part / family"}.category-index-table td:nth-child(3):before{content:"Indexed specification"}.category-index-table td:nth-child(4):before{content:"WCH GIN in index"}}

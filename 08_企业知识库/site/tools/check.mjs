@@ -167,15 +167,31 @@ for (const [f, h] of html) {
   if (pageUrl("products.html") === `${SITE}/products` && referenceData.url !== `${SITE}/products`) error("REFERENCE_JSON_URL", referenceData.url);
 }
 
-// Every standalone product page cross-links to the other three product pages.
+// Detail pages must link to their relevant process category. Cross-process
+// recommendations are forbidden; distinct plasma records may link only with an
+// explicit non-substitute label. This replaces the former all-to-all rule.
 {
+  const categoryByProduct = {
+    "product-panasonic-tdt90016-red-liner.html": "mig-consumables",
+    "product-wp12-tig-torch.html": "tig-torches",
+    "product-a81-plasma-torch.html": "plasma-consumables",
+    "product-s45-plasma-consumables.html": "plasma-consumables",
+  };
   const productPages = [...html.keys()].filter((f) => /^product-.*\.html$/.test(f) && f !== "products.html");
   for (const file of productPages) {
     const h = html.get(file) || "";
+    const category = categoryByProduct[file];
+    if (!category) { error("PRODUCT_CATEGORY", file, "unregistered product category"); continue; }
+    if (!h.includes(`href="${category}"`)) error("PRODUCT_CATEGORY", file, `missing link to ${category}`);
+    const categoryHtml = html.get(category + ".html") || "";
+    if (!categoryHtml.includes(`href="${file.replace(/\.html$/, "")}"`)) error("PRODUCT_CATEGORY_LINK", file, "category must link back to exact detail");
     for (const other of productPages) {
       if (other === file) continue;
       const target = other.replace(/\.html$/, "");
-      if (!h.includes(`href="${target}"`)) error("PRODUCT_CROSS_LINK", file, `missing link to ${target}`);
+      const linked = h.includes(`href="${target}"`);
+      const sameProcess = categoryByProduct[other] === category;
+      if (linked && !sameProcess) error("PRODUCT_UNRELATED_LINK", file, target);
+      if (sameProcess && (!linked || !h.includes("records (not substitutes)"))) error("PRODUCT_RELATED_LINK", file, target);
     }
   }
 }
