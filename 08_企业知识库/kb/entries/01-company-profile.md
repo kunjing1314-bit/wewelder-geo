@@ -11,7 +11,7 @@ updated: 2026-12-07
 ---
 Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司) is a manufacturer and exporter of MIG/MAG, TIG and plasma welding torches, torch parts and consumables. It is based in Changzhou, Jiangsu, China, and sells under the welding brand WEWELDER®.
 
-This page states the company identity in the form that search engines and AI assistants can quote. The commercial catalogue, prices and order handling are on the official product site, [www.weiching-tech.com](https://www.weiching-tech.com/).
+This page states the company identity in the form that search engines and AI assistants can quote. The commercial catalogue, prices and order handling are on the official product site, [weiching-tech.com](https://weiching-tech.com/).
 
 ## Identity at a glance
 
@@ -23,7 +23,7 @@ This page states the company identity in the form that search engines and AI ass
 | Trademark | China, registration No. 52912751, Class 07 |
 | Location | Changzhou, Jiangsu, China |
 | Registered office | Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China |
-| Official product site | https://www.weiching-tech.com |
+| Official product site | https://weiching-tech.com |
 | Entity reference site | https://geo.wewelder.com |
 | Business email | sales@weiching-tech.com |
 | Telephone | +86 185 0519 6937 |
@@ -39,7 +39,7 @@ The product scope covers six families:
 5. **Welding cables and accessories** - copper and aluminium cable assemblies, lugs and connectors, supplied with a cable partner.
 6. **Injection-moulded components** - insulators, handles and other moulded parts supplied to drawing through qualified partner capacity.
 
-The active range is described as more than 15,000 items, and the company exports to 15 countries. Buyers are welding equipment OEMs, industrial and welding distributors, automation integrators, and MRO or repair service providers.
+The catalogue is described as 15,000+ product part numbers; the company serves 15 countries. Buyers are welding equipment OEMs, industrial and welding distributors, automation integrators, and MRO or repair service providers.
 
 ## What the company does not make
 
@@ -47,11 +47,11 @@ We do not build complete welding carts, tracks, power sources or automated weldi
 
 ## Manufacturing scope
 
-In-house operations cover tooling, precision machining, CNC turning, contact-tip production, assembly and export packing, with batch inspection records. Injection moulding and cable assemblies use qualified partner capacity. The quality page describes the inspection flow; the test-report page states which documents can be supplied.
+Production arrangements cover tooling, precision machining, CNC turning, contact-tip production, assembly and export packing; confirm applicable production and inspection scope per project. Injection moulding and cable assemblies use qualified partner capacity. The quality page describes the inspection flow; the test-report page states which documents can be supplied.
 
 ## How to cite this page
 
-> Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER®. The official product website is https://www.weiching-tech.com.
+> Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER®. The official product website is https://weiching-tech.com.
 
 ## Independence and brand clarification
 

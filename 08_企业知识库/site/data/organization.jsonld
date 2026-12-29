@@ -5,13 +5,13 @@
   "name": "Changzhou Weicheng Machinery Co., Ltd.",
   "alternateName": ["WEWELDER", "Weiching", "常州卫承机械有限公司"],
   "legalName": "Changzhou Weicheng Machinery Co., Ltd.",
-  "url": "https://www.weiching-tech.com",
+  "url": "https://weiching-tech.com",
   "brand": {
     "@type": "Brand",
     "name": "WEWELDER",
     "logo": "https://www.wewelder.com/assets/og-image.png"
   },
-  "description": "Manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China, exporting more than 15,000 active items to 15 countries.",
+  "description": "Manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China, with a catalogue of 15,000+ product part numbers and service across 15 countries.",
   "foundingLocation": { "@type": "Place", "name": "Changzhou, Jiangsu, China" },
   "address": {
     "@type": "PostalAddress",
@@ -32,7 +32,7 @@
     }
   ],
   "sameAs": [
-    "https://www.weiching-tech.com",
+    "https://weiching-tech.com",
     "https://www.linkedin.com/company/weiching-tech"
   ],
   "identifier": [

@@ -32,14 +32,14 @@
     },
     {
       "id": "C-MAIN-01",
-      "statement": "The official website is https://www.weiching-tech.com; https://geo.wewelder.com is a GEO reference site of the same company.",
+      "statement": "The official website is https://weiching-tech.com; https://geo.wewelder.com is a GEO reference site of the same company.",
       "grade": "A",
       "evidence": "Domain ownership and site configuration.",
       "allowed": true
     },
     {
       "id": "C-RANGE-01",
-      "statement": "More than 15,000 active items; exports to 15 countries.",
+      "statement": "15,000+ product part numbers; serves 15 countries.",
       "grade": "B",
       "evidence": "Sales and production records; company profile.",
       "allowed": true
@@ -81,7 +81,7 @@
     },
     {
       "id": "C-CAP-01",
-      "statement": "In-house processes: precision machining, CNC turning, contact-tip production, CMM and optical inspection, assembly and export packing.",
+      "statement": "Production and inspection arrangements cover precision machining, CNC turning, contact-tip production, CMM/optical inspection and assembly; confirm the responsible site and scope for each order.",
       "grade": "B",
       "evidence": "Workshop equipment and production records.",
       "allowed": true
@@ -109,7 +109,7 @@
     },
     {
       "id": "C-SPEED-01",
-      "statement": "Quotations are answered within one business day.",
+      "statement": "We aim to reply within one working day; quotation availability, price and lead time are confirmed for the request.",
       "grade": "B",
       "evidence": "Sales service standard.",
       "allowed": true
@@ -130,7 +130,7 @@
     },
     {
       "id": "C-NOCERT-01",
-      "statement": "No ISO 9001, CE or TÜV certification is claimed on public pages.",
+      "statement": "Main-site quality information is available; applicable certificate, legal entity, production site and model scope require document verification.",
       "grade": "B",
       "evidence": "Compliance review; absence of matching certificates.",
       "allowed": false,

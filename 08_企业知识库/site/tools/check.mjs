@@ -172,7 +172,7 @@ for (const [f, h] of html) {
 // explicit non-substitute label. This replaces the former all-to-all rule.
 {
   const categoryByProduct = {
-    "product-panasonic-tdt90016-red-liner.html": "mig-consumables",
+    "product-panasonic-tdt90016-liner.html": "mig-consumables",
     "product-wp12-tig-torch.html": "tig-torches",
     "product-a81-plasma-torch.html": "plasma-consumables",
     "product-s45-plasma-consumables.html": "plasma-consumables",
@@ -196,6 +196,13 @@ for (const [f, h] of html) {
   }
 }
 
+// Preserve the superseded product URL with an exact redirect, not a stale active detail.
+{
+  const redirectText = readFileSync("_redirects", "utf8");
+  const expected = ["/product-panasonic-tdt90016-red-liner", "/product-panasonic-tdt90016-red-liner.html", "/product-panasonic-tdt90016-red-liner/"];
+  for (const legacy of expected) if (!redirectText.includes(legacy + " /product-panasonic-tdt90016-liner 301")) error("LEGACY_PRODUCT_REDIRECT", legacy);
+  if (existsSync("product-panasonic-tdt90016-red-liner.html") || !existsSync("product-panasonic-tdt90016-liner.html")) error("LEGACY_PRODUCT_PAGE", "TDT90016 route");
+}
 // Local JS/CSS under /assets/* are cached immutable for 1 year (_headers); every
 // reference must carry a ?v= content-hash query matching the file bytes on disk.
 for (const [f, h] of html) {

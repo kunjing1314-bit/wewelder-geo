@@ -2,114 +2,106 @@
   "schemaVersion": 1,
   "sources": {
     "tdt90016-official": {
-      "url": "https://www.weiching-tech.com/products/Red-Steel-Liner-10-12mm-3m-TDT90016-for-Panasonic-P350A-Fume-Extraction.html",
-      "checkedDate": "2026-12-24"
+      "url": "https://weiching-tech.com/product/panasonic-style-mig-torch-p350a/#tab-description",
+      "checkedDate": "2026-12-29"
     },
     "wp12-official": {
-      "url": "https://www.weiching-tech.com/products/WP-12-TIG-Torch.html",
-      "checkedDate": "2026-12-24"
+      "url": "https://weiching-tech.com/product/wp-12-tig-torch/",
+      "checkedDate": "2026-12-29"
     },
     "a81-official": {
-      "url": "https://www.weiching-tech.com/products/A81-Plasma-Cutting-Torch.html",
-      "checkedDate": "2026-12-24"
+      "url": "https://weiching-tech.com/product/a81-plasma-cutting-torch/",
+      "checkedDate": "2026-12-29"
     },
     "s45-official": {
-      "url": "https://www.weiching-tech.com/products/S45-Plasma-Consumables.html",
-      "checkedDate": "2026-12-24"
+      "url": "https://weiching-tech.com/product/s45-plasma-consumables/",
+      "checkedDate": "2026-12-29"
     }
   },
   "evidenceNotes": [
-    "Publish only fields explicitly present in the official detail-page title or product-introduction text checked on 2026-12-24.",
-    "Prices, MOQ, stock, lead time, certifications, duty cycle, materials, dimensions and supply scope are omitted unless the cited detail page states them.",
-    "The generalized 100% Quality Inspected statement is deliberately excluded. OEM references are compatibility identifiers only.",
-    "TDT90016 and CN-TDT90016 remain separate records: the former is the red 1.0-1.2 mm 3 m P350A Fume Extraction liner; the latter is a blue 0.8-1.0 mm 5 m P200A/P350A catalogue record. No WCH mapping is inferred."
+    "Current official main product pages checked 2026-12-29; only nonconflicting listed exact product facts are reproduced.",
+    "Published MOQ and lead time are reference listings, not stock or delivery promises.",
+    "No generic certification, stock, compatibility or SKU-to-GIN mapping inferred.",
+    "TDT90016 is the blue liner listed under P350A; 124.0026 is the distinct red liner. WP-12 conflicting tungsten values withheld. A81 arc-start method unspecified."
   ],
   "products": [
     {
-      "slug": "panasonic-tdt90016-red-liner",
+      "slug": "panasonic-tdt90016-liner",
       "sourceId": "tdt90016-official",
-      "sourceUrl": "https://www.weiching-tech.com/products/Red-Steel-Liner-10-12mm-3m-TDT90016-for-Panasonic-P350A-Fume-Extraction.html",
-      "checkedDate": "2026-12-24",
-      "title": "TDT90016 Red Steel Liner for Panasonic P350A",
-      "description": "WEWELDER TDT90016 red steel liner in the listed 1.0-1.2 mm size and 3 m length for Panasonic-type P350A fume-extraction MIG/MAG torches. Check fit.",
-      "name": "TDT90016 Red Steel Liner, 1.0-1.2 mm x 3 m",
+      "sourceUrl": "https://weiching-tech.com/product/panasonic-style-mig-torch-p350a/#tab-description",
+      "checkedDate": "2026-12-29",
+      "title": "TDT90016 Blue Steel Liner | WEWELDER",
+      "description": "TDT90016 blue steel liner, 0.8–1.0 mm x 5 m, listed as WCHTDT90016 in the WEWELDER Panasonic-style P350A accessory table. Confirm fit before purchase.",
+      "name": "TDT90016 Blue Steel Liner, 0.8–1.0 mm x 5 m",
       "mpn": "TDT90016",
-      "eyebrow": "MIG / MAG fume-extraction liner",
-      "summary": "A red steel liner listed with part number and OEM reference TDT90016 for Panasonic-type P350A Fume Extraction MIG/MAG torches. The source identifies only the 1.0-1.2 mm size and 3 m length for this variant.",
+      "eyebrow": "MIG / MAG steel liner",
+      "summary": "The current WEWELDER Panasonic-style P350A MIG torch accessory table lists original reference TDT90016 and WEWELDER part number WCHTDT90016 as a blue steel liner, 0.8–1.0 mm x 5 m. Confirm the application and liner end fittings before ordering.",
       "cardLabel": "MIG / MAG liner",
-      "cardText": "Red steel liner, 1.0-1.2 mm x 3 m, referenced as TDT90016 for Panasonic-type P350A Fume Extraction.",
+      "cardText": "Blue steel liner, 0.8–1.0 mm x 5 m; WCHTDT90016 / TDT90016 in the P350A accessory table.",
       "badges": [
-        "1.0-1.2 mm listed size",
-        "3 m length",
-        "P350A Fume Extraction"
+        "0.8–1.0 mm",
+        "5 m length",
+        "WCHTDT90016"
       ],
       "specs": [
         {
           "name": "Product type",
-          "value": "Red steel liner"
+          "value": "Blue steel liner"
         },
         {
-          "name": "Part number",
+          "name": "WEWELDER part number",
+          "value": "WCHTDT90016"
+        },
+        {
+          "name": "Original / OEM reference",
           "value": "TDT90016"
         },
         {
-          "name": "OEM reference",
-          "value": "TDT90016 (compatibility identification only)"
-        },
-        {
           "name": "Listed size",
-          "value": "1.0-1.2 mm"
+          "value": "0.8–1.0 mm"
         },
         {
           "name": "Length",
-          "value": "3 m"
+          "value": "5 m"
         },
         {
-          "name": "Suitable torch",
-          "value": "Panasonic-type P350A Fume Extraction MIG/MAG torch"
+          "name": "Listed under",
+          "value": "Panasonic-style P350A MIG torch accessories"
         },
         {
           "name": "Brand",
           "value": "WEWELDER"
         }
       ],
-      "selectionTitle": "Confirm the exact liner variant",
+      "selectionTitle": "Check liner and torch details",
       "selectionPoints": [
-        "Check that the torch is the Panasonic-type P350A Fume Extraction model named in the source.",
-        "Confirm the 1.0-1.2 mm listed size and 3 m length against the existing liner and application.",
-        "Include TDT90016, the torch model and the required size in the RFQ so the red variant is not confused with another record."
+        "Confirm the exact original reference TDT90016 or WEWELDER reference WCHTDT90016.",
+        "Verify the listed 0.8–1.0 mm size, 5 m length and existing liner end fittings.",
+        "Send the torch model, cable length and wire information; do not assume other Panasonic-style variants fit."
       ],
-      "compatibilityNote": "Panasonic and TDT90016 are used only to identify compatibility. No affiliation, additional torch fit or alternate length is claimed.",
-      "disambiguation": "This page covers only the red 1.0-1.2 mm x 3 m TDT90016 liner for P350A Fume Extraction. WTDT90016 (with a leading W) is a local draft label from an earlier standalone HTML draft, not an extra part number published on the official page. A separate catalogue record, CN-TDT90016, describes a blue 0.8-1.0 mm x 5 m liner for P200A/P350A. None of these records is merged, and no WCH mapping is claimed.",
+      "compatibilityNote": "The accessory listing identifies the P350A family; no additional torch fit, interchangeability or fume-extraction version is confirmed.",
+      "disambiguation": "The historical GEO draft incorrectly attributed a red 1.0–1.2 mm x 3 m liner to TDT90016. The current P350A accessory table instead lists that red liner separately as WCH124.0026 / 124.0026. It is a distinct reference, not a substitute. Earlier WTDT90016 and CN-TDT90016 labels are not current WEWELDER SKU assignments from this source.",
       "searchAliases": [
-        "WTDT90016",
-        "WTDT 90016",
         "TDT 90016",
+        "WCHTDT90016",
+        "WTDT90016 historical alias",
         "Panasonic",
         "P350A",
-        "liner",
-        "MIG"
+        "MIG",
+        "liner"
       ],
       "faqs": [
         {
-          "question": "What specification does TDT90016 identify on this page?",
-          "answer": "It identifies the red steel liner in the listed 1.0-1.2 mm size and 3 m length for a Panasonic-type P350A Fume Extraction MIG/MAG torch."
+          "question": "What is the current TDT90016 listing?",
+          "answer": "The P350A accessory table lists blue steel liner 0.8–1.0 mm x 5 m, original TDT90016 and WEWELDER WCHTDT90016."
         },
         {
-          "question": "Is TDT90016 a WEWELDER part number or an OEM reference?",
-          "answer": "The official product text lists TDT90016 as both the part number and the OEM reference. The OEM reference is reproduced only for compatibility identification."
+          "question": "Is the older red liner the same item?",
+          "answer": "No. The current table lists red 1.0–1.2 mm x 3 m under WCH124.0026 / 124.0026. Do not substitute without a separate fit check."
         },
         {
-          "question": "Is this the same as CN-TDT90016?",
-          "answer": "No. The separate CN-TDT90016 catalogue record describes a blue 0.8-1.0 mm x 5 m liner for P200A/P350A. This page does not merge that record with the red 1.0-1.2 mm x 3 m P350A Fume Extraction variant."
-        },
-        {
-          "question": "What does WTDT90016 mean in an older file or quotation draft?",
-          "answer": "WTDT90016 was the leading-W label used for this liner in an earlier local product-WTDT90016.html draft. The official product page states Part number: TDT90016 and OEM reference: TDT90016, so use TDT90016 on RFQs and confirm the 1.0-1.2 mm x 3 m red liner in writing."
-        },
-        {
-          "question": "Are other lengths, materials or torch fits confirmed?",
-          "answer": "No. The cited detail page does not state them for this variant. Ask for written confirmation rather than substituting specifications from another liner."
+          "question": "Does the P350A table establish all torch fits?",
+          "answer": "No. Confirm the exact torch, liner length and end fittings in the quotation."
         }
       ],
       "knowledgeLinks": [
@@ -130,37 +122,36 @@
         }
       ],
       "evidenceNotes": [
-        "Official product introduction confirms the red steel liner, 1.0-1.2 mm size, 3 m length, TDT90016 part/OEM reference and Panasonic-type P350A Fume Extraction suitability.",
-        "The separate CN-TDT90016 details come from kb/catalog.json (CN-TDT90016 at line 12357 and TDT90016 at line 12585) and are shown only to prevent a reference collision.",
-        "The leading-W string WTDT90016 appears in an earlier local Desktop draft comment (TDT90016 -> WTDT90016); it is documented only to explain file/search aliases and is never presented as an official part number."
+        "Current main-site P350A accessory table, exact WCHTDT90016 / TDT90016 row; separate WCH124.0026 / 124.0026 row.",
+        "Historical red TDT90016 description superseded; no unreviewed manufacture, interchangeability or catalogue-code mapping added to the reference index."
       ]
     },
     {
       "slug": "wp12-tig-torch",
       "sourceId": "wp12-official",
-      "sourceUrl": "https://www.weiching-tech.com/products/WP-12-TIG-Torch.html",
-      "checkedDate": "2026-12-24",
+      "sourceUrl": "https://weiching-tech.com/product/wp-12-tig-torch/",
+      "checkedDate": "2026-12-29",
       "title": "WP-12 500A Water-Cooled TIG Torch | WEWELDER",
-      "description": "WEWELDER WP-12 TIG torch with 500 A DC rating, water cooling, standard head and 4 m or 8 m cable options. Review the listed 0.5-3.2 mm size range.",
+      "description": "WEWELDER WP-12 water-cooled TIG torch: 500 A DC, listed 100% duty cycle, 4 m or 8 m cable options and WCH-TIG-WP-12. Confirm configuration before ordering.",
       "name": "WP-12 Water-Cooled TIG Torch",
       "mpn": "WP-12",
       "eyebrow": "Water-cooled TIG torch",
-      "summary": "A WEWELDER WP-12 TIG torch listed at 500 A DC with water cooling, a standard head and 4 m or 8 m cable options. The official product text also lists a 0.5-3.2 mm range under the label Wire Sizes.",
+      "summary": "The current product page lists WP-12 at 500 A DC and 100% duty cycle, with water cooling and cable options of 4 m or 8 m. Its product SKU is WCH-TIG-WP-12; conflicting tungsten ranges are not repeated as verified specifications.",
       "cardLabel": "TIG torch",
-      "cardText": "WP-12 water-cooled TIG torch, 500 A DC, standard head, with 4 m and 8 m cable options.",
+      "cardText": "WP-12 water-cooled TIG torch, 500 A DC, listed 100% duty cycle, 4 m and 8 m cable options.",
       "searchAliases": [
         "WP12",
         "WP 12",
         "WP-12",
         "TIG",
-        "torch",
         "500A",
-        "water cooled"
+        "water cooled",
+        "WCH-TIG-WP-12"
       ],
       "badges": [
         "500 A DC",
-        "Water cooled",
-        "4 m / 8 m cable options"
+        "100% duty cycle (listed)",
+        "4 m / 8 m cable"
       ],
       "specs": [
         {
@@ -168,24 +159,32 @@
           "value": "WP-12"
         },
         {
+          "name": "WEWELDER SKU",
+          "value": "WCH-TIG-WP-12"
+        },
+        {
           "name": "Listed current",
           "value": "500 A DC"
+        },
+        {
+          "name": "Listed duty cycle",
+          "value": "100%"
         },
         {
           "name": "Cooling",
           "value": "Water cooled"
         },
         {
-          "name": "Head",
-          "value": "Standard head"
-        },
-        {
           "name": "Cable options",
           "value": "4 m / 8 m"
         },
         {
-          "name": "Listed size range",
-          "value": "0.5-3.2 mm (source label: Wire Sizes)"
+          "name": "Main-site MOQ (reference)",
+          "value": "5 pcs; confirm quotation"
+        },
+        {
+          "name": "Main-site lead time (reference)",
+          "value": "30 days; confirm quotation"
         },
         {
           "name": "Brand",
@@ -194,27 +193,27 @@
       ],
       "selectionTitle": "Match the torch to the installation",
       "selectionPoints": [
-        "Choose the 4 m or 8 m cable option required for the workstation.",
-        "Provide the TIG power-source and water-cooler details so machine-side connections can be confirmed; the source does not publish a connector specification.",
-        "Confirm the intended front-end consumables and supply scope in the RFQ instead of inferring them from the product title or the Wire Sizes label."
+        "Choose 4 m or 8 m cable and send the power-source and water-cooler connection details.",
+        "Confirm the tungsten size and front-end configuration before purchase because the current product page lists conflicting ranges.",
+        "The current accessory table lists WCH14N59 / 14N59 ceramic nozzle and WCH85Z14 / 85Z14 collet as examples; confirm exact order scope."
       ],
-      "compatibilityNote": "The official page confirms the specifications above but does not state a duty cycle, AC rating, connector type or machine compatibility list.",
+      "compatibilityNote": "The main product page lists the rating and duty cycle; AC rating and connector compatibility are not established. Confirm the actual production configuration.",
       "faqs": [
         {
-          "question": "Is the WP-12 water cooled?",
-          "answer": "Yes. The official product introduction lists the WP-12 as water cooled with a standard head."
+          "question": "What current and cooling are listed?",
+          "answer": "500 A DC, water cooled, with a listed 100% duty cycle. Confirm the actual supply specification."
         },
         {
           "question": "Which cable lengths are listed?",
-          "answer": "The source lists 4 m and 8 m cable options. Select the required option when requesting a quotation."
+          "answer": "4 m and 8 m. State the required option when requesting a quotation."
         },
         {
-          "question": "Does the 500 A DC listing include a duty-cycle or AC rating?",
-          "answer": "No. The detail page states 500 A DC but does not publish a duty cycle or AC rating. Confirm the application and required duty cycle before ordering."
+          "question": "What tungsten range should I use?",
+          "answer": "The current main-site page contains conflicting ranges; no range is certified here. Confirm the actual torch and consumables before purchase."
         },
         {
-          "question": "Is every accessory and connector in the supply scope included?",
-          "answer": "The official text does not define a supply-scope list or connector specification. Ask for the torch, connections and front-end items to be itemized in the quotation."
+          "question": "Are all accessories supplied in the kit?",
+          "answer": "The main page lists accessory references, not an exact kit content list. Request an itemized quotation."
         }
       ],
       "knowledgeLinks": [
@@ -235,33 +234,37 @@
         }
       ],
       "evidenceNotes": [
-        "Official product introduction confirms 500 A DC, water cooled, standard head and 4 m/8 m optional cable.",
-        "The official detail text contains Wire Sizes: 0.5-3.2 mm. It is preserved with that source label and is not reinterpreted as a tungsten or accessory specification."
-      ]
+        "Current main product specification and description; 500 A DC, 100% duty cycle, water cooling, 4/8 m, WCH-TIG-WP-12.",
+        "Electrode range conflicting in current page: 1.6–6.4 vs 0.5–3.2 mm. No range asserted."
+      ],
+      "disambiguation": "The current product page states 1.6–6.4 mm in the specifications but 0.5–3.2 mm in the Features text. The electrode range is withheld from the verified table until the main listing is corrected."
     },
     {
       "slug": "a81-plasma-torch",
       "sourceId": "a81-official",
-      "sourceUrl": "https://www.weiching-tech.com/products/A81-Plasma-Cutting-Torch.html",
-      "checkedDate": "2026-12-24",
+      "sourceUrl": "https://weiching-tech.com/product/a81-plasma-cutting-torch/",
+      "checkedDate": "2026-12-29",
       "title": "A81 80A Air-Cooled Plasma Cutting Torch | WEWELDER",
-      "description": "WEWELDER A81 plasma cutting torch with HF pilot arc, up to 80 A, air cooling and 5 m or 10 m cable options. Check the source and request a quote.",
+      "description": "WEWELDER A81 air-cooled plasma cutting torch listed at 80 A with 5 m or 10 m cables, WCH-PLA-A81 and related published numbers. Confirm the connection.",
       "name": "A81 Plasma Cutting Torch",
       "mpn": "A81",
       "eyebrow": "Air-cooled plasma cutting torch",
-      "summary": "A WEWELDER A81 plasma cutting torch listed with HF pilot arc, up to 80 A, air cooling and 5 m or 10 m cable options. Equipment connections and the exact consumable set should be confirmed for the intended installation.",
+      "summary": "The current A81 listing specifies 80 A, air cooling and a 5 m or 10 m cable. The main product page names three WEWELDER part numbers; confirm the connection, starting method and consumable selection for the intended plasma cutter.",
       "cardLabel": "Plasma cutting torch",
-      "cardText": "A81 air-cooled plasma cutting torch with HF pilot arc, up to 80 A and 5 m or 10 m cable options.",
+      "cardText": "A81 air-cooled plasma cutting torch, 80 A, 5 m or 10 m cable; WCH-PLA-A81.",
       "searchAliases": [
         "A81",
         "plasma",
         "cutting torch",
-        "80A"
+        "80A",
+        "WCH-PLA-A81",
+        "WCHPAA106M-000-WB3",
+        "WCHPAA106M-004-WB3"
       ],
       "badges": [
-        "HF pilot arc",
-        "Up to 80 A",
-        "5 m / 10 m cable options"
+        "80 A",
+        "Air cooled",
+        "5 m / 10 m cable"
       ],
       "specs": [
         {
@@ -269,12 +272,8 @@
           "value": "A81"
         },
         {
-          "name": "Pilot arc",
-          "value": "HF pilot arc"
-        },
-        {
           "name": "Listed current",
-          "value": "Up to 80 A"
+          "value": "80 A"
         },
         {
           "name": "Cooling",
@@ -285,33 +284,49 @@
           "value": "5 m / 10 m"
         },
         {
+          "name": "WEWELDER SKU",
+          "value": "WCH-PLA-A81"
+        },
+        {
+          "name": "Other listed part numbers",
+          "value": "WCHPAA106M-000-WB3 / WCHPAA106M-004-WB3"
+        },
+        {
+          "name": "Main-site MOQ (reference)",
+          "value": "5 pcs; confirm quotation"
+        },
+        {
+          "name": "Main-site lead time (reference)",
+          "value": "30 days; confirm quotation"
+        },
+        {
           "name": "Brand",
           "value": "WEWELDER"
         }
       ],
       "selectionTitle": "Check the cutting installation",
       "selectionPoints": [
-        "Choose the 5 m or 10 m cable option appropriate for the cutting station.",
-        "Send the plasma power-source model and connection details; the official text does not publish a machine compatibility or connector list.",
-        "Identify the required front-end consumables separately so their references and supply scope can be confirmed in the quotation."
+        "Choose the listed 5 m or 10 m cable option and send the required plasma cutter connection.",
+        "Confirm the arc-starting method separately, because the current main listing does not specify it.",
+        "The accessory table includes PD0105-10 (50 A) and PD0105-12 (80 A) cutting tips; confirm the exact part, current and supply scope."
       ],
-      "compatibilityNote": "Up to 80 A is the source wording. No duty cycle, cutting thickness, gas specification or performance claim is added on this page.",
+      "compatibilityNote": "The current main listing states 80 A, air cooling and cable options. No duty cycle, arc-start method, cutting thickness, gas specification or machine compatibility list is established.",
       "faqs": [
         {
-          "question": "What arc-starting method is listed for A81?",
-          "answer": "The official product introduction lists an HF pilot arc."
-        },
-        {
           "question": "What current and cooling are listed?",
-          "answer": "The source lists up to 80 A and air cooling. It does not add a duty-cycle or cutting-thickness rating."
+          "answer": "The current main product page lists 80 A and air cooling."
         },
         {
-          "question": "Which cable lengths are available?",
-          "answer": "The official text lists 5 m and 10 m cable options. State the required option in the RFQ."
+          "question": "Which cable lengths are listed?",
+          "answer": "5 m and 10 m. Confirm the desired option and connection details."
         },
         {
-          "question": "Will the torch connector fit my plasma power source?",
-          "answer": "The product text does not establish a machine compatibility list. Provide the power-source model and connection details for written confirmation."
+          "question": "Is HF pilot arc confirmed?",
+          "answer": "The current main product page does not specify the arc-starting method. Confirm it against your cutter before ordering."
+        },
+        {
+          "question": "Are the listed numbers interchangeable?",
+          "answer": "The three product references are listed together, but the main page does not assign a unique cable configuration to each. Confirm the exact code in your quotation."
         }
       ],
       "knowledgeLinks": [
@@ -332,35 +347,34 @@
         }
       ],
       "evidenceNotes": [
-        "Official product introduction confirms HF pilot arc, up to 80 A, air cooled and 5 m/10 m optional cable.",
-        "No cutting thickness, duty cycle, connector standard, gas requirement or machine compatibility is inferred from the product title."
+        "Current main listing 80 A, air cooled, 5/10 m, exact three part numbers.",
+        "Prior HF pilot arc statement not present in current listing; no assumption retained."
       ]
     },
     {
       "slug": "s45-plasma-consumables",
       "sourceId": "s45-official",
-      "sourceUrl": "https://www.weiching-tech.com/products/S45-Plasma-Consumables.html",
-      "checkedDate": "2026-12-24",
-      "title": "S45 Plasma Consumables: Electrodes, Nozzles, Shields",
-      "description": "WEWELDER S45 plasma consumables with OEM-standard fit, including electrodes, nozzles and shields. Confirm the torch reference, parts and supply scope.",
+      "sourceUrl": "https://weiching-tech.com/product/s45-plasma-consumables/",
+      "checkedDate": "2026-12-29",
+      "title": "S45 Plasma Consumables | WEWELDER",
+      "description": "S45 plasma consumable family for S45 cutting torches with listed SKU WCH-CON-PLA-S45. Confirm exact electrode, nozzle, dimensions and quantities first.",
       "name": "S45 Plasma Consumables",
       "mpn": "S45",
       "eyebrow": "Plasma cutting consumables",
-      "summary": "The S45 consumable family is described by the official page as OEM-Standard Fit. Its detail-page title identifies electrodes, nozzles and shields; exact part references, specifications and supply scope should be confirmed against the torch.",
+      "summary": "The current WEWELDER listing identifies S45 plasma consumables under SKU WCH-CON-PLA-S45. It discusses replacement electrodes and nozzles and matching removed-component dimensions. The listing does not define a complete set or exact part options.",
       "cardLabel": "Plasma consumables",
-      "cardText": "S45 electrodes, nozzles and shields with OEM-standard fit; match the exact parts to the torch reference.",
+      "cardText": "S45 consumable family; WCH-CON-PLA-S45. Confirm the individual electrode, nozzle or retaining component.",
       "searchAliases": [
         "S45",
-        "plasma",
-        "consumables",
-        "electrodes",
-        "nozzles",
-        "shields"
+        "plasma consumables",
+        "WCH-CON-PLA-S45",
+        "electrode",
+        "nozzle"
       ],
       "badges": [
-        "Electrodes, nozzles and shields",
-        "OEM-standard fit",
-        "Custom branding available"
+        "S45 family",
+        "Electrodes / nozzles",
+        "Exact fit to confirm"
       ],
       "specs": [
         {
@@ -368,16 +382,24 @@
           "value": "S45 plasma consumables"
         },
         {
-          "name": "Listed components",
-          "value": "Electrodes, nozzles and shields"
+          "name": "WEWELDER SKU",
+          "value": "WCH-CON-PLA-S45"
         },
         {
-          "name": "Fit description",
-          "value": "OEM-standard fit (official source wording)"
+          "name": "Listed use",
+          "value": "S45 plasma cutting torches"
         },
         {
-          "name": "Custom branding",
-          "value": "Available"
+          "name": "Parts discussed",
+          "value": "Electrodes and nozzles; check shield and retaining parts"
+        },
+        {
+          "name": "Main-site MOQ (reference)",
+          "value": "5 pcs; confirm quotation"
+        },
+        {
+          "name": "Main-site lead time (reference)",
+          "value": "30 days; confirm quotation"
         },
         {
           "name": "Brand",
@@ -386,31 +408,27 @@
       ],
       "selectionTitle": "Identify the required wear parts",
       "selectionPoints": [
-        "Provide the plasma torch make and model rather than relying on the S45 family name alone.",
-        "Send the existing part reference or describe the required electrodes, nozzles, shields or combination so the intended parts can be identified.",
-        "State the required quantities and any branding requirements so set contents and packaging can be itemized in the quotation."
+        "Provide the S45 torch model and original wear-part reference.",
+        "Match the removed part and its dimensions; select nozzle bore for actual cutting current.",
+        "State required individual part types and quantities. Set contents and exact specifications must be confirmed before order."
       ],
-      "compatibilityNote": "OEM-standard fit is the official listing wording, not a substitute for a torch-specific compatibility check. No material, orifice size, current class or pack quantity is published here.",
+      "compatibilityNote": "The current page does not list exact part options, set contents, individual sizes, materials or pack quantities. Do not infer a complete set or claim fit for other torches.",
       "faqs": [
         {
-          "question": "Which consumable types are named for S45?",
-          "answer": "The official detail-page title names electrodes, nozzles and shields. Confirm the exact part references for the torch before ordering."
+          "question": "Which torch family is named?",
+          "answer": "The current product page identifies S45 plasma cutting torches."
         },
         {
-          "question": "Does OEM-standard fit confirm compatibility with my torch?",
-          "answer": "Not by itself. Provide the torch make and model plus an existing part reference or clear identification details so the intended part can be checked."
+          "question": "Which parts are discussed?",
+          "answer": "Electrodes and nozzles are described; shield and retaining items should also be checked during service. Confirm the exact parts for quotation."
         },
         {
-          "question": "Are materials, dimensions or current ratings published?",
-          "answer": "No such values are stated in the cited S45 product text. They are intentionally omitted rather than filled from another consumable family."
+          "question": "Is a kit or accessory list defined?",
+          "answer": "No. The product page does not list individual product options or kit contents."
         },
         {
-          "question": "Does the listing define a ten-piece set or the supply scope?",
-          "answer": "No. The official text does not state set contents or pack quantity. Request an itemized quotation."
-        },
-        {
-          "question": "Is custom branding available?",
-          "answer": "The official product introduction lists Custom Branding Available. Artwork, packaging and order requirements should be confirmed in the quotation."
+          "question": "What are the listed commercial references?",
+          "answer": "The page lists MOQ 5 pcs and lead time 30 days; confirm current availability and terms in the quotation."
         }
       ],
       "knowledgeLinks": [
@@ -431,9 +449,7 @@
         }
       ],
       "evidenceNotes": [
-        "Official detail-page title identifies S45 Plasma Consumables: Electrodes, Nozzles & Shields.",
-        "Official product introduction confirms OEM-Standard Fit and Custom Branding Available. The 100% Quality Inspected line is not republished.",
-        "No individual part number, material, dimension, current rating, set quantity or pack configuration is inferred from the product title."
+        "Current main S45 family listing and SKU; no model-specific custom branding or OEM-standard-fit blanket claim repeated."
       ]
     }
   ]

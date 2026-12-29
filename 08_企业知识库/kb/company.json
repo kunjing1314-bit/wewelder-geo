@@ -85,20 +85,28 @@
     {
       "key": "website",
       "label": "官网",
-      "value": "https://geo.wewelder.com",
-      "source": "本知识库站",
+      "value": "https://weiching-tech.com/",
+      "source": "https://weiching-tech.com/",
       "grade": "A",
       "allowed": true,
-      "labelEn": "Website"
+      "labelEn": "Official product website"
+    },
+    {
+      "key": "geoReferenceSite",
+      "label": "技术参考站",
+      "labelEn": "Technical reference site",
+      "value": "https://geo.wewelder.com",
+      "source": "GEO website",
+      "grade": "A",
+      "allowed": true
     },
     {
       "key": "whatsapp",
       "label": "WhatsApp",
-      "value": "+86 133 5788 9573",
-      "source": "cnaweld.com/contact-us",
-      "grade": "C",
-      "allowed": false,
-      "note": "源站客服号，未确认是否为外贸对外号码",
+      "value": "+86 185 0519 6937",
+      "source": "https://weiching-tech.com/contact/",
+      "grade": "A",
+      "allowed": true,
       "labelEn": "WhatsApp"
     },
     {

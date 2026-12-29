@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-24",
+  "generated": "2026-12-29",
   "site": "https://geo.wewelder.com",
   "url": "https://geo.wewelder.com/company",
   "brand": {
@@ -54,8 +54,20 @@
     },
     {
       "key": "website",
-      "label": "Website",
+      "label": "Official product website",
+      "value": "https://weiching-tech.com/",
+      "grade": "A"
+    },
+    {
+      "key": "geoReferenceSite",
+      "label": "Technical reference site",
       "value": "https://geo.wewelder.com",
+      "grade": "A"
+    },
+    {
+      "key": "whatsapp",
+      "label": "WhatsApp",
+      "value": "+86 185 0519 6937",
       "grade": "A"
     }
   ],

@@ -18,7 +18,7 @@ Buyers auditing a welding consumable supplier usually ask three questions: what 
 | Incoming material | Copper alloy grade, wire, moulding compound, purchased parts | Incoming inspection note |
 | First article | Dimensions, thread, bore and fit against drawing or sample | First-article report |
 | In-process | Critical dimensions during turning and assembly | Process inspection record |
-| Final inspection | Key dimensions at 100% for critical features; visual and functional checks | Batch inspection record |
+| Final inspection | Critical dimensions, visual and functional checks as specified in the agreed inspection plan | Batch inspection record |
 | Pre-shipment | Sampling by batch, packing and label check | Shipment record |
 | Complaint | Root cause and corrective action | 8D or corrective-action report |
 
@@ -39,7 +39,7 @@ Reports are issued for the product family and batch they cover. If a tender requ
 
 ## What we do not claim
 
-We do not claim ISO 9001, CE, TÜV or any other management-system or product certification on this site. If a certificate is not listed above, it is not being represented as available. This is deliberate: buyers should be able to rely on the statement.
+See [main-site quality information](https://weiching-tech.com/about/#quality). Before relying on any certificate or conformity declaration, verify the current legal entity, site, product model and scope. Documentation is confirmed for the specific order.
 
 Compliance markings that appear on a customer's own drawing or specification remain the customer's requirement. Where a destination market requires a declaration we cannot issue, we say so before the order rather than after it.
 

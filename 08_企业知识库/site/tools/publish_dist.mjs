@@ -19,7 +19,7 @@ const DIST = path.resolve(SITE, "../dist");
 if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
-const FILES = ["_headers", "robots.txt", "sitemap.xml", "llms.txt", "feed.xml"];
+const FILES = ["_headers", "_redirects", "robots.txt", "sitemap.xml", "llms.txt", "feed.xml"];
 const DIRS = ["assets", "data"];
 const SKIP_DIRS = new Set(["functions", ".wrangler", "tools", "node_modules", "kb"]);
 
