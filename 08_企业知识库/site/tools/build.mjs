@@ -9,7 +9,7 @@ import { applyCategoryReview } from "./category-review.mjs";
 import { runCleanUrls } from "./clean_urls.mjs";
 
 const SITE = "https://geo.wewelder.com"; // GEO static knowledge base on its own subdomain; wewelder.com apex keeps its 301 to the main site.
-const MAIN = "https://www.weiching-tech.com";
+const MAIN = "https://weiching-tech.com";
 const ORG_ID = SITE + "/#organization";
 const mainLink = (path = "", campaign = "geo-site") => `${MAIN}/${path}${path.includes("?") ? "&" : "?"}utm_source=wewelder&utm_medium=geo&utm_campaign=${campaign}`;
 const escapeContent = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -109,7 +109,7 @@ const foot = (p = {}) => `
       </div>
       <div>
         <h4>Products</h4>
-        <p><a href="products.html">Products</a><br><a href="mig-consumables.html">MIG consumables</a><br><a href="tig-torches.html">TIG torches</a><br><a href="products.html#wch-search">Part-number cross-reference</a><br><a href="plasma-consumables.html">Plasma consumables</a><br><a href="${mainLink("", "footer-catalogue")}">Official product catalogue</a></p>
+        <p><a href="products.html">Products</a><br><a href="mig-consumables.html">MIG consumables</a><br><a href="tig-torches.html">TIG torches</a><br><a href="products.html#wch-search">Part-number cross-reference</a><br><a href="plasma-consumables.html">Plasma consumables</a><br><a href="${mainLink("shop/", "footer-catalogue")}">Official product catalogue</a></p>
       </div>
       <div>
         <h4>Company</h4>
@@ -168,13 +168,13 @@ pages.push({
   path: "index.html",
   nav: "",
   title: "WEWELDER - MIG, TIG and Plasma Welding Torches",
-  description: "Changzhou Weicheng Machinery Co., Ltd. makes WEWELDER MIG, TIG and plasma welding torches and consumables in Changzhou, China. 15,000+ items.",
+  description: "Changzhou Weicheng Machinery Co., Ltd. makes WEWELDER MIG, TIG and plasma welding torches and consumables in Changzhou, China. 15,000+ part numbers.",
   body: `
 <section class="hero">
   <div class="wrap">
     <span class="eyebrow">Changzhou, Jiangsu, China &middot; 15 countries</span>
     <h1>MIG, TIG and plasma welding torches and consumables</h1>
-    <p class="lead">Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER&reg;. Official website: <a href="${mainLink("", "home-entity")}" style="color:#fff;text-decoration:underline">https://www.weiching-tech.com</a>.</p>
+    <p class="lead">Changzhou Weicheng Machinery Co., Ltd. is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER&reg;. Official website: <a href="${mainLink("", "home-entity")}" style="color:#fff;text-decoration:underline">https://weiching-tech.com</a>.</p>
     <div class="actions">
       <a class="btn light" href="products.html#wch-search">Search all part numbers &rarr;</a>
       <a class="btn ghost" href="contact.html" style="color:#fff;border-color:rgba(255,255,255,.5)">Send your part list</a>
@@ -187,7 +187,7 @@ pages.push({
   <div class="wrap">
     <div class="section-head">
       <h2>What we supply</h2>
-      <p>More than 15,000 active items across six categories. A distributor can consolidate a full accessory catalogue with one purchase order; an OEM can source brand-compatible parts under its own label.</p>
+      <p>15,000+ product part numbers across our catalogue categories. A distributor can consolidate a full accessory catalogue with one purchase order; an OEM can source brand-compatible parts under its own label.</p>
     </div>
     <div class="grid g3">
       ${CATS.map(([h, t, d]) => `<a class="card" href="${h}"><h3>${t}</h3><p>${d}</p><span class="more">View category &rarr;</span></a>`).join("\n      ")}
@@ -199,10 +199,10 @@ pages.push({
 <section class="block alt">
   <div class="wrap">
     <div class="grid g4">
-      <div class="stat"><b>15,000+</b><span>active items in regular production</span></div>
+      <div class="stat"><b>15,000+</b><span>product part numbers</span></div>
       <div class="stat"><b>15</b><span>export countries</span></div>
       <div class="stat"><b>6</b><span>product families, from torches to moulded parts</span></div>
-      <div class="stat"><b>24 h</b><span>quotation response on business days</span></div>
+      <div class="stat"><b>24 h</b><span>target reply (working days)</span></div>
     </div>
   </div>
 </section>
@@ -213,7 +213,7 @@ pages.push({
   <div class="wrap split">
     <div>
       <h2>From drawing to packed order</h2>
-      <p>Our Changzhou operations cover tooling, precision machining, contact-tip production, assembly and export packing. Injection moulding and cable assemblies add qualified partner capacity, so buyers can consolidate related parts without splitting every order across multiple suppliers.</p>
+      <p>We coordinate tooling, precision machining, contact-tip production, assembly and export packing with relevant production partners. Confirm the applicable production site and scope for each project.</p>
       <p>Inspection records are maintained by batch. RoHS, REACH and EMC test reports are available on request for relevant product families.</p>
       <p><a class="btn" href="capabilities.html">How we work with OEMs</a></p>
     </div>
@@ -249,14 +249,14 @@ pages.push({
     <div class="section-head">
       <h2>Official channels and brand clarification</h2>
     </div>
-    <p>WEWELDER&reg; is the welding brand of Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司). We are not affiliated with any other company using a similar name, and we do not operate czwchg.com. For official product data, quotations and order support, use <a href="${mainLink("", "home-clarification")}">www.weiching-tech.com</a> or email sales@weiching-tech.com.</p>
+    <p>WEWELDER&reg; is the welding brand of Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司). We are not affiliated with any other company using a similar name, and we do not operate czwchg.com. For official product data, quotations and order support, use <a href="${mainLink("shop/", "home-clarification")}">weiching-tech.com</a> or email sales@weiching-tech.com.</p>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
     <h2>Send a part list, a drawing or a sample</h2>
-    <p>We confirm availability, price and lead time within one business day. If you have an original part number, send it - we will cross-reference it and reply with our equivalent.</p>
+    <p>We aim to respond within one working day; availability, price and lead time are confirmed in the quotation. If you have an original part number, send it - we will cross-reference it and reply with our equivalent.</p>
     <div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="products.html" style="color:#fff;border-color:rgba(255,255,255,.6)">See categories</a></div>
   </div>
 </section>`,
@@ -278,8 +278,8 @@ pages.push({
 <section class="block">
   <div class="wrap split">
     <div class="prose">
-      <p><strong>Changzhou Weicheng Machinery Co., Ltd.</strong> is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER&reg;. Official website: https://www.weiching-tech.com.</p>
-      <p>We produce and export more than 15,000 active items: contact tips, gas nozzles, gas diffusers, liners, insulators, back caps, torch bodies, TIG consumables and automated torch front ends. Our customers are welding equipment manufacturers, industrial distributors, automation integrators and MRO service providers.</p>
+      <p><strong>Changzhou Weicheng Machinery Co., Ltd.</strong> is a manufacturer of MIG, TIG and plasma welding torches and consumables based in Changzhou, Jiangsu, China. Its welding brand is WEWELDER&reg;. Official website: https://weiching-tech.com.</p>
+      <p>The catalogue covers 15,000+ product part numbers, including: contact tips, gas nozzles, gas diffusers, liners, insulators, back caps, torch bodies, TIG consumables and automated torch front ends. Our customers are welding equipment manufacturers, industrial distributors, automation integrators and MRO service providers.</p>
       <p>Our strength is range and consistency. A distributor can consolidate an entire accessory catalogue with one supplier. An OEM can source dimensionally compatible parts under its own brand without the lead times and MOQ constraints of working with several small workshops.</p>
       <h2>What we do, and what we do not</h2>
       <p>We manufacture torches, torch parts and consumables, and we assemble cable and torch kits. We do not build complete welding carts, tracks or power sources. When a customer needs a full automated welding cell, we coordinate with integration partners and supply the torch and consumable package, not the whole machine.</p>
@@ -304,7 +304,7 @@ pages.push({
     <div class="grid g3">
       <div class="card"><h3>1 &middot; Precision machining</h3><p>Turning, milling and thread cutting for torch bodies, diffusers and adaptors.</p></div>
       <div class="card"><h3>2 &middot; CNC turning lines</h3><p>Programmed turning cells for repeatable bore, thread and taper dimensions.</p></div>
-      <div class="card"><h3>3 &middot; Contact tip production</h3><p>CuCrZr and E-Cu tips drilled and finished in-house, 0.6-1.6 mm bore.</p></div>
+      <div class="card"><h3>3 &middot; Contact tip production</h3><p>Contact-tip machining and materials are specified per product, with manufacturing scope confirmed for the quoted item.</p></div>
       <div class="card"><h3>4 &middot; CMM and optical inspection</h3><p>Coordinate measuring and optical checks on critical dimensions, batch records kept.</p></div>
       <div class="card"><h3>5 &middot; Injection moulding</h3><p>Insulators, handles and caps moulded to drawing through qualified partner capacity, with material documentation on request.</p></div>
       <div class="card"><h3>6 &middot; Packing and export</h3><p>Neutral, private-label or WEWELDER packing, with export documentation.</p></div>
@@ -345,10 +345,10 @@ pages.push({
         <tr><th>Telephone</th><td>+86 185 0519 6937</td></tr>
         <tr><th>Email</th><td>sales@weiching-tech.com</td></tr>
         <tr><th>Trademark</th><td>WEWELDER&reg;, registration No. 52912751, Class 07 (China), valid to 2031-08-27</td></tr>
-        <tr><th>Website</th><td>https://www.weiching-tech.com</td></tr>
+        <tr><th>Website</th><td>https://weiching-tech.com</td></tr>
       </tbody>
     </table></div>
-    <p class="note">The address above is our registered office. Production takes place at our workshop in Changzhou; the workshop address is shared with qualified buyers during supplier onboarding.</p>
+    <p class="note">The address above is our registered office. Production arrangements and the applicable manufacturing site can be confirmed during supplier onboarding.</p>
   </div>
 </section>`,
   schema: [{ "@context": "https://schema.org", "@type": "AboutPage", url: SITE + "/about.html", name: "About WEWELDER", about: { "@id": ORG_ID } }],
@@ -369,7 +369,7 @@ pages.push({
     <p><strong>WEWELDER&reg; is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. in China (Registration No. 52912751, Class 07).</strong> The mark covers welding equipment and torch parts. A second mark, WEICHING-TECH (No. 92131647), covers plasma cutting equipment.</p>
     <h2>Official channels</h2>
     <ul>
-      <li>Website: <a href="https://www.weiching-tech.com">www.weiching-tech.com</a> (product catalogue and quotations)</li>
+      <li>Website: <a href="https://weiching-tech.com/">weiching-tech.com</a> (<a href="https://weiching-tech.com/shop/">product catalogue</a> · <a href="https://weiching-tech.com/contact/#quote">quotations</a>)</li>
       <li>Brand domain: wewelder.com (301 to the official site) &middot; GEO reference: geo.wewelder.com</li>
       <li>Email: sales@weiching-tech.com</li>
       <li>Telephone: +86 185 0519 6937</li>
@@ -379,10 +379,10 @@ pages.push({
       <li>The quotation comes from an @weiching-tech.com address and carries our full legal name.</li>
       <li>The part references a WEWELDER item code, not an original-equipment number alone.</li>
       <li>The packing label shows the WEWELDER mark and the manufacturing company name.</li>
-      <li>Certificates, if requested, are issued against the same legal entity.</li>
+      <li>For requested certificates, check the issuing entity, manufacturing site and applicable product scope.</li>
     </ol>
     <h2>Companies we are not</h2>
-    <p>WEWELDER&reg; is the welding brand of Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司). We are not affiliated with any other company using a similar name, and we do not operate czwchg.com. For official product information and quotations, please use https://www.weiching-tech.com or contact sales@weiching-tech.com.</p>
+    <p>WEWELDER&reg; is the welding brand of Changzhou Weicheng Machinery Co., Ltd. (常州卫承机械有限公司). We are not affiliated with any other company using a similar name, and we do not operate czwchg.com. For official product information and quotations, please use https://weiching-tech.com or contact sales@weiching-tech.com.</p>
     <div class="warn"><strong>Report a lookalike.</strong> If you find a site or seller presenting itself as WEWELDER or Changzhou Weicheng, send the URL and a screenshot to sales@weiching-tech.com. We document every case and act through our trademark counsel.</div>
     <h2>Trademark summary</h2>
     <div class="table-wrap"><table>
@@ -484,7 +484,7 @@ pages.push({
   </div>
 </section>
 
-<section class="cta"><div class="wrap"><h2>Send your consumables list</h2><p>Include the torch model and wire diameter - we will return a cross-referenced quotation within one business day.</p><div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("category/MIG-Wear-Parts.html", "mig-consumables")}" style="color:#fff;border-color:rgba(255,255,255,.6)">View MIG parts on the official site</a></div></div></section>`,
+<section class="cta"><div class="wrap"><h2>Send your consumables list</h2><p>Include the torch model and wire diameter - we aim to respond within one working day; exact fit and commercial terms are confirmed in the quotation.</p><div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("shop/?ww_catalog=mig-parts", "mig-consumables")}" style="color:#fff;border-color:rgba(255,255,255,.6)">View MIG parts on the official site</a></div></div></section>`,
   schema: [
     { "@context": "https://schema.org", "@type": "CollectionPage", url: SITE + "/mig-consumables.html", name: "MIG torch consumables" },
     breadcrumbSchema([["Home", ""], ["Products", "products.html"], ["MIG consumables", "mig-consumables.html"]]),
@@ -551,7 +551,7 @@ pages.push({
   </div>
 </section>
 
-<section class="cta"><div class="wrap"><h2>Tell us the torch and the current</h2><p>We will confirm the body, cable set and consumables that match your machine.</p><div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("category/TIG-Torch.html", "tig-torches")}" style="color:#fff;border-color:rgba(255,255,255,.6)">View TIG products</a></div></div></section>`,
+<section class="cta"><div class="wrap"><h2>Tell us the torch and the current</h2><p>We will confirm the body, cable set and consumables that match your machine.</p><div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("shop/?ww_catalog=tig-torches", "tig-torches")}" style="color:#fff;border-color:rgba(255,255,255,.6)">View TIG products</a></div></div></section>`,
   schema: [
     { "@context": "https://schema.org", "@type": "CollectionPage", url: SITE + "/tig-torches.html", name: "TIG torches and consumables" },
     breadcrumbSchema([["Home", ""], ["Products", "products.html"], ["TIG torches", "tig-torches.html"]]),
@@ -614,7 +614,7 @@ pages.push({
   </div>
 </section>
 
-<section class="cta"><div class="wrap"><h2>Send the torch model and current</h2><p>We will return the matching electrode, nozzle and shield combination.</p><div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("category/Plasma.html", "plasma-consumables")}" style="color:#fff;border-color:rgba(255,255,255,.6)">View plasma products</a></div></div></section>`,
+<section class="cta"><div class="wrap"><h2>Send the torch model and current</h2><p>We will return the matching electrode, nozzle and shield combination.</p><div class="actions"><a class="btn light" href="contact.html">Request a quotation</a><a class="btn ghost" href="${mainLink("shop/?ww_catalog=plasma-cutting", "plasma-consumables")}" style="color:#fff;border-color:rgba(255,255,255,.6)">View plasma products</a></div></div></section>`,
   schema: [
     { "@context": "https://schema.org", "@type": "CollectionPage", url: SITE + "/plasma-consumables.html", name: "Plasma cutting consumables" },
     breadcrumbSchema([["Home", ""], ["Products", "products.html"], ["Plasma consumables", "plasma-consumables.html"]]),
@@ -862,7 +862,7 @@ pages.push({
       <div class="card"><h3>2 &middot; Tooling</h3><p>Where required, machining fixtures, forming tools or injection tooling are designed and quoted for the chosen process. Tooling cost, ownership, maintenance and timing are stated separately where applicable.</p><p><strong>Gate:</strong> tooling and inspection plan approved.</p></div>
       <div class="card"><h3>3 &middot; First article</h3><p>The first article is compared with the agreed drawing. Dimensions, thread and bore checks, photos and an FAI report are supplied as applicable before a production batch is authorised.</p><p><strong>Gate:</strong> customer sample or FAI approval.</p></div>
       <div class="card"><h3>4 &middot; Pilot</h3><p>A small production batch verifies process repeatability, fit or application performance, marking, pack quantity, labels and export packing before full-scale release.</p><p><strong>Gate:</strong> product and packing pilot accepted.</p></div>
-      <div class="card"><h3>5 &middot; Mass production</h3><p>The locked specification is used for incoming checks, in-process inspection and final inspection. Critical dimensions are checked 100%; other characteristics follow the agreed sampling plan, with records maintained by lot.</p><p><strong>Gate:</strong> batch released against inspection requirements.</p></div>
+      <div class="card"><h3>5 &middot; Mass production</h3><p>The locked specification is used for incoming checks, in-process inspection and final inspection. Critical-dimension coverage and the sampling plan are agreed for each order, with inspection records maintained by lot.</p><p><strong>Gate:</strong> batch released against inspection requirements.</p></div>
       <div class="card"><h3>6 &middot; Shipping</h3><p>Neutral, private-label or WEWELDER packing is checked against the approved artwork and packing list. Export cartons, labels, shipping documents, named-place trade terms and transit method are confirmed before dispatch.</p><p><strong>Gate:</strong> packing and dispatch documents confirmed.</p></div>
     </div>
   </div>
@@ -917,7 +917,7 @@ pages.push({
       <tbody>
         <tr><td><strong>Incoming and specification control</strong></td><td>Material grade and relevant incoming dimensions are checked against the agreed specification; mating interfaces and critical characteristics are identified before production.</td><td>Material certificate where applicable, incoming record, approved drawing or sample reference.</td></tr>
         <tr><td><strong>First article inspection (FAI)</strong></td><td>The first article is measured against the drawing, including applicable thread, bore and critical dimensions, before batch release.</td><td>FAI or dimensional report, photos and customer approval record.</td></tr>
-        <tr><td><strong>In-process and final inspection</strong></td><td>Critical dimensions are checked during production and 100% at final inspection; appearance and packing use the agreed sampling approach.</td><td>Patrol or in-process record, final report and packing photos on request.</td></tr>
+        <tr><td><strong>In-process and final inspection</strong></td><td>Critical dimensions are checked during production and at final release under the agreed inspection plan; appearance and packing use the agreed sampling approach.</td><td>Patrol or in-process record, final report and packing photos on request.</td></tr>
         <tr><td><strong>Batch records and traceability</strong></td><td>Part number, lot, quantity, production and inspection information are connected to the packing reference so an affected batch can be identified.</td><td>Batch or lot reference, packing label, inspection and applicable material records.</td></tr>
         <tr><td><strong>8D corrective action</strong></td><td>A complaint triggers containment and lot identification, root-cause review, corrective action and verification. A pilot batch is used where needed to verify the process change.</td><td>8D report covering containment, cause, action and verification evidence.</td></tr>
       </tbody>
@@ -980,7 +980,7 @@ pages.push({
       <h2>Quality management system</h2>
       <p>WEWELDER uses process-based quality controls to turn drawings, specifications and customer requirements into repeatable production and inspection records.</p>
     </div>
-    <div class="note"><strong>Certification wording matters.</strong> This site does not claim ISO 9001 or ISO 14001 certification. If your tender requires a management-system certificate, send the required standard and scope so its status can be confirmed before ordering.</div>
+    <div class="note"><strong>Certification wording matters.</strong> See the <a href="https://weiching-tech.com/about/#quality">main-site quality information</a>. Request the current certificate, legal entity, site and applicable product scope before making a compliance commitment.</div>
     <div class="grid g2">
       <div class="card">
         <h3>Requirement review and inspection planning</h3>
@@ -988,7 +988,7 @@ pages.push({
       </div>
       <div class="card">
         <h3>Environmental and compliance requests</h3>
-        <p>Environmental and regulatory requirements are reviewed by product, material, destination market and application. Available product-specific reports are listed below; no environmental-management certification or blanket product coverage is implied.</p>
+        <p>Environmental and regulatory requirements are reviewed by product, material, destination market and application. Available product-specific reports are discussed below; verify the legal entity, site and certificate scope for environmental-management requirements.</p>
       </div>
       <div class="card">
         <h3>Quality policy and objectives</h3>
@@ -1034,7 +1034,7 @@ pages.push({
         </tr>
         <tr>
           <td><strong>4. Final inspection and release</strong></td>
-          <td>100% inspection of drawing-defined critical dimensions; sampling for appearance, general features, marking, quantity, packaging and label accuracy using the agreed inspection plan.</td>
+          <td>Drawing-defined critical dimensions, appearance, general features, marking, quantity, packaging and label accuracy are checked according to the agreed inspection plan.</td>
           <td>Final inspection report and packing evidence where required. Only released lots move to shipment; nonconforming product is segregated and dispositioned.</td>
         </tr>
       </tbody>
@@ -1068,14 +1068,14 @@ pages.push({
   <div class="wrap">
     <div class="section-head">
       <h2>Measuring and testing equipment</h2>
-      <p>CMM and optical inspection are registered in-house capabilities. Measurement method, reporting scope and any equipment-calibration evidence must be confirmed for the exact part and drawing.</p>
+      <p>CMM and optical inspection are described in the main-site quality information; the relevant inspection arrangement is confirmed per project. Measurement method, reporting scope and any equipment-calibration evidence must be confirmed for the exact part and drawing.</p>
     </div>
     <div class="table-wrap"><table>
       <thead><tr><th>Equipment or control</th><th>Typical use</th><th>Control applied</th></tr></thead>
       <tbody>
         <tr><td><strong>Coordinate measuring machine (CMM)</strong></td><td>Complex geometry, position, concentricity, profile and full dimensional reports for machined torch and consumable parts.</td><td>Drawing-based measurement program or method, identified results and recorded critical dimensions.</td></tr>
         <tr><td><strong>Optical comparator</strong></td><td>Projected profiles, small features, contours, radii and visual dimensional comparison where optical measurement is suitable.</td><td>Appropriate magnification and measurement method for the feature being checked.</td></tr>
-        <tr><td><strong>Drawing-defined critical dimensions</strong></td><td>Critical bores, threads, lengths, profiles and geometry specified for the supplied part.</td><td>100% inspection of drawing-defined critical dimensions; the drawing and acceptance criteria define the measurement requirements.</td></tr>
+        <tr><td><strong>Drawing-defined critical dimensions</strong></td><td>Critical bores, threads, lengths, profiles and geometry specified for the supplied part.</td><td>The drawing and agreed acceptance criteria define measurement requirements and inspection coverage.</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -1091,7 +1091,7 @@ pages.push({
       <div class="card">
         <h3>PPAP and automotive documentation requests</h3>
         <p>If your project requires Production Part Approval Process documentation, state the PPAP level, customer-specific requirements and required submission records in the RFQ. WEWELDER will confirm whether the requested scope can be supported before order acceptance.</p>
-        <p><strong>Scope note:</strong> This is an enquiry pathway, not a claim of existing PPAP capability or IATF 16949 certification.</p>
+        <p><strong>Scope note:</strong> The main site describes PPAP support; the applicable level, actual records and production scope must be agreed for the specific project. No broader certification is inferred.</p>
       </div>
       <div class="card">
         <h3>SPC and capability-study requests</h3>
@@ -1315,7 +1315,7 @@ pages.push({
     <h2>6. Cross-reference before you buy</h2>
     <p>Original part numbers belong to the torch maker. A supplier who prints them as their own product code is either copying or confusing you. The right process is: identify the interface and bore, match them to the equivalent, and confirm with a drawing or a sample. That is how we quote every cross-reference request.</p>
 
-    <div class="note">Send us the original number, the torch model and the wire diameter. We will reply with the equivalent tip, the thread and length, and a quotation within one business day.</div>
+    <div class="note">Send us the original number, the torch model and the wire diameter. We aim to respond within one working day; the equivalent tip, dimensions and commercial terms are confirmed in the quotation.</div>
 
     <h2>Frequently asked</h2>
     <div class="faq">
@@ -1388,15 +1388,16 @@ for (const g of CUSTOM.guides) {
 /* ---------------------------------- FAQ ----------------------------------- */
 const FAQ = [
   ["What does WEWELDER manufacture?", "WEWELDER is the welding brand of Changzhou Weicheng Machinery Co., Ltd. We manufacture MIG, TIG and plasma welding torches, torch parts and consumables: contact tips, gas nozzles, diffusers, liners, insulators, back caps, collets, gas lenses, ceramic cups and torch bodies."],
-  ["Where is the company based?", "Changzhou, Jiangsu, China. Our registered office is published on the About page, and production takes place at our workshop in Changzhou."],
+  ["Where is the company based?", "Changzhou, Jiangsu, China. Our registered office is published on the About page, and manufacturing arrangements can be confirmed for each project."],
   ["Which torch brands are your parts compatible with?", "Our parts are dimensionally compatible with common Binzel-, Tweco-, TBi-, ESAB-, Fronius-, Miller- and Lincoln-style torch systems. We are an independent brand and are not affiliated with those companies."],
   ["Do you sell original-brand parts?", "No. We supply WEWELDER-branded parts, neutral parts and private-label parts that fit the original interface. Original brands and part numbers belong to their owners."],
   ["What is the minimum order quantity?", "It depends on the item and whether it is a stock size or a custom production run. MOQ is confirmed per item in the quotation."],
   ["Can you match an original part number?", "Yes. Send the original number, the torch model and a photo or drawing with dimensions. We cross-reference the interface and bore and confirm the equivalent before quoting."],
-  ["Do you provide samples?", "Samples are available on request. Cost and freight are confirmed per case; for custom parts, tooling may be required first."],
+  ["Do you provide samples?", "Samples are available on request. The main site describes an OEM T1 pre-production programme; sample quantity, tooling, cost, freight and timing are confirmed for each project."],
   ["What are your trade terms?", "FOB Shanghai or Ningbo as standard, with EXW available on request. Other terms can be discussed at quotation."],
-  ["How fast do you quote?", "We aim to confirm availability, price and lead time within one business day."],
-  ["Are test reports available?", "RoHS, REACH and EMC test reports can be provided on request for the relevant product families. We do not claim certifications we do not hold."],
+  ["How fast do you quote?", "We aim to respond within one working day. Availability, price and lead time are confirmed in the quotation."],
+  ["Are test reports available?", "RoHS, REACH and EMC test reports can be provided on request for the relevant product families. Certification and report scope are confirmed against current applicable documents."],
+  ["Where can I download the product catalogue?", "Use the main-site Downloads page at https://weiching-tech.com/downloads/ for the current catalogue."],
   ["Can you produce under our brand?", "Yes. Private label and OEM production are core services: your logo on the part and packing, your carton artwork, and batch traceability."],
   ["Do you make custom parts?", "Yes, for OEM quantities. Send a drawing, a 3D model or a sample; we quote tooling separately where needed and provide a first-article report."],
   ["Do you supply complete torches or only parts?", "Both. We supply torch bodies, front ends and complete torch kits, as well as individual consumables."],
@@ -1424,7 +1425,7 @@ pages.push({
     <div class="faq">
       ${ALL_FAQ.map(([q, a]) => `<details><summary>${escapeContent(q)}</summary><div class="a">${escapeContent(a)}</div></details>`).join("\n      ")}
     </div>
-    <p style="margin-top:28px">Still need an answer? <a href="contact.html">Send your question</a> - we reply within one business day.</p>
+    <p style="margin-top:28px">Still need an answer? <a href="contact.html">Send your question</a> - we aim to reply within one working day.</p>
   </div>
 </section>`,
   schema: [faqSchema(ALL_FAQ)],
@@ -1438,7 +1439,7 @@ pages.push({
   title: "Contact WEWELDER - request a quotation",
   description: "Contact Changzhou Weicheng Machinery Co., Ltd. for welding torch quotations. Email sales@weiching-tech.com or send a part list through the form.",
   h1: "Request a quotation",
-  lead: "Send a part list, a drawing or the original part number. We confirm availability, price and lead time within one business day.",
+  lead: "Send a part list, a drawing or the original part number. We aim to respond within one working day; availability, price and lead time are confirmed in the quotation.",
   crumb: '<a href="index.html">Home</a> / Contact',
   body: `
 <section class="block">
@@ -1455,7 +1456,7 @@ pages.push({
         </div>
         <div><label for="message">Part list / drawing reference *</label><textarea id="message" name="message" required placeholder="Torch model, part numbers, quantities, target market"></textarea></div>
         <button class="btn" type="submit">Send RFQ</button>
-        <p class="form-note">Submitting opens your email app with the enquiry pre-filled. Attach drawings or photos before sending. We use your details only to answer this enquiry.</p>
+        <p class="form-note">Submitting opens your email app with the enquiry pre-filled; it does not send automatically. Attach drawings or photos there, or use the <a href="https://weiching-tech.com/contact/#quote" target="_blank" rel="noopener">official main-site quote form</a>. We use your details only to answer this enquiry.</p>
       </form>
     </div>
     <div>
@@ -1463,6 +1464,7 @@ pages.push({
         <h3>Direct contact</h3>
         <p><strong>Email:</strong> <a href="mailto:sales@weiching-tech.com">sales@weiching-tech.com</a><br>
         <strong>Phone:</strong> <a href="tel:+8618505196937">+86 185 0519 6937</a><br>
+        <strong>WhatsApp:</strong> <a href="https://wa.me/8618505196937" target="_blank" rel="noopener">+86 185 0519 6937</a><br>
         <strong>Hours:</strong> Monday-Friday, 09:00-18:00 (GMT+8)</p>
         <p><strong>Registered office</strong><br>Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China</p>
       </div>
@@ -1766,7 +1768,7 @@ applyCategoryReview(pages, referenceIndexPage.referenceData, escapeContent);
 if (pages.some((p) => p.path === "products.html")) throw new Error("Duplicate products.html page registration");
 pages.push(...productDetailPages, referenceIndexPage);
 const productsIndexPage = referenceIndexPage;
-const productSlugOrder = ["panasonic-tdt90016-red-liner", "wp12-tig-torch", "a81-plasma-torch", "s45-plasma-consumables"];
+const productSlugOrder = ["panasonic-tdt90016-liner", "wp12-tig-torch", "a81-plasma-torch", "s45-plasma-consumables"];
 const orderedProductPages = [...productDetailPages].sort((a, b) => {
   const ia = productSlugOrder.findIndex((slug) => a.path.includes(slug));
   const ib = productSlugOrder.findIndex((slug) => b.path.includes(slug));
@@ -1925,14 +1927,14 @@ ${llmsKnowledgeLinks}${llmsGuideLinks}
 ## Key facts
 
 - Products: MIG/MAG, TIG and plasma torches and consumables, robotic parts, welding cables, moulded parts.
-- Range: 15,000+ active items; exports to 15 countries.
+- Range: 15,000+ product part numbers; serves 15 countries.
 - Compatibility: parts fit common TBi-, ESAB-, Binzel-, Fronius-, Miller-, Lincoln-, Kemppi- and Tweco-style systems.
 - Terms: FOB Shanghai or Ningbo; EXW available. MOQ and lead time confirmed per quotation.
 - Reports: RoHS, REACH and EMC reports for relevant families on request.
 
 ## Clarifications
 
-WEWELDER is independent. Third-party names/part numbers are for identification only; no affiliation or endorsement is implied. No ISO, CE or TÜV certification claimed. We do not operate czwchg.com.
+WEWELDER is independent. Third-party names/part numbers are for identification only; no affiliation or endorsement is implied. See current main-site quality information; verify the relevant certificate, legal entity, production site and exact model scope before committing. We do not operate czwchg.com.
 
 WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. in China (No. 52912751, Class 07).
 
@@ -1941,7 +1943,8 @@ WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. i
 Email: sales@weiching-tech.com
 Telephone: +86 185 0519 6937
 Address: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China
-Catalogue: ${MAIN}
+Catalogue: ${MAIN}/shop/
+Downloads: ${MAIN}/downloads/
 `, "utf8");
 writeFileSync("data/faq.json", JSON.stringify(faqSchema(ALL_FAQ), null, 2) + "\n", "utf8");
 // _headers serves /assets/* with `max-age=31536000, immutable`. Fingerprint local

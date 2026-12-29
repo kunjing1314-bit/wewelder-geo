@@ -1,13 +1,13 @@
 # WEWELDER
 
-Changzhou Weicheng Machinery Co., Ltd. makes MIG and TIG welding torches and consumables (core lines) plus plasma torches and consumables in Changzhou, China. Brand: WEWELDER®. Official site: https://www.weiching-tech.com. GEO reference site: https://geo.wewelder.com.
+Changzhou Weicheng Machinery Co., Ltd. makes MIG and TIG welding torches and consumables (core lines) plus plasma torches and consumables in Changzhou, China. Brand: WEWELDER®. Official site: https://weiching-tech.com. GEO reference site: https://geo.wewelder.com.
 
 ## Products (MIG and TIG core)
 
 - https://geo.wewelder.com/products — MIG/TIG ranges and 2,352-row cross-reference table
 - https://geo.wewelder.com/mig-consumables — MIG tips, nozzles, diffusers, liners
 - https://geo.wewelder.com/tig-torches — TIG torches (WP-12/17/26), collets, gas lenses
-- https://geo.wewelder.com/product-panasonic-tdt90016-red-liner — MIG consumable
+- https://geo.wewelder.com/product-panasonic-tdt90016-liner — MIG consumable
 - https://geo.wewelder.com/product-wp12-tig-torch — TIG torch
 
 ## Plasma (secondary; no GIN)
@@ -45,18 +45,21 @@ Changzhou Weicheng Machinery Co., Ltd. makes MIG and TIG welding torches and con
 - https://geo.wewelder.com/guide-mig-torch-consumables
 - https://geo.wewelder.com/guide-mig-torch-selection
 - https://geo.wewelder.com/guide-welding-consumable-compatibility
+- https://geo.wewelder.com/guide-mig-contact-tip-rfq-checklist
+- https://geo.wewelder.com/guide-tig-gas-lens-kit-ordering
+- https://geo.wewelder.com/guide-plasma-consumable-life-lot-comparison
 
 ## Key facts
 
 - Products: MIG/MAG, TIG and plasma torches and consumables, robotic parts, welding cables, moulded parts.
-- Range: 15,000+ active items; exports to 15 countries.
+- Range: 15,000+ product part numbers; serves 15 countries.
 - Compatibility: parts fit common TBi-, ESAB-, Binzel-, Fronius-, Miller-, Lincoln-, Kemppi- and Tweco-style systems.
 - Terms: FOB Shanghai or Ningbo; EXW available. MOQ and lead time confirmed per quotation.
 - Reports: RoHS, REACH and EMC reports for relevant families on request.
 
 ## Clarifications
 
-WEWELDER is independent. Third-party names/part numbers are for identification only; no affiliation or endorsement is implied. No ISO, CE or TÜV certification claimed. We do not operate czwchg.com.
+WEWELDER is independent. Third-party names/part numbers are for identification only; no affiliation or endorsement is implied. See current main-site quality information; verify the relevant certificate, legal entity, production site and exact model scope before committing. We do not operate czwchg.com.
 
 WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. in China (No. 52912751, Class 07).
 
@@ -65,4 +68,5 @@ WEWELDER® is a registered trademark of Changzhou Weicheng Machinery Co., Ltd. i
 Email: sales@weiching-tech.com
 Telephone: +86 185 0519 6937
 Address: Room 1503, Building 10, Xinghe City Garden Phase 6, Hutang Town, Wujin District, Changzhou, Jiangsu, China
-Catalogue: https://www.weiching-tech.com
+Catalogue: https://weiching-tech.com/shop/
+Downloads: https://weiching-tech.com/downloads/

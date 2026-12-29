@@ -15,7 +15,7 @@
       "name": "Where is the company based?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Changzhou, Jiangsu, China. Our registered office is published on the About page, and production takes place at our workshop in Changzhou."
+        "text": "Changzhou, Jiangsu, China. Our registered office is published on the About page, and manufacturing arrangements can be confirmed for each project."
       }
     },
     {
@@ -55,7 +55,7 @@
       "name": "Do you provide samples?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Samples are available on request. Cost and freight are confirmed per case; for custom parts, tooling may be required first."
+        "text": "Samples are available on request. The main site describes an OEM T1 pre-production programme; sample quantity, tooling, cost, freight and timing are confirmed for each project."
       }
     },
     {
@@ -71,7 +71,7 @@
       "name": "How fast do you quote?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We aim to confirm availability, price and lead time within one business day."
+        "text": "We aim to respond within one working day. Availability, price and lead time are confirmed in the quotation."
       }
     },
     {
@@ -79,7 +79,15 @@
       "name": "Are test reports available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "RoHS, REACH and EMC test reports can be provided on request for the relevant product families. We do not claim certifications we do not hold."
+        "text": "RoHS, REACH and EMC test reports can be provided on request for the relevant product families. Certification and report scope are confirmed against current applicable documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I download the product catalogue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the main-site Downloads page at https://weiching-tech.com/downloads/ for the current catalogue."
       }
     },
     {
