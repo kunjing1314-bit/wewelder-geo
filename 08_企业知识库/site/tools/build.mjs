@@ -1194,7 +1194,27 @@ function inlineContent(value) {
 function customTableCells(line) {
   return line.trim().replace(/^\||\|$/g, "").split("|").map((x) => x.trim());
 }
-function renderCustomBody(text) {
+function validEditorialImage(f) {
+  if (!f || !/^assets\/editorial\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(f.src || "") ||
+      !f.alt || !f.caption || !Number.isInteger(f.width) || !Number.isInteger(f.height) ||
+      f.width <= 0 || f.height <= 0 || !existsSync(f.src)) {
+    throw new Error("Invalid editorial figure: " + (f?.src || "(missing)"));
+  }
+  return f;
+}
+function renderEditorialFigure(f, cover = false) {
+  f = validEditorialImage(f);
+  return `<figure class="editorial-figure${cover ? ' editorial-cover' : ''}"><img src="${escapeContent(f.src)}" alt="${escapeContent(f.alt)}" width="${f.width}" height="${f.height}" ${cover ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption>${escapeContent(f.caption)}</figcaption></figure>`;
+}
+function renderGuideListLink(g) {
+  const cover = g.coverImage ? validEditorialImage(g.coverImage) : null;
+  if (!cover) return `<a href="guide-${escapeContent(g.slug)}.html"><strong>${escapeContent(g.title)}</strong><span>${escapeContent(g.lead)}</span></a>`;
+  return `<a ${cover ? 'class="editorial-guide-link"' : ''} href="guide-${escapeContent(g.slug)}.html">${cover ? `<img class="editorial-guide-thumb" src="${escapeContent(cover.src)}" alt="${escapeContent(cover.alt)}" width="${cover.width}" height="${cover.height}" loading="lazy" decoding="async">` : ''}<div><strong>${escapeContent(g.title)}</strong><span>${escapeContent(g.lead)}</span></div></a>`;
+}
+function renderCustomBody(text, figures = []) {
+  const figureMap = new Map(figures.map(f => [f.id, validEditorialImage(f)]));
+  if (figures.length !== figureMap.size) throw new Error("Duplicate editorial figure ID");
+  const renderedFigures = new Set();
   const lines = String(text || "").replace(/\r/g, "").split("\n");
   let html = "", paragraph = [], list = "";
   const flushParagraph = () => { if (paragraph.length) { html += `<p>${inlineContent(paragraph.join(" "))}</p>`; paragraph = []; } };
@@ -1202,6 +1222,15 @@ function renderCustomBody(text) {
   for (let i = 0; i < lines.length; i++) {
     const t = lines[i].trim();
     if (!t) { flushParagraph(); flushList(); continue; }
+    const figure = t.match(/^\[\[figure:([a-z0-9-]+)\]\]$/);
+    if (figure) {
+      flushParagraph(); flushList();
+      const f = figureMap.get(figure[1]);
+      if (!f || renderedFigures.has(figure[1])) throw new Error("Unknown or repeated editorial figure: " + figure[1]);
+      renderedFigures.add(figure[1]);
+      html += renderEditorialFigure(f);
+      continue;
+    }
     if (t.startsWith("|") && i + 1 < lines.length && /^\|(?:\s*:?-+:?\s*\|)+$/.test(lines[i + 1].trim())) {
       flushParagraph(); flushList();
       html += `<div class="table-wrap"><table><thead><tr>${customTableCells(t).map((x) => `<th><span>${inlineContent(x)}</span></th>`).join("")}</tr></thead><tbody>`;
@@ -1226,6 +1255,7 @@ function renderCustomBody(text) {
     flushList(); paragraph.push(t);
   }
   flushParagraph(); flushList();
+  if (renderedFigures.size !== figureMap.size) throw new Error("Unused editorial figure");
   return html;
 }
 const RELATED_LABELS = { "mig-consumables.html": "MIG consumables", "tig-torches.html": "TIG torches", "plasma-consumables.html": "Plasma consumables", "products.html": "All product categories" };
@@ -1247,7 +1277,7 @@ pages.push({
   <div class="wrap" style="margin-top:28px">
     <div class="article-list">
       <a href="guide-mig-contact-tip.html"><strong>How to choose a MIG contact tip (and when to replace it)</strong><span>Bore size, thread, material, wear signs and cross-referencing an original number.</span></a>
-      ${CUSTOM.guides.slice().reverse().map((g) => `<a href="guide-${escapeContent(g.slug)}.html"><strong>${escapeContent(g.title)}</strong><span>${escapeContent(g.lead)}</span></a>`).join("\n      ")}
+      ${CUSTOM.guides.slice().reverse().map(renderGuideListLink).join("\n      ")}
       <a href="faq.html"><strong>Frequently asked questions</strong><span>MOQ, samples, trade terms, test reports and compatibility.</span></a>
     </div>
     <h2 style="margin-top:44px">From the knowledge base</h2>
@@ -1358,6 +1388,7 @@ for (const g of CUSTOM.guides) {
       author: { "@type": "Person", name: g.author || "Eason Wang" },
       publisher: { "@id": ORG_ID },
       datePublished: g.date, dateModified: g.modified || g.date,
+      ...(g.coverImage ? { image: [SITE + "/" + validEditorialImage(g.coverImage).src, ...(g.figures || []).map(f => SITE + "/" + validEditorialImage(f).src)] } : {}),
       mainEntityOfPage: SITE + "/" + file,
     },
     breadcrumbSchema([["Home", ""], ["Guides", "guides.html"], [g.title, file]]),
@@ -1369,6 +1400,7 @@ for (const g of CUSTOM.guides) {
     title: g.title,
     description: g.description,
     ogType: "article",
+    ...(g.coverImage ? { ogImage: validEditorialImage(g.coverImage).src } : {}),
     h1: escapeContent(g.h1),
     lead: escapeContent(g.lead),
     crumb: `<a href="index.html">Home</a> / <a href="guides.html">Guides</a> / ${escapeContent(g.title)}`,
@@ -1376,7 +1408,8 @@ for (const g of CUSTOM.guides) {
 <section class="block">
   <div class="wrap prose">
     <p class="meta">By ${escapeContent(g.author || "Eason Wang")}, WEWELDER &middot; Published ${escapeContent(g.date)} &middot; ${minutes} min read</p>
-    ${renderCustomBody(g.body)}
+    ${g.coverImage ? renderEditorialFigure(g.coverImage, true) : ""}
+    ${renderCustomBody(g.body, g.figures || [])}
     <div class="note">Send your part list, torch model or original part number. We will confirm the equivalent, MOQ and lead time at quotation.</div>
     ${faqs.length ? `<h2>Frequently asked</h2><div class="faq">${faqs.map(([q, a]) => `<details><summary>${escapeContent(q)}</summary><div class="a">${escapeContent(a)}</div></details>`).join("\n")}</div>` : ""}
     <p style="margin-top:30px"><a class="btn" href="contact.html">${escapeContent(g.cta || "Request a quotation")}</a> ${related}</p>

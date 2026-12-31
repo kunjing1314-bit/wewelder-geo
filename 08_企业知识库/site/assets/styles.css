@@ -347,3 +347,12 @@ form.rfq input:focus,form.rfq textarea:focus,form.rfq select:focus,.catalog-tool
 .featured-product-label{display:inline-block;margin-bottom:10px;color:var(--blue-dark);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 @media(max-width:1050px){.featured-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.featured-products{grid-template-columns:1fr}}
+
+/* Editorial guide visual assets: separate from text-only product records. */
+.editorial-figure{margin:26px 0 30px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.editorial-figure img{display:block;width:100%;height:auto;margin:0;max-width:100%}
+.editorial-figure figcaption{padding:12px 16px;color:var(--muted);font-size:.84rem;line-height:1.5;background:#f5f8fa}
+.editorial-cover{margin-top:18px}
+.article-list a.editorial-guide-link{display:grid;grid-template-columns:148px minmax(0,1fr);gap:18px;align-items:center}
+.editorial-guide-thumb{display:block;width:148px;height:96px;object-fit:cover;border-radius:6px}
+@media(max-width:560px){.article-list a.editorial-guide-link{grid-template-columns:96px minmax(0,1fr);gap:12px}.editorial-guide-thumb{width:96px;height:70px}.editorial-figure{margin:22px 0}.editorial-figure figcaption{padding:10px 12px}}

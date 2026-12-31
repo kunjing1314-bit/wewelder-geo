@@ -168,6 +168,102 @@
       "author": "Technical Team",
       "cta": "Send your part list",
       "source": "Hypertherm: 10 common plasma arc cutting mistakes; Consumable care guide; Trafimet EXPRESCUT family."
+    },
+    {
+      "title": "Robotic MIG Contact Tips and TCP Verification | WEWELDER",
+      "slug": "robotic-mig-torch-neck-replacement-tcp",
+      "date": "2026-12-31",
+      "description": "Specify robotic MIG contact tips and neck assemblies by seating geometry, bore and TCP reference. Plan a controlled replacement and verification.",
+      "h1": "Robotic MIG contact tips and torch necks: verify the TCP after replacement",
+      "lead": "The contact tip, holder, nozzle and neck are a single working geometry. Specify and verify the approved front-end assembly after replacement.",
+      "body": "A robotic welding cell can have a perfectly serviceable replacement neck on the shelf and still lose production time after a change. The problem may be the position of the wire at the weld, rather than whether the neck screws into the torch.\n\nFor maintenance teams and procurement, the better question is whether a replacement can restore an approved working configuration after a fault, not simply whether it fits the mount.\n\n## Define the working geometry, not just the neck\n\nABICOR BINZEL's 2022 discussion of robotic welding downtime points to interchangeable necks and checking the tool center point (TCP) as ways of making maintenance more predictable. The same principle applies to a replacement front end: the neck, tip holder, contact tip and nozzle form an assembly whose geometry must be controlled.\n\nA neck of the same nominal bend angle can still have a different extension or seating position. Even keeping the neck does not guarantee an unchanged configuration if the consumable stack has been altered. Tregaskiss specifically identifies a TCP difference between two consumable configurations in its G2 robotic gun technical guide. Neither a matching thread nor a familiar-looking nozzle establishes that the programmed torch position is retained.\n\n[[figure:tcp]]\n\n## Specify the contact tip as part of the stack\n\nA contact tip is both the wire guide at the end of the torch and the point where welding current enters the wire. Its installed seating face, length and bore are therefore part of the configuration to check. A change in projection can alter the geometry of the end of the tip or the wire reference used during a TCP check, depending on the OEM fixture and programmed convention. Wear can affect wire guidance and electrical contact even without a change to the programmed TCP; it is not evidence by itself that the robot coordinate has shifted.\n\n[[figure:tips]]\n\nFor replacement contact tips, check the original part number together with the thread, seating face, installed projection, bore for the specified welding wire, material and mating holder. Have any proposed substitute validated in the cell's approved assembly and application. WEWELDER can review contact-tip enquiries using original references, drawings or samples; the illustration is not a particular SKU or a compatibility claim.\n\n[[figure:inspection]]\n\n## Build a service spare record\n\nFor every cell or approved torch configuration, retain the following information with the replacement order:\n\n| Field | Evidence to retain |\n| --- | --- |\n| Torch and mounting interface | Exact gun model, neck reference, drawing revision and connection details |\n| Working geometry | Neck bend, length, front-end seating dimensions and approved TCP reference |\n| Consumable stack | Tip holder, tip, nozzle and insulator references; wire diameter and type |\n| Operating conditions | Approved current, duty cycle, shielding gas and cooling configuration |\n| Cleaning station | Station model, approved nozzle and cutter/clamp compatibility |\n| Acceptance method | Model-specific instructions, inspection fixture or measurement procedure and release criteria |\n\nWhere a quick-change system is supported, consider preparing a complete, approved replacement neck assembly before planned maintenance. Keep it identified and protected from damage. A spare neck should not be mixed with another front-end combination merely because both parts are available.\n\n## Treat the first replacement as a controlled change\n\nFollow the robot and torch manufacturer's isolation and maintenance procedures. Have the qualified service team check the replacement geometry and the TCP against the approved reference. Confirm that the nozzle and cleaning-station configuration remain compatible, and release the cell only through its established verification process, including the applicable weld procedure and production quality checks.\n\nDo not compensate for an unidentified mechanical difference by changing the robot program. If the geometry has genuinely changed, the appropriate engineering team must determine whether a new configuration and process approval are needed.\n\n## Plan by cost of interruption\n\nA shop can record the time lost to each neck or front-end change, whether the fault required a TCP check, and the time until accepted production resumed. This separates the price of the spare from the cost to restore the cell. It also helps decide whether to hold an approved spare assembly for a particular robot rather than a larger quantity of unrelated consumables.\n\nFor replacement enquiries, WEWELDER can review the original part number, gun model, drawing and mating-part sample before proposing a compatible component. [Browse MIG consumables](https://geo.wewelder.com/mig-consumables) and include the approved contact-tip configuration in your enquiry. See our [robotic torch parts reference](https://geo.wewelder.com/knowledge-robotic-torch-parts) and [automation and robotics capabilities](https://geo.wewelder.com/capabilities#automation-integrators). Proposed substitutions remain subject to dimensional and application approval.\n\n### Technical sources\n\n- ABICOR BINZEL, Prof. Emil Schubert, [How to avoid or reduce downtimes with welding robots](https://blog.binzel-abicor.com/how-to-avoid-or-reduce-downtimes-with-welding-robots), June 3, 2022.\n- Tregaskiss, [G2 robotic MIG gun technical guide, sections 3.1 and 3.2](https://www.tregaskiss.com/wp-content/uploads/2020/12/M074_TOUGH_GUN_G2_Series_Robotic_MIG_Guns.pdf#page=8), and [section 5, cleaning station and neck inspection fixture](https://www.tregaskiss.com/wp-content/uploads/2020/12/M074_TOUGH_GUN_G2_Series_Robotic_MIG_Guns.pdf#page=18). Legacy model-specific guidance, not a universal fitment rule.\n- Miller, [How to Choose MIG Welding Consumables to Optimize Productivity](https://www.millerwelds.com/en-us/resources/knowledge-hub/mig-welding/equipment-selection-and-maintenance/how-to-choose-mig-welding-consumables-to-optimize-productivity), May 26, 2023; contact-tip electrical transfer and wire guidance.\n- Tregaskiss, [10 tips for robotic welding safety](https://www.tregaskiss.com/wp-content/uploads/2020/10/Tregaskiss_10-Tips_Robotic_Welding_Safety-1.pdf). Follow the applicable equipment manuals and site procedures.\n\n[WEWELDER official website](https://www.weiching-tech.com/) · [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/)",
+      "coverImage": {
+        "id": "cover",
+        "src": "assets/editorial/2026-12-31/robot-torch-cover.webp",
+        "alt": "Robotic welding torch positioned near a verification fixture in an industrial workcell",
+        "caption": "AI-generated industrial illustration of a robotic torch near a reference fixture; not an actual manufacturer or test setup.",
+        "width": 1440,
+        "height": 960
+      },
+      "figures": [
+        {
+          "id": "tcp",
+          "src": "assets/editorial/2026-12-31/robot-contact-tip-tcp.webp",
+          "alt": "Two conceptual cross sections show a change in installed tip projection and the wire endpoint",
+          "caption": "WEWELDER technical schematic: example of front-end geometry change. The actual TCP reference follows the OEM procedure; not to scale.",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "tips",
+          "src": "assets/editorial/2026-12-31/contact-tip-product.webp",
+          "alt": "Three generic machined copper-colored contact tips with different external shape and threads",
+          "caption": "WEWELDER contact-tip product-family illustration (AI-generated); shapes are conceptual, not specific catalog SKUs.",
+          "width": 1440,
+          "height": 1036
+        },
+        {
+          "id": "inspection",
+          "src": "assets/editorial/2026-12-31/robot-contact-tip-inspection.webp",
+          "alt": "Sectional contact tip diagram labels thread, seating face, bore and installed projection",
+          "caption": "WEWELDER technical schematic: replacement tip identification; no dimensions or fitment implied.",
+          "width": 1600,
+          "height": 900
+        }
+      ],
+      "faqs": [],
+      "related": "mig-consumables.html",
+      "author": "Technical Team",
+      "cta": "Send your original contact-tip reference",
+      "source": "ABICOR BINZEL: How to avoid or reduce downtimes with welding robots, June 3 2022; Tregaskiss G2 technical guide sections 3, 5 and robotic safety guide; Miller 2023 MIG consumable selection (contact tip electrical contact and wire guidance)."
+    },
+    {
+      "title": "Aluminum MIG Wire Feed System Selection | WEWELDER",
+      "slug": "aluminum-mig-wire-feed-system-selection",
+      "date": "2026-12-31",
+      "description": "Compare push-feed, spool-gun and push-pull arrangements for aluminum MIG, and specify the right wire path, liners and feeder interfaces before ordering.",
+      "h1": "Aluminum MIG wire feeding: specify the gun and consumables as one system",
+      "lead": "Compare the three feeding arrangements and identify the installed gun, feed path and consumables before ordering.",
+      "body": "An industrial buyer asks for a replacement gun liner for 1.0 mm aluminum wire. The diameter is useful, but it does not identify the liner. The gun may be fed from a remote drive unit, may carry its own small spool, or may have a second drive mechanism in the handle. Each layout creates a different purchasing problem.\n\nAluminum wire can buckle under compression more readily than many steel wires. Before comparing replacement parts, identify the wire path and the equipment that supports it. This is the practical procurement implication of Miller's 2022 article on aluminum filler metals and welding systems.\n\n## Start with the installed feeding arrangement\n\n| Arrangement | What the purchasing team needs to confirm |\n| --- | --- |\n| Conventional push-feed | Exact feeder and gun models, approved aluminum liner construction, drive-roll profile, wire size and cable route. |\n| Spool gun | On-gun spool capacity, gun-specific parts list, approved power-source connection and reach around the workpiece. |\n| Push-pull | Both drive units, gun and feeder compatibility, approved wire sizes, cable length and the correct service parts for that version. |\n\n[[figure:feed]]\n\nDo not treat these as three interchangeable gun attachments. A spool gun shortens the unsupported wire route near the handle, but its on-gun spool adds weight and takes up space. A push-pull arrangement moves the wire using coordinated drives, making it more suitable to evaluate when the work requires longer reach or greater wire consumption. Its additional equipment and maintenance costs must be included in the comparison.\n\n[[figure:spool]]\n\n## Establish the cost of feeding interruptions\n\nFor a fabrication shop, the relevant cost is not only the gun price. Track the frequency of feed interruptions, time spent clearing tangled wire, spool changes, discarded wire and any part of the weld that requires rework. Compare the same jobs over a representative production period. There is no universal payback period for switching feed arrangements.\n\nIf interruptions increased after a liner replacement, record the original part number, new part number, wire batch, cable position and feeder settings before making further changes. A liner sized for the wire diameter is not necessarily correct for its alloy or the gun configuration.\n\n## Give purchasing a complete replacement record\n\nFor a repeatable order, capture:\n\n- Power-source and feeder models and the gun's complete identification.\n- Approved filler-wire alloy and diameter, including the original units.\n- Feed arrangement, installed cable length, cooling configuration and rear connection.\n- Original liner, guides, drive rolls and contact-tip references, where applicable.\n- End fittings, liner construction and the manufacturer's installation instructions.\n- Expected usage, quantities, lot traceability and sample approval requirements.\n\n[[figure:parts]]\n\nThe 2026 Miller catalog illustrates why the exact equipment matters: a conventional gun and an aluminum push-pull package for the same power-source family can use different drive rolls and consumables. Always check the parts list for the installed version. Personnel should follow the equipment manufacturer's safety and maintenance procedures and the approved welding procedure; this article is not an installation or welding-parameter instruction.\n\n## Frequently asked questions\n\n**Can I order an aluminum liner by wire diameter alone?** No. Check material, installed length, end fittings and approved feeder/gun configuration.\n\n**Is a push-pull gun automatically compatible with any MIG machine?** No. Verify the mechanical, electrical and control interfaces with the manufacturer.\n\nFor replacement liner and torch-part enquiries, start with WEWELDER's [MIG liner selection guide](https://geo.wewelder.com/knowledge-mig-liners) and provide your installed model and OEM reference. This helps distinguish the required configuration without assuming interchangeability.\n\n**Sources**\n- Miller, [Aluminum Welding Made Easier with the Right System, Filler Metal](https://www.millerwelds.com/en-us/resources/knowledge-hub/aluminum-welding/filler-metals/aluminum-welding-made-easier-with-the-right-system-filler-metal), February 14, 2022.\n- Miller, [MIG Welding Aluminum Important Questions and Best Practices](https://www.millerwelds.com/en-us/resources/knowledge-hub/aluminum-welding/mig/mig-welding-aluminum-important-questions-and-best-practices), June 26, 2025.\n- Miller, [2026 Full-line Catalog](https://www.millerwelds.com/-/media/miller-electric/import/catalog/file/2026-full-line-catalog.pdf#page=8), printed page 8, for distinct gun and drive-roll configurations.\n\n[WEWELDER website](https://www.weiching-tech.com/) · [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/)",
+      "coverImage": {
+        "id": "cover",
+        "src": "assets/editorial/2026-12-31/aluminium-weld-cover.webp",
+        "alt": "Close-up of a curved aluminum tube welded to a straight silver frame section",
+        "caption": "AI-generated aluminum weld illustration; not a photograph of a customer job or verified weld result.",
+        "width": 1440,
+        "height": 960
+      },
+      "figures": [
+        {
+          "id": "feed",
+          "src": "assets/editorial/2026-12-31/aluminium-feed-systems.webp",
+          "alt": "Conceptual diagram comparing push-feed, spool gun, and push-pull, with wire path and drive locations",
+          "caption": "WEWELDER technical schematic: blue arrows trace the wire path. Equipment geometry and operating limits vary.",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "spool",
+          "src": "assets/editorial/2026-12-31/spool-gun.webp",
+          "alt": "Illustrative spool gun with a small coil of silver aluminum wire mounted on the gun",
+          "caption": "WEWELDER feed-system illustration (AI-generated), not a particular manufacturer model or verified sellable SKU.",
+          "width": 1440,
+          "height": 1036
+        },
+        {
+          "id": "parts",
+          "src": "assets/editorial/2026-12-31/aluminium-feed-parts.webp",
+          "alt": "Polymer liner, grooved feed rollers and a coil of aluminum filler wire",
+          "caption": "WEWELDER liner and wire-feed component illustration (AI-generated); check the actual liner construction and feeder specification.",
+          "width": 1440,
+          "height": 1036
+        }
+      ],
+      "faqs": [],
+      "related": "mig-consumables.html",
+      "author": "Technical Team",
+      "cta": "Send your installed gun and part references",
+      "source": "Miller: Aluminum Welding Made Easier with the Right System, Filler Metal, February 14 2022; aluminum MIG Q&A, June 26 2025; 2026 full-line catalog."
     }
   ],
   "faqs": [
