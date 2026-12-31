@@ -155,13 +155,13 @@
       "network": "Facebook",
       "url": "https://www.facebook.com/profile.php?id=61596891005164",
       "status": "confirmed",
-      "note": "WeWelder 黑头像主页（黑色底、白色 WEWELDER® 字标），2026-12-31 实际运营确认"
+      "note": "WeWelder 黑头像主页（黑色底、白色 WEWELDER® 字标）——正式主页（primary/official），官网优先展示此主页；2026-12-31 用户确认主次并实际运营确认"
     },
     {
       "network": "Facebook",
       "url": "https://www.facebook.com/profile.php?id=61596919751506",
       "status": "confirmed",
-      "note": "WeWelder 白头像主页，2026-12-31 实际运营确认；与黑头像主页分开运营"
+      "note": "WeWelder 白头像主页——辅助主页（secondary/auxiliary），与正式主页（黑头像）分开运营、分别验收；2026-12-31 用户确认主次并实际运营确认"
     },
     {
       "network": "LinkedIn",
