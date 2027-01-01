@@ -139,12 +139,46 @@
       "description": "Order TIG gas lens kits with confidence by checking torch family, tungsten diameter, cup and insulator interface, kit geometry and exact original suffix.",
       "h1": "TIG gas lens kits: how to avoid a mismatched front-end order",
       "lead": "Check the torch family, matching cup, lens geometry and original suffix before quoting a complete TIG kit.",
-      "body": "A distributor receives an enquiry for a 3.2 mm TIG gas lens and matching ceramic cups. The electrode size is clear, but the actual torch and front-end configuration are missing. Quoting a lens by bore size alone can lead to a kit that cannot be assembled correctly. A better order specifies the parts as a system.\n\n## Identify the configuration before selecting an individual part\n\nA conventional collet body introduces shielding gas through openings in the body. A gas lens uses a screened passage to distribute the gas more evenly. The latter can be useful when coverage or access is difficult. The lens still needs the correct cup and sealing components.\n\nABICOR BINZEL's 2018 TIG torch article distinguishes the familiar 9/20 and 17/18/26 consumable families and discusses compact configurations for restricted access. Treat those families as a starting point, not a universal fitment rule: variants, modular heads and special setups must be identified from the relevant manufacturer's parts diagram.\n\nFor replacement orders, distinguish the existing conventional collet-body arrangement from a gas-lens arrangement. Within the gas-lens group, identify whether it is a standard, short-profile (stubby), large-diameter or other special configuration. Do this before pricing individual parts.\n\n## A suffix matters more than a shared diameter\n\nConsider two original Weldcraft references in our technical reference records:\n\n| OEM reference | OEM description | Electrode size |\n| --- | --- | --- |\n| 995795 | Large gas lens | 1/8 in. (3.2 mm) |\n| 995795S | Large stubby gas lens | 1/8 in. (3.2 mm) |\n\nThe manufacturer's current product pages distinguish the two references and identify different sets of torch models: for example, A-150 appears for 995795 and A-125 for 995795S. Record the complete number, including the suffix, rather than treating the two as alternate spellings.\n\nFor a compatible replacement, confirm the original drawing, mating parts and sample before accepting the cross-reference. The example identifies OEM references; it is not a claim that WEWELDER stocks or manufactures either part.\n\n## Build a kit record that can be reordered\n\nA distributor can keep one approved configuration record for each kit rather than mixing loose components with similar descriptions:\n\n- Torch manufacturer, exact model and head variant.\n- Tungsten diameter in the original catalogue unit.\n- Lens type, complete reference and cup attachment interface.\n- Matching collet, cup reference, cup size and profile, plus the required insulator or gasket.\n- Approved bill of materials, pack quantities and any customer-specific labelling.\n\nIf a maintenance team wants to convert a conventional front end to a stubby gas lens, ask for photos or the original part list and treat it as a configuration change, not a routine single-part substitution.\n\n## When a kit is returned for poor gas coverage\n\nCheck whether the correct parts were provided and whether the seals, ceramic cup and lens are in good condition. The torch manufacturer's assembly instructions and the applicable welding procedure govern the setup. A bigger cup, longer tungsten extension or a different gas lens should not be assumed to solve a defect without an application check.\n\n**Ordering question:** Can two lenses specified for 3.2 mm tungsten be purchased as one SKU? Not on diameter alone. The electrode diameter does not identify the complete mounting geometry or the compatible cup and insulator.\n\nIf you are sourcing TIG torch consumables, start with your torch model, OEM reference and the required kit contents. Use the [WEWELDER part-number reference index](https://geo.wewelder.com/products) to identify original references, then request a fitment and availability review.\n\n## Sources\n\n- [ABICOR BINZEL, TIG torch selection, consumables setup and maintenance (27 June 2018)](https://blog.binzel-abicor.com/binzel-basics-everything-you-need-to-know-about-tig-torches)\n- [Miller/Weldcraft, original reference 995795](https://www.millerwelds.com/en-us/accessories-consumables/weldcraft-tig-torches/tig-torch-consumables/tig-gas-lenses/weldcraft-gas-lens-m30213/weldcraft-large-gas-lens-1-8-in-3-2-mm-995795?tab=specifications)\n- [Miller/Weldcraft, original reference 995795S](https://www.millerwelds.com/en-us/accessories-consumables/weldcraft-tig-torches/tig-torch-consumables/tig-gas-lenses/weldcraft-gas-lens-m30213/weldcraft-large-stubby-gas-lens-1-8-in-3-2-mm-995795s)\n\n## Explore WEWELDER\n\nFor welding consumable selection and sourcing enquiries, visit the [WEWELDER official website](https://weiching-tech.com/shop/) or follow [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/).",
+      "body": "A distributor receives an enquiry for a 3.2 mm TIG gas lens and matching ceramic cups. The electrode size is clear, but the actual torch and front-end configuration are missing. Quoting a lens by bore size alone can lead to a kit that cannot be assembled correctly. A better order specifies the parts as a system.\n\n## Identify the configuration before selecting an individual part\n\nA conventional collet body introduces shielding gas through openings in the body. A gas lens uses a screened passage to distribute the gas more evenly. The latter can be useful when coverage or access is difficult. The lens still needs the correct cup and sealing components.\n\nABICOR BINZEL's 2018 TIG torch article distinguishes the familiar 9/20 and 17/18/26 consumable families and discusses compact configurations for restricted access. Treat those families as a starting point, not a universal fitment rule: variants, modular heads and special setups must be identified from the relevant manufacturer's parts diagram.\n\nFor replacement orders, distinguish the existing conventional collet-body arrangement from a gas-lens arrangement. Within the gas-lens group, identify whether it is a standard, short-profile (stubby), large-diameter or other special configuration. Do this before pricing individual parts.\n\n[[figure:lens]]\n\n## A suffix matters more than a shared diameter\n\nConsider two original Weldcraft references in our technical reference records:\n\n| OEM reference | OEM description | Electrode size |\n| --- | --- | --- |\n| 995795 | Large gas lens | 1/8 in. (3.2 mm) |\n| 995795S | Large stubby gas lens | 1/8 in. (3.2 mm) |\n\nThe manufacturer's current product pages distinguish the two references and identify different sets of torch models: for example, A-150 appears for 995795 and A-125 for 995795S. Record the complete number, including the suffix, rather than treating the two as alternate spellings.\n\nFor a compatible replacement, confirm the original drawing, mating parts and sample before accepting the cross-reference. The example identifies OEM references; it is not a claim that WEWELDER stocks or manufactures either part.\n\n[[figure:cups]]\n\n## Build a kit record that can be reordered\n\nA distributor can keep one approved configuration record for each kit rather than mixing loose components with similar descriptions:\n\n- Torch manufacturer, exact model and head variant.\n- Tungsten diameter in the original catalogue unit.\n- Lens type, complete reference and cup attachment interface.\n- Matching collet, cup reference, cup size and profile, plus the required insulator or gasket.\n- Approved bill of materials, pack quantities and any customer-specific labelling.\n\nIf a maintenance team wants to convert a conventional front end to a stubby gas lens, ask for photos or the original part list and treat it as a configuration change, not a routine single-part substitution.\n\n[[figure:ordering]]\n\n## When a kit is returned for poor gas coverage\n\nCheck whether the correct parts were provided and whether the seals, ceramic cup and lens are in good condition. The torch manufacturer's assembly instructions and the applicable welding procedure govern the setup. A bigger cup, longer tungsten extension or a different gas lens should not be assumed to solve a defect without an application check.\n\n**Ordering question:** Can two lenses specified for 3.2 mm tungsten be purchased as one SKU? Not on diameter alone. The electrode diameter does not identify the complete mounting geometry or the compatible cup and insulator.\n\nIf you are sourcing TIG torch consumables, start with your torch model, OEM reference and the required kit contents. Use the [WEWELDER part-number reference index](https://geo.wewelder.com/products) to identify original references, then request a fitment and availability review.\n\n## Sources\n\n- [ABICOR BINZEL, TIG torch selection, consumables setup and maintenance (27 June 2018)](https://blog.binzel-abicor.com/binzel-basics-everything-you-need-to-know-about-tig-torches)\n- [Miller/Weldcraft, original reference 995795](https://www.millerwelds.com/en-us/accessories-consumables/weldcraft-tig-torches/tig-torch-consumables/tig-gas-lenses/weldcraft-gas-lens-m30213/weldcraft-large-gas-lens-1-8-in-3-2-mm-995795?tab=specifications)\n- [Miller/Weldcraft, original reference 995795S](https://www.millerwelds.com/en-us/accessories-consumables/weldcraft-tig-torches/tig-torch-consumables/tig-gas-lenses/weldcraft-gas-lens-m30213/weldcraft-large-stubby-gas-lens-1-8-in-3-2-mm-995795s)\n\n## Explore WEWELDER\n\nFor welding consumable selection and sourcing enquiries, visit the [WEWELDER official website](https://weiching-tech.com/shop/) or follow [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/).",
       "faqs": [],
       "related": "tig-torches.html",
       "author": "Technical Team",
       "cta": "Send your part list",
-      "source": "ABICOR BINZEL: TIG torch selection and maintenance, June 27 2018; Miller/Weldcraft original references 995795 and 995795S."
+      "source": "ABICOR BINZEL: TIG torch selection and maintenance, June 27 2018; Miller/Weldcraft original references 995795 and 995795S.",
+      "coverImage": {
+        "id": "cover",
+        "src": "assets/editorial/2027-01-01/gas-lens-cover.webp",
+        "alt": "Editorial illustration showing unbranded ceramic TIG cups and a screened gas lens",
+        "caption": "AI-generated editorial illustration of gas-lens component categories; not an actual SKU or matched kit.",
+        "width": 1440,
+        "height": 960
+      },
+      "figures": [
+        {
+          "id": "lens",
+          "src": "assets/editorial/2027-01-01/gas-lens-body.webp",
+          "alt": "WEWELDER catalogue photograph of two 17 18 26 series gas lens collet bodies",
+          "caption": "WEWELDER catalogue photograph: TIG gas lens collet bodies. Check the specific reference, variant and mating components.",
+          "width": 600,
+          "height": 600
+        },
+        {
+          "id": "cups",
+          "src": "assets/editorial/2027-01-01/gas-lens-cups.webp",
+          "alt": "WEWELDER catalogue photograph of two pink gas lens ceramic cups",
+          "caption": "WEWELDER catalogue photograph: gas lens ceramic cups. A nominal cup marking does not identify every compatible assembly.",
+          "width": 600,
+          "height": 600
+        },
+        {
+          "id": "ordering",
+          "src": "assets/editorial/2027-01-01/gas-lens-kit-ordering.webp",
+          "alt": "Four checks for an approved TIG gas lens kit: exact torch, electrode and lens, mating parts, approved part list",
+          "caption": "WEWELDER ordering schematic. Not a dimensional or fitment chart.",
+          "width": 1600,
+          "height": 900
+        }
+      ]
     },
     {
       "title": "Plasma Consumable Life and Lot Comparison | WEWELDER",
@@ -264,6 +298,71 @@
       "author": "Technical Team",
       "cta": "Send your installed gun and part references",
       "source": "Miller: Aluminum Welding Made Easier with the Right System, Filler Metal, February 14 2022; aluminum MIG Q&A, June 26 2025; 2026 full-line catalog."
+    },
+    {
+      "title": "TIG Tungsten Electrode Selection and Preparation | WEWELDER",
+      "slug": "tig-tungsten-electrode-selection-preparation",
+      "date": "2027-01-01",
+      "description": "Specify TIG tungsten classification, diameter, tip preparation and matching torch consumables for consistent industrial purchasing and maintenance.",
+      "h1": "TIG tungsten electrodes: specify the rod, tip preparation and torch parts together",
+      "lead": "Keep electrode classification, diameter, preparation and torch consumables consistent before comparing replacement lots.",
+      "body": "TIG electrodes can look identical on a purchasing shelf, even when their alloy, diameter and intended operating conditions differ. A shop may then find that an electrode starts inconsistently or wears differently after a batch change. Before blaming the power source or replacing the torch, establish whether the electrode, its preparation and the installed torch consumables have stayed consistent.\n\n## Control the electrode specification\n\nA purchase order should identify the electrode classification from the manufacturer's documentation, not merely the paint on the end of the rod. Both lanthanated and ceriated electrodes are available for many applications; the application, power-source design and approved welding procedure determine what is appropriate. Conventional transformer AC equipment and newer inverter systems may require different tip preparation. Do not transfer a recommendation from one machine to another without checking its manual.\n\nSpecify the electrode diameter and supplied length separately. Check the actual operating current range against the equipment and electrode manufacturer's guidance. A thicker electrode is not automatically better for low-current work, and a diameter suitable for one application is not an approval for another.\n\n[[figure:spec]]\n\n## Make tip preparation repeatable\n\nGrinding marks and contamination can affect arc behaviour. Use a grinding surface reserved for tungsten and maintain a lengthwise surface finish when the equipment instructions call for a pointed electrode. A tapered point, a small flat at its end or a rounded tip represents a different preparation; the correct choice depends on the process and equipment. Avoid snapping or bending a rod to shorten it, which may damage the electrode.\n\n[[figure:grind]]\n\nInspect the prepared tip before returning it to service. If it has contacted the molten weld pool or filler rod, isolate the affected electrode and follow the approved reconditioning or replacement procedure. Keep clean prepared spares identified separately from used electrodes.\n\nGrinding creates hazardous dust and debris. Follow the applicable safety data sheet, grinding equipment instructions and site controls for ventilation, protective equipment and disposal. In particular, thoriated electrodes require specific dust precautions. Consult the welding procedure and qualified personnel before changing the approved electrode type.\n\n## Check the torch consumables as well\n\n[[figure:collets]]\n\nThe collet, its holder and the back cap are selected for the specific torch configuration and electrode diameter. When changing electrode size, verify these parts together with the correct ceramic cup. A loose or damaged component warrants inspection; it cannot be identified from the electrode colour alone. Use the torch manufacturer's parts list and respect the permitted assembly and operating conditions.\n\n[[figure:torch]]\n\n## Give procurement a repeatable reference\n\n| Purchase or maintenance record | Information to retain |\n| --- | --- |\n| Electrode | Classification, diameter, length, supplier and lot |\n| Operating configuration | Power-source and exact torch model, approved polarity/current and welding procedure |\n| Consumable assembly | Original collet, collet body or gas lens, cup and back-cap references |\n| Preparation | Approved tip profile, clean dedicated grinding process and spare handling |\n| Acceptance | Arc-start repeatability and accepted weld quality under the same approved procedure |\n\nCompare replacement lots with the same electrode specification, torch configuration and qualified welding procedure. Keep the original part and lot records. If more than one component changes, the comparison cannot establish which caused the observed difference.\n\nFor TIG torch and accessory enquiries, WEWELDER can review the original torch designation, electrode diameter and component reference before quotation. Browse [TIG torch selection](https://geo.wewelder.com/tig-torches) and our [TIG consumable reference](https://geo.wewelder.com/knowledge-tig-consumables). A catalogue listing is not a guarantee of interchangeability or availability.\n\n### Technical sources\n\n- Miller, [All About Tungsten in TIG Welding: Types, Selection and Use](https://www.millerwelds.com/en-US/resources/knowledge-hub/tig-welding/filler-metal-equipment-setup/all-about-tungsten-in-tig-welding-types-selection-and-use), March 11, 2026.\n- CK Worldwide, [Technical Guide, Tungsten Preparation, p. 7](https://www.ckworldwide.com/asset/65171b74516c1/Technical%20Guide.pdf#page=7): classification, diameter and preparation diagrams.\n- Miller, [OM-253086W, section 15, printed pp. 68–69](https://www.millerwelds.com/files/owners-manuals/O253086W_MIL.pdf#page=77), September 2018: equipment-specific electrode selection, preparation and grinding precautions. Consult the manual for the installed equipment.\n\n[WEWELDER official website](https://www.weiching-tech.com/) · [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/)",
+      "faqs": [
+        {
+          "q": "Can I identify a TIG tungsten electrode by the paint colour alone?",
+          "a": "Confirm the classification and product packaging from the electrode manufacturer rather than relying on colour alone."
+        },
+        {
+          "q": "Does one tip preparation suit every TIG machine?",
+          "a": "No. Check the specific power source, electrode and approved welding procedure."
+        }
+      ],
+      "related": "tig-torches.html",
+      "author": "Technical Team",
+      "cta": "Send your torch and electrode references",
+      "source": "Miller: All About Tungsten in TIG Welding (March 11, 2026); CK Worldwide Technical Guide p. 7; Miller OM-253086W section 15.",
+      "coverImage": {
+        "id": "cover",
+        "src": "assets/editorial/2027-01-01/tungsten-cover.webp",
+        "alt": "Illustrative workbench with several tungsten electrode rods and a neutral ceramic cup",
+        "caption": "AI-generated editorial illustration of TIG electrodes, not an actual WEWELDER SKU or preparation reference.",
+        "width": 1440,
+        "height": 960
+      },
+      "figures": [
+        {
+          "id": "spec",
+          "src": "assets/editorial/2027-01-01/electrode-spec.webp",
+          "alt": "Conceptual tungsten rod indicating classification, diameter and supplied length",
+          "caption": "Original schematic, not to scale. Confirm the manufacturer's classification and size.",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "grind",
+          "src": "assets/editorial/2027-01-01/grind-marks.webp",
+          "alt": "Two pointed electrode profiles contrast longitudinal and transverse grinding marks",
+          "caption": "Original technical schematic, not to scale. Follow the applicable electrode and equipment instructions.",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "collets",
+          "src": "assets/editorial/2027-01-01/collets.webp",
+          "alt": "Actual WEWELDER catalogue photo of two copper-coloured 17 18 26 series TIG collets",
+          "caption": "WEWELDER catalogue photograph: 17/18/26 series TIG collets. Verify the required diameter and exact reference before ordering.",
+          "width": 600,
+          "height": 600
+        },
+        {
+          "id": "torch",
+          "src": "assets/editorial/2027-01-01/torch.webp",
+          "alt": "Actual WEWELDER catalogue photo of the 150A 17 series TIG torch assembly",
+          "caption": "WEWELDER 17 series TIG torch catalogue photograph. Confirm exact torch version and approved accessory configuration.",
+          "width": 600,
+          "height": 600
+        }
+      ]
     }
   ],
   "faqs": [
