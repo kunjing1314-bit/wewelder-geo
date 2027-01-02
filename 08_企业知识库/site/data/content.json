@@ -125,12 +125,47 @@
       "description": "Prepare a MIG contact tip RFQ with exact torch model, original part number, wire size, material, thread and seating geometry before ordering a replacement.",
       "h1": "Before you quote a MIG contact tip: the distributor's RFQ checklist",
       "lead": "A distributor’s checklist for cross-referencing contact tips by exact torch, wire size, geometry and material.",
-      "body": "Two MIG contact tips may be intended for the same wire size and still be different parts. For a distributor handling several torch families, the real challenge is not simply finding a copper tip. It is identifying a repeatable specification that can be quoted, checked and reordered without ambiguity.\n\n## Five details that make an RFQ useful\n\n| Information | Why we need it |\n| --- | --- |\n| Torch brand, model and original part number | Establishes which reference the buyer is trying to replace. |\n| Wire size and wire type | Identifies the intended feeding application. Keep the original unit and note whether the wire is solid, flux-cored or aluminum. |\n| Thread, overall length and seating geometry | Helps identify the actual mounting interface rather than relying on visual similarity. |\n| Required material or performance target | Separates a request for standard copper from an application that calls for a different alloy or verified performance. |\n| Quantity, packaging and use conditions | Lets the supplier assess the commercial and technical requirements together. |\n\nThese fields are the starting point for a cross-reference, not proof that two parts are interchangeable.\n\n## Write down the original reference first\n\nFor example, Miller's original reference **000068** identifies a .035-in contact tip; the manufacturer's product page gives the nominal 0.9 mm wire size and a tip length of 1.125 in. Retain the leading zeros and original inch value in the purchase record. If an internal search number uses a prefix, keep it separate from the original manufacturer number.\n\nThis illustrates a practical purchasing principle: a part-number match is more useful than a generic description, but the full gun system and original documentation still need to be checked before approving an alternative.\n\n## If the complaint is rapid wear, investigate the system\n\nA worn tip can be an effect rather than the only cause of a feeding problem. When a buyer reports recurring feed interruptions, ask what changed: the wire batch, liner, feed-roll setup, torch configuration, operating conditions or replacement part.\n\nReview the manufacturer's instructions and assess the complete wire path. A controlled trial using the same application and operating conditions is more informative than promising a particular service-life improvement without supporting data.\n\n## Make the replacement easier to repeat\n\nA good sourcing record includes the original part number, critical dimensions, chosen material, sample approval and the revision used for repeat orders. That record helps the purchasing team communicate the same specification to maintenance personnel and suppliers.\n\nAt WEWELDER, contact-tip enquiries can start with an OEM reference, a dimensioned drawing or sample details. Send the intended application and quantities together with the reference, so the proposed part can be assessed against the requirement.\n\n[Request product information](contact.html)\n\n## Sources\n\n- [Miller, How to choose MIG welding consumables to optimize productivity](https://www.millerwelds.com/en-us/resources/knowledge-hub/mig-welding/equipment-selection-and-maintenance/how-to-choose-mig-welding-consumables-to-optimize-productivity)\n- [Miller, original 000068 product reference](https://www.millerwelds.com/en-us/accessories-consumables/mig-guns/mig-gun-consumables/mig-tips/035-contact-tip-000068)\n- [Miller, reduce weld rework](https://www.millerwelds.com/en-US/resources/knowledge-hub/industrial-welding/quality/reduce-weld-rework-with-these-tips)\n\n## Explore WEWELDER\n\nFor welding consumable selection and sourcing enquiries, visit the [WEWELDER official website](https://weiching-tech.com/shop/) or follow [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/).",
+      "body": "Two MIG contact tips may be intended for the same wire size and still be different parts. For a distributor handling several torch families, the real challenge is not simply finding a copper tip. It is identifying a repeatable specification that can be quoted, checked and reordered without ambiguity.\n\n## Five details that make an RFQ useful\n\n| Information | Why we need it |\n| --- | --- |\n| Torch brand, model and original part number | Establishes which reference the buyer is trying to replace. |\n| Wire size and wire type | Identifies the intended feeding application. Keep the original unit and note whether the wire is solid, flux-cored or aluminum. |\n| Thread, overall length and seating geometry | Helps identify the actual mounting interface rather than relying on visual similarity. |\n| Required material or performance target | Separates a request for standard copper from an application that calls for a different alloy or verified performance. |\n| Quantity, packaging and use conditions | Lets the supplier assess the commercial and technical requirements together. |\n\nThese fields are the starting point for a cross-reference, not proof that two parts are interchangeable.\n\n[[figure:rfq]]\n\n## Write down the original reference first\n\nFor example, Miller's original reference **000068** identifies a .035-in contact tip; the manufacturer's product page gives the nominal 0.9 mm wire size and a tip length of 1.125 in. Retain the leading zeros and original inch value in the purchase record. If an internal search number uses a prefix, keep it separate from the original manufacturer number.\n\nThis illustrates a practical purchasing principle: a part-number match is more useful than a generic description, but the full gun system and original documentation still need to be checked before approving an alternative.\n\n[[figure:tip-one]]\n\n## If the complaint is rapid wear, investigate the system\n\nA worn tip can be an effect rather than the only cause of a feeding problem. When a buyer reports recurring feed interruptions, ask what changed: the wire batch, liner, feed-roll setup, torch configuration, operating conditions or replacement part.\n\nReview the manufacturer's instructions and assess the complete wire path. A controlled trial using the same application and operating conditions is more informative than promising a particular service-life improvement without supporting data.\n\n## Make the replacement easier to repeat\n\nA good sourcing record includes the original part number, critical dimensions, chosen material, sample approval and the revision used for repeat orders. That record helps the purchasing team communicate the same specification to maintenance personnel and suppliers.\n\n[[figure:tip-two]]\n\nAt WEWELDER, contact-tip enquiries can start with an OEM reference, a dimensioned drawing or sample details. Send the intended application and quantities together with the reference, so the proposed part can be assessed against the requirement.\n\n[Request product information](contact.html)\n\n## Sources\n\n- [Miller, How to choose MIG welding consumables to optimize productivity](https://www.millerwelds.com/en-us/resources/knowledge-hub/mig-welding/equipment-selection-and-maintenance/how-to-choose-mig-welding-consumables-to-optimize-productivity)\n- [Miller, original 000068 product reference](https://www.millerwelds.com/en-us/accessories-consumables/mig-guns/mig-gun-consumables/mig-tips/035-contact-tip-000068)\n- [Miller, reduce weld rework](https://www.millerwelds.com/en-US/resources/knowledge-hub/industrial-welding/quality/reduce-weld-rework-with-these-tips)\n\n## Explore WEWELDER\n\nFor welding consumable selection and sourcing enquiries, visit the [WEWELDER official website](https://weiching-tech.com/shop/) or follow [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/).",
       "faqs": [],
       "related": "mig-consumables.html",
       "author": "Technical Team",
       "cta": "Send your part list",
-      "source": "Miller: How to choose MIG welding consumables; original reference 000068; welding rework guide."
+      "source": "Miller: How to choose MIG welding consumables; original reference 000068; welding rework guide.",
+      "modified": "2027-01-02",
+      "coverImage": {
+        "id": "cover",
+        "src": "assets/editorial/2027-01-02/rfq-cover.webp",
+        "alt": "Illustrative workbench with generic copper contact tips, blank notes and a caliper",
+        "caption": "AI-generated editorial illustration, not an actual SKU or dimensional measurement.",
+        "width": 1440,
+        "height": 960
+      },
+      "figures": [
+        {
+          "id": "rfq",
+          "src": "assets/editorial/2027-01-02/rfq-checklist.webp",
+          "alt": "Checklist of original contact-tip reference, wire, interface, material and order",
+          "caption": "Original enquiry schematic. Exact fit and lot acceptance require actual product documentation.",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "tip-one",
+          "src": "assets/editorial/2027-01-02/rfq-esab.webp",
+          "alt": "WEWELDER catalogue image of ESAB-style MXL 201 contact tip",
+          "caption": "WEWELDER catalogue photograph: a separate contact-tip category, not the Miller 000068 example in the text.",
+          "width": 900,
+          "height": 900
+        },
+        {
+          "id": "tip-two",
+          "src": "assets/editorial/2027-01-02/rfq-bernard.webp",
+          "alt": "WEWELDER catalogue image showing Bernard-style contact tips",
+          "caption": "WEWELDER catalogue photograph: contact-tip category. Confirm exact reference, material, quantity and packing before quotation.",
+          "width": 900,
+          "height": 900
+        }
+      ]
     },
     {
       "title": "TIG Gas Lens Kit Ordering Guide | WEWELDER",
@@ -361,6 +396,71 @@
           "caption": "WEWELDER 17 series TIG torch catalogue photograph. Confirm exact torch version and approved accessory configuration.",
           "width": 600,
           "height": 600
+        }
+      ]
+    },
+    {
+      "title": "MIG Torch Liner Selection and Installation Checks | WEWELDER",
+      "slug": "mig-torch-liner-selection-installation",
+      "date": "2027-01-02",
+      "description": "Specify MIG welding liner material, wire diameter, cable length, end fittings and installation checks to reduce avoidable wire-feed problems.",
+      "h1": "MIG torch liners: specify the wire path before ordering a replacement",
+      "lead": "Identify the wire, liner construction and torch fittings together; verify installation rather than ordering by colour alone.",
+      "body": "A recurring wire-feed fault may arrive at purchasing as a request for \"another liner.\" That is not yet a useful specification. Two liners with similar colour and length may be intended for different filler wires, cable constructions or torch-end fittings. Replacing the liner without recording these details can leave the original feeding problem unresolved.\n\n## Start with the installed wire and torch\n\nIdentify the wire alloy, diameter and feed arrangement. Then identify the torch family, exact cable length and rear connection. A liner is the guide between the feeder and the torch front; it works as part of this system, not as an isolated tube.\n\nChoose the wire-diameter range approved for the torch. An unnecessarily large guide bore can allow a slender wire to wander or buckle when resistance increases. A wire-feed problem may also originate at the drive rolls, the contact tip or a damaged cable. Record where the fault occurs instead of simply increasing drive-roll pressure.\n\n[[figure:path]]\n\n## Select the construction, not the colour\n\nA wound steel guide is commonly used with solid mild-steel wire. For softer filler wires or applications that need lower friction, an appropriate polymer or combination liner may be specified. The suitability of a particular material depends on the wire, heat load and torch design. A separate metallic section at the front may be part of a manufacturer's approved arrangement.\n\n[[figure:steel]]\n\nThe liner's outside diameter and insulation can matter as well. Some torch designs deliver shielding gas around the liner; others use a separate gas passage. Do not remove insulation or exchange the construction solely to match a price or appearance. Check the documented part reference, especially when the customer has more than one torch version in service.\n\n[[figure:aluminium]]\n\n## Verify the installation at both ends\n\nAn apparently correct liner can still cause feeding trouble if it is not seated fully or its cut length is incorrect. Some guns have a separate replaceable neck liner; others do not. The service manual for the installed torch specifies the retention method and trimming allowance.\n\n[[figure:seat]]\n\nIsolate equipment according to site safety procedures before maintenance. Inspect the guide for damage or debris, and verify that the specified front and rear fittings are present and seated. A rough cut or an unsupported gap can obstruct wire feeding. Follow the maker's cleaning, trimming and deburring instructions; do not use a generic protrusion measurement for every gun. Perform the approved feed check before returning the equipment to production.\n\n## A replacement-liner RFQ that maintenance can use\n\n| Field | What to record |\n| --- | --- |\n| Torch configuration | Make, model, cable length, connector and neck version |\n| Wire | Alloy, nominal diameter and feed system |\n| Existing liner | Original part reference, construction, insulation, end fittings and condition |\n| Service instruction | Correct retention, cut allowance and any separate neck liner |\n| Acceptance | Consistent feeding, correct fit and approved weld performance |\n\nFor recurring orders, retain the original reference, sample or photographs and lot identification. Comparing replacements under the same approved configuration is more useful than comparing colour or nominal length alone.\n\nFor WEWELDER liner enquiries, send the torch model and cable length, wire size and original part number. Our [MIG liner reference](https://geo.wewelder.com/knowledge-mig-liners) and [TDT90016 catalogue record](https://geo.wewelder.com/product-panasonic-tdt90016-liner) illustrate the information needed to compare a specific liner; they do not establish fit for other models or current availability.\n\n### Technical sources\n\n- ABICOR BINZEL, [MIG Gun Liner Types & Best Practices](https://blog.binzel-abicor.com/usa/impact-of-torch-liners-on-fabrication-downtime), July 22, 2019.\n- Tregaskiss, [Technical Guide TG021, sections 2.3–2.4](https://beta.tregaskiss.com/wp-content/uploads/2020/12/TG021_Tech_Guide___TOUGH_GUN_ICE_Technology_for_TOUGH_GUN_Robotic_MIG_Guns.pdf#page=8), model-specific liner retention and trimming.\n- Bernard, [PipeWorx MIG Gun Operations Manual, Part IV, sections 5 and 8](https://beta.tregaskiss.com/wp-content/uploads/2020/12/OpsMan_PipeWorx_MIG_Gun.pdf#page=14), inspection and distinct neck/cable liner arrangements.\n\n[WEWELDER official website](https://www.weiching-tech.com/) · [WEWELDER on LinkedIn](https://www.linkedin.com/company/wewelder/)",
+      "faqs": [
+        {
+          "q": "Can a larger MIG gun liner solve all wire-feeding problems?",
+          "a": "No. Follow the torch manufacturer's wire-diameter range and inspect the feeder, liner, tip and cable together."
+        },
+        {
+          "q": "Is the same liner trimming allowance valid for every torch?",
+          "a": "No. Use the service instructions for the exact torch and retention design."
+        }
+      ],
+      "related": "mig-consumables.html",
+      "author": "Technical Team",
+      "cta": "Send your torch, wire and liner reference",
+      "source": "ABICOR BINZEL: MIG Gun Liner Types & Best Practices (July 22, 2019); Tregaskiss TG021 sections 2.3–2.4; Bernard PipeWorx Part IV sections 5 and 8.",
+      "coverImage": {
+        "id": "cover",
+        "src": "assets/editorial/2027-01-02/liner-cover.webp",
+        "alt": "Neutral workbench illustration of steel and polymer wire-guide conduits",
+        "caption": "AI-generated editorial illustration; not an actual WEWELDER SKU or workshop photograph.",
+        "width": 1440,
+        "height": 960
+      },
+      "figures": [
+        {
+          "id": "path",
+          "src": "assets/editorial/2027-01-02/wire-path.webp",
+          "alt": "Simplified wire path from feeder rollers through cable and liner to the torch front",
+          "caption": "Original technical schematic, not to scale. Confirm the actual torch and feeder arrangement.",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "id": "steel",
+          "src": "assets/editorial/2027-01-02/steel-liner.webp",
+          "alt": "WEWELDER catalogue image of a red Bernard-style steel torch liner",
+          "caption": "WEWELDER catalogue photograph: steel torch liner category. Confirm actual original part number, insulation and wire range before ordering.",
+          "width": 900,
+          "height": 900
+        },
+        {
+          "id": "aluminium",
+          "src": "assets/editorial/2027-01-02/aluminium-liner.webp",
+          "alt": "WEWELDER catalogue image of a black Bernard-style aluminium torch liner with a metallic front section",
+          "caption": "WEWELDER catalogue photograph: aluminium torch liner category. No material grade or compatibility is inferred from its appearance.",
+          "width": 900,
+          "height": 900
+        },
+        {
+          "id": "seat",
+          "src": "assets/editorial/2027-01-02/liner-seat.webp",
+          "alt": "Conceptual comparison of a seated wire guide and a short or unseated guide with a gap",
+          "caption": "Original technical schematic, not to scale; exact seating and trim allowance are specific to the torch.",
+          "width": 1600,
+          "height": 900
         }
       ]
     }
