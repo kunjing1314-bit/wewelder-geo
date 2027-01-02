@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-31",
   "note": "公司档案的唯一结构化来源。表单默认值、data/company.json 与 company 页都从这里读。allowed=false 的字段只进知识库、不上公开页。",
   "brand": {
     "name": "WEWELDER",
@@ -153,9 +153,15 @@
   "social": [
     {
       "network": "Facebook",
-      "url": "",
-      "status": "to_confirm",
-      "note": "源站图标无真实链接，请提供主页地址"
+      "url": "https://www.facebook.com/profile.php?id=61596891005164",
+      "status": "confirmed",
+      "note": "WeWelder 黑头像主页（黑色底、白色 WEWELDER® 字标）——正式主页（primary/official），官网优先展示此主页；2026-12-31 用户确认主次并实际运营确认"
+    },
+    {
+      "network": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61596919751506",
+      "status": "confirmed",
+      "note": "WeWelder 白头像主页——辅助主页（secondary/auxiliary），与正式主页（黑头像）分开运营、分别验收；2026-12-31 用户确认主次并实际运营确认"
     },
     {
       "network": "LinkedIn",
@@ -171,9 +177,9 @@
     },
     {
       "network": "Instagram",
-      "url": "",
-      "status": "to_confirm",
-      "note": "同上"
+      "url": "https://www.instagram.com/eason12138x",
+      "status": "confirmed",
+      "note": "Eason Wang 企业账号，简介 WEWELDER® professional welding consumables，2026-12-31 已连接 Muse 运营确认"
     },
     {
       "network": "TikTok",
